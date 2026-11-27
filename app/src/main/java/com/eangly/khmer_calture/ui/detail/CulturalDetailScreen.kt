@@ -1,6 +1,5 @@
 package com.eangly.khmer_calture.ui.detail
 
-import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +43,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -55,13 +53,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
@@ -69,8 +65,12 @@ import com.eangly.khmer_calture.data.model.PhotoCredit
 import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.ItemPhoto
+import com.eangly.khmer_calture.ui.components.LightStatusBarIcons
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
+import com.eangly.khmer_calture.ui.components.bottomListPadding
+import com.eangly.khmer_calture.ui.components.glassCardBorder
+import com.eangly.khmer_calture.ui.components.glassCardColor
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.isKhmer
 import com.eangly.khmer_calture.ui.language.localName
@@ -96,9 +96,9 @@ fun CulturalDetailScreen(
 
     val item = uiState.item
     when {
-        uiState.isLoading -> Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface))
+        uiState.isLoading -> Box(modifier.fillMaxSize())
         item == null -> Box(
-            modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
+            modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
             EmptyState(
@@ -112,8 +112,8 @@ fun CulturalDetailScreen(
         else -> Box(modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
-                contentPadding = PaddingValues(bottom = 32.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = bottomListPadding(32.dp)),
             ) {
                 item {
                     Hero(
@@ -160,20 +160,6 @@ fun CulturalDetailScreen(
             }
             StatusBarScrim(MaterialTheme.colorScheme.surface, visible = heroScrolledAway)
         }
-    }
-}
-
-/** The hero is dark, so status-bar icons must be light while this screen is shown. */
-@Composable
-private fun LightStatusBarIcons() {
-    val view = LocalView.current
-    if (view.isInEditMode) return
-    DisposableEffect(view) {
-        val window = (view.context as? Activity)?.window ?: return@DisposableEffect onDispose { }
-        val controller = WindowCompat.getInsetsController(window, view)
-        val previous = controller.isAppearanceLightStatusBars
-        controller.isAppearanceLightStatusBars = false
-        onDispose { controller.isAppearanceLightStatusBars = previous }
     }
 }
 
@@ -301,7 +287,8 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
     }
     Card(
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
+        border = glassCardBorder(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(vertical = 8.dp)) {
@@ -435,7 +422,8 @@ private fun DetailsSection(details: CategoryDetails, modifier: Modifier = Modifi
     val visible = entries.filter { it.text != null || it.list.isNotEmpty() }
     Card(
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
+        border = glassCardBorder(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {

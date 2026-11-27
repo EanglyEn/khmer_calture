@@ -8,11 +8,11 @@ import com.eangly.khmer_calture.data.model.FestivalCalendar
 import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 data class CategorySummary(
     val category: CultureCategory,
@@ -25,6 +25,8 @@ data class FactOfTheDay(val item: CulturalItem, val fact: String)
 
 data class HomeUiState(
     val isLoading: Boolean = true,
+    /** Item whose photo fills the Home header (Angkor Wat). */
+    val hero: CulturalItem? = null,
     val featured: List<CulturalItem> = emptyList(),
     val categories: List<CategorySummary> = emptyList(),
     val nextFestival: CulturalItem? = null,
@@ -45,6 +47,7 @@ class HomeViewModel @Inject constructor(
             val day = currentDate.dayOfYear()
             HomeUiState(
                 isLoading = false,
+                hero = items.firstOrNull { it.id == HERO_ITEM_ID } ?: items.firstOrNull { it.isFeatured },
                 featured = items.filter { it.isFeatured },
                 categories = CultureCategory.entries.map { category ->
                     val inCategory = items.filter { it.category == category }
@@ -62,4 +65,8 @@ class HomeViewModel @Inject constructor(
             )
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())
+
+    private companion object {
+        const val HERO_ITEM_ID = "angkor_wat"
+    }
 }

@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -32,10 +34,15 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,8 +61,11 @@ import com.eangly.khmer_calture.ui.components.AppLogo
 import com.eangly.khmer_calture.ui.components.CategoryArtwork
 import com.eangly.khmer_calture.ui.components.FeaturedCard
 import com.eangly.khmer_calture.ui.components.ItemPhoto
+import com.eangly.khmer_calture.ui.components.LightStatusBarIcons
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
+import com.eangly.khmer_calture.ui.components.backgroundTopColor
+import com.eangly.khmer_calture.ui.components.bottomListPadding
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.LanguagePickerButton
 import com.eangly.khmer_calture.ui.language.localName
@@ -71,14 +81,24 @@ fun HomeScreen(
     onSeeAllFestivals: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val listState = rememberLazyListState()
+    // The header photo is dark at the top: light status-bar icons until it scrolls away.
+    val headerScrolledAway by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    if (!headerScrolledAway) LightStatusBarIcons()
+
     Box(modifier.fillMaxSize()) {
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surface),
-            contentPadding = PaddingValues(bottom = 24.dp),
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = bottomListPadding()),
         ) {
-            item { HomeHeader(totalItems = uiState.totalItems, onSearchClick = onSearchClick) }
+            item {
+                HomeHeader(
+                    hero = uiState.hero,
+                    totalItems = uiState.totalItems,
+                    onSearchClick = onSearchClick,
+                )
+            }
 
             if (uiState.featured.isNotEmpty()) {
                 item {
@@ -157,61 +177,98 @@ fun HomeScreen(
                 }
             }
         }
-        // Same colour as the header, so it's invisible at rest and covers content when scrolled.
-        StatusBarScrim(MaterialTheme.colorScheme.surfaceContainerLow)
+        // Once the photo header has scrolled off, a translucent bar keeps the status bar readable.
+        StatusBarScrim(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), visible = headerScrolledAway)
     }
 }
 
+/**
+ * Full-width Angkor Wat photo with the title, language button and a glass search bar on top.
+ * The photo darkens at the top (for the status bar and text) and fades into the page background.
+ */
 @Composable
-private fun HomeHeader(totalItems: Int, onSearchClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                MaterialTheme.colorScheme.surfaceContainerLow,
-                RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp),
-            )
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
-            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AppLogo(size = 52.dp)
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    stringResource(R.string.home_title_subtitle),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-            LanguagePickerButton()
+private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -> Unit) {
+    val fadeTo = backgroundTopColor()
+    Box(Modifier.fillMaxWidth()) {
+        if (hero != null) {
+            ItemPhoto(item = hero, fallbackIconSize = 220.dp, modifier = Modifier.matchParentSize())
         }
-        Spacer(Modifier.height(14.dp))
-        Text(
-            stringResource(R.string.home_intro, totalItems),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(16.dp))
-        // Looks like a search field; opens Explore where the real search lives.
-        Surface(
-            onClick = onSearchClick,
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHighest,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 18.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Rounded.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    stringResource(R.string.home_search_hint),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Box(
+            Modifier
+                .matchParentSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.55f),
+                        0.35f to Color.Black.copy(alpha = 0.25f),
+                        0.72f to Color.Black.copy(alpha = 0.45f),
+                        0.86f to fadeTo.copy(alpha = 0.6f),
+                        1f to fadeTo,
+                    )
                 )
+        )
+        CompositionLocalProvider(LocalContentColor provides Color.White) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+                    .padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 72.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    AppLogo(size = 48.dp)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineSmall)
+                        Text(
+                            stringResource(R.string.home_title_subtitle),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color.White.copy(alpha = 0.85f),
+                        )
+                    }
+                    LanguagePickerButton()
+                }
+                Spacer(Modifier.height(36.dp))
+                Text(
+                    stringResource(R.string.home_intro, totalItems),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(end = 12.dp),
+                )
+                Spacer(Modifier.height(18.dp))
+                // Looks like a search field; opens Explore where the real search lives.
+                Surface(
+                    onClick = onSearchClick,
+                    shape = CircleShape,
+                    color = Color.White.copy(alpha = 0.2f),
+                    contentColor = Color.White,
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.4f)),
+                    modifier = Modifier
+                        .padding(end = 12.dp)
+                        .fillMaxWidth()
+                        .height(52.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.Rounded.Search, contentDescription = null)
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            stringResource(R.string.home_search_hint),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Color.White.copy(alpha = 0.9f),
+                        )
+                    }
+                }
+                hero?.imageCredit?.let { credit ->
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.photo_credit, credit.author, credit.license),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White.copy(alpha = 0.7f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(start = 4.dp, end = 12.dp),
+                    )
+                }
             }
         }
     }

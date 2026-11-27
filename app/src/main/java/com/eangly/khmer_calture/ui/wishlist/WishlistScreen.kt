@@ -29,6 +29,7 @@ import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.ItemRow
+import com.eangly.khmer_calture.ui.components.bottomListPadding
 import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherTitle
 
@@ -44,7 +45,6 @@ fun WishlistScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
     ) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 12.dp)) {
@@ -69,7 +69,7 @@ fun WishlistScreen(
                 onAction = onExploreClick,
             )
             else -> LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottomListPadding()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(uiState.items, key = { it.id }) { item ->

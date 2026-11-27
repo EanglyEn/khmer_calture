@@ -47,8 +47,9 @@ fun ItemRow(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.surfaceContainerLow,
+            else glassCardColor(),
         ),
+        border = glassCardBorder(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -164,7 +165,8 @@ fun CompactItemCard(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
+        border = glassCardBorder(),
         modifier = modifier.width(168.dp),
     ) {
         ItemPhoto(

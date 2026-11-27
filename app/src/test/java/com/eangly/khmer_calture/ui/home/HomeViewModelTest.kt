@@ -34,6 +34,7 @@ class HomeViewModelTest {
 
         val state = viewModel.uiState.value
         assertFalse(state.isLoading)
+        assertEquals("angkor_wat", state.hero?.id)
         assertTrue(state.featured.isNotEmpty())
         assertTrue(state.featured.all { it.isFeatured })
         assertEquals(CultureCategory.entries.size, state.categories.size)

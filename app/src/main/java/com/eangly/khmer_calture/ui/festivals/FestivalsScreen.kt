@@ -43,6 +43,9 @@ import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.components.EmptyState
+import com.eangly.khmer_calture.ui.components.bottomListPadding
+import com.eangly.khmer_calture.ui.components.glassCardBorder
+import com.eangly.khmer_calture.ui.components.glassCardColor
 import com.eangly.khmer_calture.ui.home.DateBadge
 import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherTitle
@@ -59,7 +62,6 @@ fun FestivalsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
     ) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) {
@@ -97,7 +99,7 @@ fun FestivalsScreen(
             )
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottomListPadding()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
@@ -131,9 +133,10 @@ private fun FestivalCard(
             containerColor = when {
                 isSelected -> MaterialTheme.colorScheme.primaryContainer
                 isNext -> MaterialTheme.colorScheme.tertiaryContainer
-                else -> MaterialTheme.colorScheme.surfaceContainerLow
+                else -> glassCardColor()
             }
         ),
+        border = glassCardBorder(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
