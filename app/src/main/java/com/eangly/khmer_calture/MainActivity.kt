@@ -1,9 +1,13 @@
 package com.eangly.khmer_calture
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.eangly.khmer_calture.ui.AppThemeViewModel
 import com.eangly.khmer_calture.ui.KhmerCultureApp
 import com.eangly.khmer_calture.ui.theme.KhmerCultureTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -12,12 +16,19 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
+    private val themeViewModel: AppThemeViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            KhmerCultureTheme {
-                KhmerCultureApp()
+            val colorTheme by themeViewModel.colorTheme.collectAsStateWithLifecycle()
+            // Wait the few milliseconds it takes to read the saved theme, so the app never
+            // flashes the default colours first.
+            colorTheme?.let { theme ->
+                KhmerCultureTheme(colorTheme = theme) {
+                    KhmerCultureApp()
+                }
             }
         }
     }

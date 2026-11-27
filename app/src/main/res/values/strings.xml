@@ -10,6 +10,13 @@
     <string name="tab_wishlist">Wishlist</string>
 
     <!-- Language picker -->
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="color_theme">Color theme</string>
+    <string name="theme_khmer_gold">Khmer Gold</string>
+    <string name="theme_silk_red">Silk Red</string>
+    <string name="theme_mekong_blue">Mekong Blue</string>
+    <string name="theme_emerald_green">Emerald Green</string>
     <string name="language">Language</string>
     <string name="language_system">System default</string>
 

@@ -14,14 +14,18 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
-/** Top colour of the app background; Home's photo header fades into it. */
+/** Top colour of the app background (a hint of the colour theme); Home's photo header fades into it. */
 @Composable
 @ReadOnlyComposable
-fun backgroundTopColor(): Color =
-    if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) Color(0xFF2B1F12) else Color(0xFFFFEFD2)
+fun backgroundTopColor(): Color {
+    val scheme = MaterialTheme.colorScheme
+    val isDark = scheme.surface.luminance() < 0.5f
+    return lerp(scheme.surface, scheme.primaryContainer, if (isDark) 0.3f else 0.45f)
+}
 
 /**
  * The app-wide background: a soft gold-to-cream gradient (deep brown in dark mode), two soft glows

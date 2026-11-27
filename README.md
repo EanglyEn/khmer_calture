@@ -56,7 +56,8 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Wishlist:** tap the heart on any item to add it to your wishlist. It stays after the app is closed.
 - **Back always works:** every screen is on a back stack, so Back returns to where you came from, and to Home before leaving the app.
 - **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
-- **English or Khmer (ខ្មែរ):** switch the whole interface with the 🌐 button on Home (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Long descriptions are English for now.
+- **Color themes:** pick Khmer Gold, Silk Red, Mekong Blue or Emerald Green in Settings (⚙️ on Home). The whole app follows one calm accent color, in light and dark mode, and the choice is remembered.
+- **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Long descriptions are English for now.
 
 ## Tech stack
 
@@ -108,7 +109,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew testDebugUnitTest
 ```
 
-There are 64 unit tests covering the data layer, all ViewModels, the navigation rules and that every English text has a Khmer translation.
+There are 67 unit tests covering the data layer, all ViewModels, the navigation rules and that every English text has a Khmer translation.
 
 ## Translations
 
@@ -127,6 +128,7 @@ app/src/main/java/com/eangly/khmer_calture/
 └── ui/
     ├── KhmerCultureApp.kt         # App shell: tab bar / rail, NavDisplay, list-detail on tablets
     ├── navigation/                # Routes, tabs and AppNavigator (back-stack rules)
+    ├── settings/                  # Settings sheet: color theme and language
     ├── language/                  # In-app language switch and bilingual helpers
     ├── components/                # Shared cards, category artwork, empty states
     ├── home/                      # Home screen
@@ -134,7 +136,7 @@ app/src/main/java/com/eangly/khmer_calture/
     ├── detail/                    # Item detail page
     ├── festivals/                 # Festival guide
     ├── wishlist/                  # Wishlist
-    └── theme/                     # Khmer gold, silk red and teak colour palette
+    └── theme/                     # Warm neutral palette + the four color themes
 tools/
 └── generate_launcher_icon.py      # Generates the launcher icon
 ```
@@ -145,6 +147,7 @@ Hilt creates one shared (singleton) instance of each repository for the whole ap
 
 - `KhmerCultureRepository` → `OfflineKhmerCultureRepository` (the built-in data)
 - `WishlistRepository` → `DataStoreWishlistRepository` (the wishlist, on disk)
+- `SettingsRepository` → `DataStoreSettingsRepository` (color theme, on disk)
 - `DataStore<Preferences>`, which must be a singleton so two instances never write the same file
 - Coil's `ImageLoader`, so all photos share one memory and disk cache
 

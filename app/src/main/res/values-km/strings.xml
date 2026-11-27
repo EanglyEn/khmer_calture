@@ -9,6 +9,13 @@
     <string name="tab_festivals">ពិធីបុណ្យ</string>
     <string name="tab_wishlist">បញ្ជីប្រាថ្នា</string>
 
+    <!-- Settings -->
+    <string name="settings">ការកំណត់</string>
+    <string name="color_theme">ពណ៌កម្មវិធី</string>
+    <string name="theme_khmer_gold">មាសខ្មែរ</string>
+    <string name="theme_silk_red">ក្រហមសូត្រ</string>
+    <string name="theme_mekong_blue">ខៀវមេគង្គ</string>
+    <string name="theme_emerald_green">បៃតងមរកត</string>
     <string name="language">ភាសា</string>
     <string name="language_system">តាមប្រព័ន្ធ</string>
 

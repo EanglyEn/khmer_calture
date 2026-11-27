@@ -1,6 +1,8 @@
 package com.eangly.khmer_calture.testing
 
+import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,4 +21,14 @@ class FakeWishlistRepository(initial: Set<String> = emptySet()) : WishlistReposi
 class FixedCurrentDate(private val month: Int, private val dayOfYear: Int = 1) : CurrentDate {
     override fun month(): Int = month
     override fun dayOfYear(): Int = dayOfYear
+}
+
+/** In-memory settings, standing in for the DataStore-backed singleton. */
+class FakeSettingsRepository(initial: ColorTheme = ColorTheme.Default) : SettingsRepository {
+    private val theme = MutableStateFlow(initial)
+    override val colorTheme: StateFlow<ColorTheme> = theme
+
+    override suspend fun setColorTheme(theme: ColorTheme) {
+        this.theme.value = theme
+    }
 }

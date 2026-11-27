@@ -69,10 +69,11 @@ import com.eangly.khmer_calture.ui.components.bottomListPadding
 import com.eangly.khmer_calture.ui.components.glassCardBorder
 import com.eangly.khmer_calture.ui.components.glassCardColor
 import com.eangly.khmer_calture.ui.components.style
-import com.eangly.khmer_calture.ui.language.LanguagePickerButton
 import com.eangly.khmer_calture.ui.language.localName
 import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherTitle
+import com.eangly.khmer_calture.ui.settings.SettingsButton
+import com.eangly.khmer_calture.ui.theme.KhmerTheme
 
 @Composable
 fun HomeScreen(
@@ -226,7 +227,7 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                             color = Color.White.copy(alpha = 0.85f),
                         )
                     }
-                    LanguagePickerButton()
+                    SettingsButton()
                 }
                 Spacer(Modifier.height(36.dp))
                 Text(
@@ -286,7 +287,7 @@ private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
-                            listOf(Color.Black.copy(alpha = 0.15f), summary.category.style.end.copy(alpha = 0.92f))
+                            listOf(Color.Black.copy(alpha = 0.15f), KhmerTheme.artwork.end.copy(alpha = 0.92f))
                         )
                     )
             )
@@ -366,7 +367,6 @@ private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifi
 /** Calendar-style badge: month on top, days below. Shared with the Festivals screen. */
 @Composable
 fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
-    val style = festival.category.style
     Column(
         modifier = modifier
             .width(68.dp)
@@ -377,7 +377,7 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(style.brush)
+                .background(KhmerTheme.artwork.brush)
                 .padding(vertical = 4.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -406,7 +406,7 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
                 Icon(
                     Icons.Rounded.DarkMode,
                     contentDescription = null,
-                    tint = style.start,
+                    tint = KhmerTheme.artwork.start,
                     modifier = Modifier.size(14.dp),
                 )
                 Spacer(Modifier.width(3.dp))

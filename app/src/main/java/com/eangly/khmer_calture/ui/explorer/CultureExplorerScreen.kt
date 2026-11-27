@@ -67,6 +67,7 @@ import com.eangly.khmer_calture.ui.components.bottomListPadding
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.labelRes
 import com.eangly.khmer_calture.ui.language.shortNameRes
+import com.eangly.khmer_calture.ui.theme.KhmerTheme
 
 @Composable
 fun CultureExplorerScreen(
@@ -121,7 +122,7 @@ fun CultureExplorerScreen(
                         Icon(category.style.icon, contentDescription = null, modifier = Modifier.size(18.dp))
                     },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = category.style.start,
+                        selectedContainerColor = KhmerTheme.artwork.start,
                         selectedLabelColor = Color.White,
                         selectedLeadingIconColor = Color.White,
                     ),

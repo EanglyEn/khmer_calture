@@ -15,6 +15,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.data.model.CultureCategory
+import com.eangly.khmer_calture.ui.theme.KhmerTheme
 
 /**
  * Placeholder artwork until real photos are added: the category's colour gradient with a large,
@@ -29,7 +30,7 @@ fun CategoryArtwork(
     content: @Composable BoxScope.() -> Unit = {},
 ) {
     val style = category.style
-    Box(modifier = modifier.clipToBounds().background(style.brush)) {
+    Box(modifier = modifier.clipToBounds().background(KhmerTheme.artwork.brush)) {
         Icon(
             imageVector = style.icon,
             contentDescription = null,

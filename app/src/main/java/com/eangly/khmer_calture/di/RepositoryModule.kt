@@ -1,10 +1,12 @@
 package com.eangly.khmer_calture.di
 
 import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.DataStoreSettingsRepository
 import com.eangly.khmer_calture.data.repository.DataStoreWishlistRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
+import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.SystemCurrentDate
 import dagger.Binds
 import dagger.Module
@@ -24,6 +26,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindWishlistRepository(impl: DataStoreWishlistRepository): WishlistRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(impl: DataStoreSettingsRepository): SettingsRepository
 
     @Binds
     abstract fun bindCurrentDate(impl: SystemCurrentDate): CurrentDate
