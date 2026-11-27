@@ -21,7 +21,7 @@
 
 Khmer Culture Explorer is an Android app that works as a pocket guide to the heritage of Cambodia. It brings together **32 hand-picked cultural treasures** in **7 categories**, from the stone towers of Angkor Wat to the sound of the Chapei Dang Veng. Every item has both an English and a Khmer name.
 
-All content is built into the app, so it works **offline**.
+Every item has a **real photo** from Wikimedia Commons. The text is built into the app and works offline; photos load from the internet and are cached, so ones you've already seen still show offline.
 
 ## Screenshots
 
@@ -49,6 +49,7 @@ All content is built into the app, so it works **offline**.
 
 - **Home:** featured highlights, colourful category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
 - **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
+- **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
 - **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".
 - **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar.
 - **Saved:** tap the heart on any item to keep it. Saved items stay after the app is closed.
@@ -66,6 +67,7 @@ All content is built into the app, so it works **offline**.
 | Adaptive layouts | Material 3 Adaptive (list-detail scene strategy for Navigation 3) |
 | Architecture | MVVM with `ViewModel`, Kotlin Coroutines, `StateFlow` |
 | Dependency injection | Hilt (singleton repositories, assisted injection for screen arguments) |
+| Images | Coil (one shared, Hilt-provided image loader with memory and disk cache) |
 | Storage | DataStore Preferences (saved items) |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
 
@@ -137,6 +139,7 @@ Hilt creates one shared (singleton) instance of each repository for the whole ap
 - `KhmerCultureRepository` → `OfflineKhmerCultureRepository` (the built-in data)
 - `FavoritesRepository` → `DataStoreFavoritesRepository` (saved items, on disk)
 - `DataStore<Preferences>`, which must be a singleton so two instances never write the same file
+- Coil's `ImageLoader`, so all photos share one memory and disk cache
 
 Screens get their ViewModel with `hiltViewModel()`. The Detail and Explore ViewModels also receive their navigation arguments (the item id, the starting category or search) through Hilt's assisted injection. Tests create ViewModels directly with fake repositories, without Hilt.
 
@@ -157,10 +160,55 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 ## Roadmap
 
 - [x] Save favourites between app launches
-- [ ] Load photos for each item (Coil); items currently show category artwork
+- [x] Real photos for every item (Wikimedia Commons, loaded with Coil)
+- [ ] Bundle photos for fully offline use
 - [ ] Real audio playback for instruments, music and narration
 - [ ] Full Khmer-language interface
 - [ ] Remove unused dependencies (CameraX, Room, Retrofit and others)
+
+## Photo credits
+
+All photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and are used under their licences. Each item's page in the app shows its photo credit and links to the source.
+
+<details>
+<summary>Show all 32 photo credits</summary>
+
+| Item | Photographer / source | Licence |
+|---|---|---|
+| Angkor Wat | [Bjørn Christian Tørrissen](https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg) | CC BY-SA 4.0 |
+| Bayon Temple | [Diego Delso](https://commons.wikimedia.org/wiki/File:Bayon,_Angkor_Thom,_Camboya,_2013-08-17,_DD_37.JPG) | CC BY-SA 3.0 |
+| Banteay Srei | [Tsui](https://commons.wikimedia.org/wiki/File:Banteay_Srei_full2.jpg) | CC BY-SA 3.0 |
+| Preah Vihear Temple | [PsamatheM](https://commons.wikimedia.org/wiki/File:03_Prasat_Preah_Vihear-nX-06478.jpg) | CC BY-SA 4.0 |
+| Sambor Prei Kuk | [Pierre André](https://commons.wikimedia.org/wiki/File:Sambor_Prei_Kuk_N16_(2)_en_2014.jpg) | CC BY-SA 4.0 |
+| Robam Tep Apsara | [Apsara dancer](https://commons.wikimedia.org/wiki/File:Apsara_Cambodia12.jpg) | CC0 |
+| Lakhon Khol Wat Svay Andet | [Nara1989](https://commons.wikimedia.org/wiki/File:Cambodian_Lakhon_Khol_C.20th_Century.jpg) | Public domain |
+| Robam Trot | [Thyreach01](https://commons.wikimedia.org/wiki/File:Trot_Dances.jpg) | CC BY-SA 4.0 |
+| Robam Kngaek Pailin | [Marcin Konsek](https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Tradycyjny_Kambod%C5%BCa%C5%84ski_Pokaz_Ta%C5%84ca_(076).jpg) | CC BY-SA 4.0 |
+| Sbek Thom Shadow Theater | [Daderot](https://commons.wikimedia.org/wiki/File:Rama_removes_the_arrow_that_wounded_Laksmana,_Nang_Sbek,_Cambodia_-_Museu_do_Oriente_-_Lisbon,_Portugal_-_DSC06803.JPG) | CC0 |
+| Khmer Golden Silk Weaving (Hol & Pidau) | [MoonsMoon](https://commons.wikimedia.org/wiki/File:Khmer_silk_weaving_golden.jpg) | CC BY 4.0 |
+| Khmer Silverware Crafting | [MoonsMoon](https://commons.wikimedia.org/wiki/File:Download~2_Apsara_motif_silver_Khmer_Cambodian_kbach.jpg) | CC BY 4.0 |
+| Kampong Chhnang Earthenware | [Kiensvay](https://commons.wikimedia.org/wiki/File:Cambodian_pottery_on_cow_cart.JPG) | CC BY-SA 3.0 |
+| Sampot Chang Kben | [Emile Gsell](https://commons.wikimedia.org/wiki/File:Emile-gsell-femme-cambodgienne-1_6de777ed4c5f4948fc8924edc23620f8.webp) | Public domain |
+| Khmer Krama | [Ik T](https://commons.wikimedia.org/wiki/File:Krama_-_%E3%81%8A%E5%9C%9F%E7%94%A3%E3%81%AB%E8%B2%B7%E3%81%A3%E3%81%9F%E3%82%AF%E3%83%AD%E3%83%9E%E3%83%BC%EF%BC%88%E3%83%9E%E3%83%95%E3%83%A9%E3%83%BC%EF%BC%89.jpg) | CC BY 2.0 |
+| Sampot Hol | [Hiart](https://commons.wikimedia.org/wiki/File:Woman%27s_hip_wrapper_from_Cambodia,_Honolulu_Museum_of_Art_11104.1.JPG) | CC0 |
+| Chut Preah Reach Pithi | [dalbera](https://commons.wikimedia.org/wiki/File:Traditional_clothes_Cambodian_queen_Phnom_Penh.jpg) | CC BY 2.0 |
+| Choul Chnam Thmey | [Dethsovann002](https://commons.wikimedia.org/wiki/File:Khmer_New_Year_Sand_Hill_Ceremony.jpg) | CC BY-SA 4.0 |
+| Phchum Ben (Ancestors' Day) | [Wikikh1](https://commons.wikimedia.org/wiki/File:Pchum_Ben_Day_-_Bay_Ben.jpg) | Public domain |
+| Bon Om Touk (Water & Moon Festival) | [Codas](https://commons.wikimedia.org/wiki/File:Water_festival_in_Phnom_Penh_16.jpg) | CC BY-SA 4.0 |
+| Preah Reach Pithi Chrot Preah Neangkoal | [United States Embassy Phnom Penh, Cambodia photo by Un Yarat](https://commons.wikimedia.org/wiki/File:26630682203_86a6494b44_o_-_Copy.jpg) | Public domain |
+| Fish Amok | [sharonang](https://commons.wikimedia.org/wiki/File:Fish_Amok_with_Rice.jpg) | CC0 |
+| Samlor Korko | [Mx. Granger](https://commons.wikimedia.org/wiki/File:Samlor_Korko_Khmer_at_Peace_Cafe.jpg) | CC0 |
+| Nom Banh Chok | [Thomas Wanhoff from Siem Reap, Cambodia](https://commons.wikimedia.org/wiki/File:Num_Banh_Chok.jpg) | CC BY-SA 2.0 |
+| Beef Lok Lak | [Stefan Fussan](https://commons.wikimedia.org/wiki/File:Cambodian_Lok_Lak.jpg) | CC BY-SA 3.0 |
+| Kralan Sticky Rice | [Bahnfrend](https://commons.wikimedia.org/wiki/File:Roadside_kralan_vendor,_Siem_Reap_Province,_2018_(01).jpg) | CC BY-SA 4.0 |
+| Roneat Ek | [Emile Gsell](https://commons.wikimedia.org/wiki/File:Roneat_Ek.jpg) | Public domain |
+| Chapei Dang Veng | [Émile Gsell (1838-1879)](https://commons.wikimedia.org/wiki/File:Cambodian_musician_playing_Chapey,_1880.jpg) | Public domain |
+| Tro Khmer | [Emile Gsell](https://commons.wikimedia.org/wiki/File:Emile_gsell_cambodian_woman.jpg) | Public domain |
+| Kraapeu (Crocodile Zither) | [Turaids](https://commons.wikimedia.org/wiki/File:Krapeu_(Sounds_of_Angkor).jpg) | CC BY-SA 4.0 |
+| Chhing Finger Cymbals | [Paul_012](https://commons.wikimedia.org/wiki/File:Ching_(musical_instrument).jpg) | CC BY-SA 3.0 |
+| Skor Thom Barrel Drums | [Turaids](https://commons.wikimedia.org/wiki/File:Skor_thom_(Sounds_of_Angkor).jpg) | CC BY-SA 4.0 |
+
+</details>
 
 ## Author
 

@@ -13,6 +13,7 @@ data class CulturalItem(
     val historicalEra: String,
     val location: CulturalLocation? = null,
     val imageUrl: String,
+    val imageCredit: PhotoCredit? = null,
     val audioUrl: String? = null,
     val videoUrl: String? = null,
     val funFacts: List<String> = emptyList(),

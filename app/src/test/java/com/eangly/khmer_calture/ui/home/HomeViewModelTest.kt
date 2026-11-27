@@ -38,6 +38,10 @@ class HomeViewModelTest {
         assertTrue(state.featured.all { it.isFeatured })
         assertEquals(CultureCategory.entries.size, state.categories.size)
         assertEquals(state.totalItems, state.categories.sumOf { it.itemCount })
+        // Every category tile has a photo from its own category.
+        state.categories.forEach { summary ->
+            assertEquals(summary.category, summary.cover?.category)
+        }
     }
 
     @Test

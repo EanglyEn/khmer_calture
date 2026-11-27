@@ -48,9 +48,9 @@ fun ItemRow(
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            CategoryArtwork(
-                category = item.category,
-                watermarkSize = 72.dp,
+            ItemPhoto(
+                item = item,
+                fallbackIconSize = 72.dp,
                 modifier = Modifier.size(84.dp).clip(RoundedCornerShape(16.dp)),
             )
             Spacer(Modifier.width(14.dp))
@@ -112,10 +112,9 @@ fun FeaturedCard(
         shape = RoundedCornerShape(24.dp),
         modifier = modifier,
     ) {
-        CategoryArtwork(
-            category = item.category,
-            watermarkSize = 180.dp,
-            showBadgeIcon = false,
+        ItemPhoto(
+            item = item,
+            fallbackIconSize = 180.dp,
             modifier = Modifier.fillMaxSize(),
         ) {
             // Dark scrim at the bottom keeps the white text readable on every category colour.
@@ -123,7 +122,7 @@ fun FeaturedCard(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.55f))))
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))))
                     .padding(start = 16.dp, end = 16.dp, top = 40.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
@@ -164,9 +163,9 @@ fun CompactItemCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = modifier.width(168.dp),
     ) {
-        CategoryArtwork(
-            category = item.category,
-            watermarkSize = 96.dp,
+        ItemPhoto(
+            item = item,
+            fallbackIconSize = 96.dp,
             modifier = Modifier.fillMaxWidth().height(96.dp),
         )
         Column(Modifier.padding(12.dp)) {

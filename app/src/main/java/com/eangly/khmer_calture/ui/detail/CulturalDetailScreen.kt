@@ -2,6 +2,7 @@ package com.eangly.khmer_calture.ui.detail
 
 import android.app.Activity
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Tag
 import androidx.compose.material.icons.rounded.Verified
@@ -54,13 +56,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
-import com.eangly.khmer_calture.ui.components.CategoryArtwork
+import com.eangly.khmer_calture.data.model.PhotoCredit
+import com.eangly.khmer_calture.ui.components.ItemPhoto
 import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.SectionHeader
@@ -112,7 +117,10 @@ fun CulturalDetailScreen(
                         onFavoriteToggle = onFavoriteToggle,
                     )
                 }
-                item { QuickFacts(item, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) }
+                item.imageCredit?.let { credit ->
+                item { PhotoCreditLine(credit, Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) }
+            }
+            item { QuickFacts(item, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
                 item {
                     TextSection("Overview", item.description, Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
                 }
@@ -170,13 +178,12 @@ private fun Hero(
     onBackClick: (() -> Unit)?,
     onFavoriteToggle: () -> Unit,
 ) {
-    CategoryArtwork(
-        category = item.category,
-        watermarkSize = 260.dp,
-        showBadgeIcon = false,
+    ItemPhoto(
+        item = item,
+        fallbackIconSize = 260.dp,
         modifier = Modifier
             .fillMaxWidth()
-            .height(320.dp),
+            .height(360.dp),
     ) {
         // Scrims: top for the buttons/status bar, bottom for the title.
         Box(
@@ -184,10 +191,10 @@ private fun Hero(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.35f),
+                        0f to Color.Black.copy(alpha = 0.45f),
                         0.3f to Color.Transparent,
-                        0.55f to Color.Transparent,
-                        1f to Color.Black.copy(alpha = 0.6f),
+                        0.5f to Color.Transparent,
+                        1f to Color.Black.copy(alpha = 0.8f),
                     )
                 )
         )
@@ -232,6 +239,34 @@ private fun Hero(
                 color = Color.White.copy(alpha = 0.9f),
             )
         }
+    }
+}
+
+/** "Photo: name · licence", linking to the photo's Wikimedia Commons page (required by CC licences). */
+@Composable
+private fun PhotoCreditLine(credit: PhotoCredit, modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClickLabel = "Open photo source") { uriHandler.openUri(credit.sourceUrl) }
+            .padding(vertical = 4.dp),
+    ) {
+        Icon(
+            Icons.Rounded.PhotoCamera,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(14.dp),
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            "Photo: ${credit.author} · ${credit.license} · Wikimedia Commons",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

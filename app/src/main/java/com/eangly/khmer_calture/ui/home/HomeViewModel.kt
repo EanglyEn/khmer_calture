@@ -14,7 +14,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
-data class CategorySummary(val category: CultureCategory, val itemCount: Int)
+data class CategorySummary(
+    val category: CultureCategory,
+    val itemCount: Int,
+    /** Item whose photo represents the category (a featured one when available). */
+    val cover: CulturalItem? = null,
+)
 
 data class FactOfTheDay(val item: CulturalItem, val fact: String)
 
@@ -42,7 +47,12 @@ class HomeViewModel @Inject constructor(
                 isLoading = false,
                 featured = items.filter { it.isFeatured },
                 categories = CultureCategory.entries.map { category ->
-                    CategorySummary(category, items.count { it.category == category })
+                    val inCategory = items.filter { it.category == category }
+                    CategorySummary(
+                        category = category,
+                        itemCount = inCategory.size,
+                        cover = inCategory.firstOrNull { it.isFeatured } ?: inCategory.firstOrNull(),
+                    )
                 },
                 nextFestival = FestivalCalendar.nextFestival(festivals, currentDate.month()),
                 factOfTheDay = withFacts.getOrNull(day % withFacts.size.coerceAtLeast(1))?.let { item ->

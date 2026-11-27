@@ -3,6 +3,7 @@ package com.eangly.khmer_calture.ui.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -37,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -46,6 +48,7 @@ import com.eangly.khmer_calture.data.model.FestivalCalendar
 import com.eangly.khmer_calture.ui.components.AppLogo
 import com.eangly.khmer_calture.ui.components.CategoryArtwork
 import com.eangly.khmer_calture.ui.components.FeaturedCard
+import com.eangly.khmer_calture.ui.components.ItemPhoto
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.style
@@ -207,12 +210,17 @@ private fun HomeHeader(totalItems: Int, onSearchClick: () -> Unit) {
 @Composable
 private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(onClick = onClick, shape = RoundedCornerShape(20.dp), modifier = modifier.height(116.dp)) {
-        CategoryArtwork(
-            category = summary.category,
-            watermarkSize = 110.dp,
-            showBadgeIcon = false,
-            modifier = Modifier.fillMaxSize(),
-        ) {
+        val tileContent: @Composable BoxScope.() -> Unit = {
+            // Tinted with the category colour at the bottom so the white text is always readable.
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Black.copy(alpha = 0.15f), summary.category.style.end.copy(alpha = 0.92f))
+                        )
+                    )
+            )
             Icon(
                 summary.category.style.icon,
                 contentDescription = null,
@@ -233,6 +241,18 @@ private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier
                     color = Color.White.copy(alpha = 0.85f),
                 )
             }
+        }
+        val cover = summary.cover
+        if (cover != null) {
+            ItemPhoto(item = cover, fallbackIconSize = 110.dp, modifier = Modifier.fillMaxSize(), content = tileContent)
+        } else {
+            CategoryArtwork(
+                category = summary.category,
+                watermarkSize = 110.dp,
+                showBadgeIcon = false,
+                modifier = Modifier.fillMaxSize(),
+                content = tileContent,
+            )
         }
     }
 }
