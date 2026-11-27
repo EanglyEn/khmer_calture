@@ -19,9 +19,19 @@
 
 ## About
 
-Khmer Culture Explorer is an Android app that works as a pocket guide to the heritage of Cambodia. It brings together **31 hand-picked cultural treasures** in **7 categories**, from the stone towers of Angkor Wat to the sound of the Chapei Dang Veng. Every item has both an English and a Khmer name.
+Khmer Culture Explorer is an Android app that works as a pocket guide to the heritage of Cambodia. It brings together **32 hand-picked cultural treasures** in **7 categories**, from the stone towers of Angkor Wat to the sound of the Chapei Dang Veng. Every item has both an English and a Khmer name.
 
 All content is built into the app, so it works **offline**.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/screenshots/home.png" alt="Home screen" width="160" />
+  <img src="docs/images/screenshots/explore.png" alt="Explore screen with search and filters" width="160" />
+  <img src="docs/images/screenshots/detail.png" alt="Detail page for Robam Tep Apsara" width="160" />
+  <img src="docs/images/screenshots/festivals.png" alt="Festivals, soonest first" width="160" />
+  <img src="docs/images/screenshots/saved.png" alt="Saved items" width="160" />
+</p>
 
 ## Categories
 
@@ -37,10 +47,13 @@ All content is built into the app, so it works **offline**.
 
 ## Features
 
-- **Explorer with search:** search by name, Khmer title, place, province or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
-- **Detail pages:** each item has an overview, its cultural significance, fun facts, its location in Cambodia, and specifications for its type. Temples list their builders and architectural style, dishes their ingredients and recipe steps, instruments their materials and playing method.
-- **Festival guide:** see when each celebration takes place. Filter by dry season, monsoon season or the lunar calendar.
-- **Built for every screen:** a bottom tab bar on phones, and a side navigation rail with the list and details side by side on tablets and foldables.
+- **Home:** featured highlights, colourful category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
+- **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
+- **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".
+- **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar.
+- **Saved:** tap the heart on any item to keep it. Saved items stay after the app is closed.
+- **Back always works:** every screen is on a back stack, so Back returns to where you came from, and to Home before leaving the app.
+- **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
 - **Bilingual:** English and Khmer (ខ្មែរ) names throughout.
 
 ## Tech stack
@@ -49,9 +62,12 @@ All content is built into the app, so it works **offline**.
 |---|---|
 | Language | Kotlin |
 | UI | Jetpack Compose, Material 3 |
-| Adaptive layouts | Material 3 Adaptive (`ListDetailPaneScaffold`) |
+| Navigation | Navigation 3 (typed, saveable back stack) |
+| Adaptive layouts | Material 3 Adaptive (list-detail scene strategy for Navigation 3) |
 | Architecture | MVVM with `ViewModel`, Kotlin Coroutines, `StateFlow` |
-| Testing | JUnit 4, `kotlinx-coroutines-test` |
+| Dependency injection | Hilt (singleton repositories, assisted injection for screen arguments) |
+| Storage | DataStore Preferences (saved items) |
+| Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
 
 - **Min SDK:** 24 (Android 7.0)
 - **Target / compile SDK:** 37
@@ -88,28 +104,41 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew testDebugUnitTest
 ```
 
-There are 58 unit tests covering the data layer and all ViewModels.
+There are 59 unit tests covering the data layer, all ViewModels and the navigation rules.
 
 ## Project structure
 
 ```
 app/src/main/java/com/eangly/khmer_calture/
-├── MainActivity.kt                # App entry point
+├── KhmerCultureApplication.kt     # @HiltAndroidApp: creates the app-wide dependency container
+├── MainActivity.kt                # @AndroidEntryPoint: hosts the Compose app
+├── di/                            # Hilt modules: which implementation to inject, singletons
 ├── data/
-│   ├── model/                     # CulturalItem, CultureCategory, HistoricalPeriod, ...
-│   └── repository/                # Repository interface + offline sample data
+│   ├── model/                     # CulturalItem, CultureCategory, HistoricalPeriod, FestivalCalendar
+│   └── repository/                # Culture data, saved items (DataStore), today's date
 └── ui/
-    ├── adaptive/                  # Main app shell: navigation bar/rail, list/detail layout
-    ├── categories/                # Categories home screen
+    ├── KhmerCultureApp.kt         # App shell: tab bar / rail, NavDisplay, list-detail on tablets
+    ├── navigation/                # Routes, tabs and AppNavigator (back-stack rules)
+    ├── components/                # Shared cards, category artwork, empty states
+    ├── home/                      # Home screen
     ├── explorer/                  # Search and filters
     ├── detail/                    # Item detail page
     ├── festivals/                 # Festival guide
-    ├── player/                    # Audio player screen (UI only, see Roadmap)
-    ├── navigation/                # App destinations
+    ├── saved/                     # Saved items
     └── theme/                     # Khmer gold, silk red and teak colour palette
 tools/
 └── generate_launcher_icon.py      # Generates the launcher icon
 ```
+
+### How dependency injection works
+
+Hilt creates one shared (singleton) instance of each repository for the whole app and passes it to the ViewModels that need it:
+
+- `KhmerCultureRepository` → `OfflineKhmerCultureRepository` (the built-in data)
+- `FavoritesRepository` → `DataStoreFavoritesRepository` (saved items, on disk)
+- `DataStore<Preferences>`, which must be a singleton so two instances never write the same file
+
+Screens get their ViewModel with `hiltViewModel()`. The Detail and Explore ViewModels also receive their navigation arguments (the item id, the starting category or search) through Hilt's assisted injection. Tests create ViewModels directly with fake repositories, without Hilt.
 
 ## App icon
 
@@ -127,9 +156,9 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 
 ## Roadmap
 
-- [ ] Load photos for each item (Coil)
+- [x] Save favourites between app launches
+- [ ] Load photos for each item (Coil); items currently show category artwork
 - [ ] Real audio playback for instruments, music and narration
-- [ ] Save favourites between app launches
 - [ ] Full Khmer-language interface
 - [ ] Remove unused dependencies (CameraX, Room, Retrofit and others)
 

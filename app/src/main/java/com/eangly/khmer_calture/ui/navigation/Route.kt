@@ -1,0 +1,30 @@
+package com.eangly.khmer_calture.ui.navigation
+
+import androidx.navigation3.runtime.NavKey
+import com.eangly.khmer_calture.data.model.CultureCategory
+import kotlinx.serialization.Serializable
+
+/** Every screen in the app. Kept on a saveable back stack, so it survives rotation and process death. */
+@Serializable
+sealed interface Route : NavKey {
+
+    @Serializable
+    data object Home : Route
+
+    /** Explore list, optionally opened with a category or search applied, or with the keyboard up. */
+    @Serializable
+    data class Explore(
+        val category: CultureCategory? = null,
+        val query: String = "",
+        val focusSearch: Boolean = false,
+    ) : Route
+
+    @Serializable
+    data object Festivals : Route
+
+    @Serializable
+    data object Saved : Route
+
+    @Serializable
+    data class Detail(val itemId: String) : Route
+}

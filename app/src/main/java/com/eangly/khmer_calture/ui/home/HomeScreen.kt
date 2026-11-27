@@ -1,0 +1,348 @@
+package com.eangly.khmer_calture.ui.home
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.data.model.CulturalItem
+import com.eangly.khmer_calture.data.model.CultureCategory
+import com.eangly.khmer_calture.data.model.FestivalCalendar
+import com.eangly.khmer_calture.ui.components.AppLogo
+import com.eangly.khmer_calture.ui.components.CategoryArtwork
+import com.eangly.khmer_calture.ui.components.FeaturedCard
+import com.eangly.khmer_calture.ui.components.SectionHeader
+import com.eangly.khmer_calture.ui.components.StatusBarScrim
+import com.eangly.khmer_calture.ui.components.style
+
+@Composable
+fun HomeScreen(
+    uiState: HomeUiState,
+    onSearchClick: () -> Unit,
+    onCategoryClick: (CultureCategory) -> Unit,
+    onItemClick: (CulturalItem) -> Unit,
+    onSeeAllFestivals: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface),
+            contentPadding = PaddingValues(bottom = 24.dp),
+        ) {
+            item { HomeHeader(totalItems = uiState.totalItems, onSearchClick = onSearchClick) }
+
+            if (uiState.featured.isNotEmpty()) {
+                item {
+                    SectionHeader(
+                        title = "Featured",
+                        khmerTitle = "លេចធ្លោ",
+                        modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                    )
+                }
+                item {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 20.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(uiState.featured, key = { it.id }) { item ->
+                            FeaturedCard(
+                                item = item,
+                                onClick = { onItemClick(item) },
+                                modifier = Modifier.width(260.dp).height(180.dp),
+                            )
+                        }
+                    }
+                }
+            }
+
+            item {
+                SectionHeader(
+                    title = "Explore by category",
+                    khmerTitle = "ស្វែងរកតាមប្រភេទ",
+                    modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 28.dp, bottom = 8.dp),
+                )
+            }
+            // Two tiles per row. (A grid can't be nested inside a LazyColumn, so rows are built by hand.)
+            items(uiState.categories.chunked(2)) { row ->
+                Row(
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    row.forEach { summary ->
+                        CategoryTile(
+                            summary = summary,
+                            onClick = { onCategoryClick(summary.category) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+
+            uiState.nextFestival?.let { festival ->
+                item {
+                    SectionHeader(
+                        title = "Next festival",
+                        khmerTitle = "ពិធីបុណ្យខាងមុខ",
+                        actionLabel = "All festivals",
+                        onAction = onSeeAllFestivals,
+                        modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 28.dp, bottom = 8.dp),
+                    )
+                }
+                item {
+                    NextFestivalCard(
+                        festival = festival,
+                        onClick = { onItemClick(festival) },
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                    )
+                }
+            }
+
+            uiState.factOfTheDay?.let { fact ->
+                item {
+                    FactOfTheDayCard(
+                        fact = fact,
+                        onClick = { onItemClick(fact.item) },
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp),
+                    )
+                }
+            }
+        }
+        // Same colour as the header, so it's invisible at rest and covers content when scrolled.
+        StatusBarScrim(MaterialTheme.colorScheme.surfaceContainerLow)
+    }
+}
+
+@Composable
+private fun HomeHeader(totalItems: Int, onSearchClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                MaterialTheme.colorScheme.surfaceContainerLow,
+                RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp),
+            )
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppLogo(size = 52.dp)
+            Spacer(Modifier.width(14.dp))
+            Column {
+                Text("Khmer Culture", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    "វប្បធម៌ខ្មែរ",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        Text(
+            "Discover $totalItems treasures of Cambodian heritage, from Angkor's temples to the music of the Pinpeat.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(16.dp))
+        // Looks like a search field; opens Explore where the real search lives.
+        Surface(
+            onClick = onSearchClick,
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    "Search temples, dances, food…",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Card(onClick = onClick, shape = RoundedCornerShape(20.dp), modifier = modifier.height(116.dp)) {
+        CategoryArtwork(
+            category = summary.category,
+            watermarkSize = 110.dp,
+            showBadgeIcon = false,
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            Icon(
+                summary.category.style.icon,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.padding(14.dp).size(26.dp),
+            )
+            Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {
+                Text(
+                    summary.category.displayName,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    "${summary.itemCount} items",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White.copy(alpha = 0.85f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            DateBadge(festival)
+            Spacer(Modifier.width(16.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    festival.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                )
+                Text(
+                    festival.khmerTitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    festival.shortDescription,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
+        }
+    }
+}
+
+/** Calendar-style badge: month on top, days below. Shared with the Festivals screen. */
+@Composable
+fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
+    val style = festival.category.style
+    Column(
+        modifier = modifier
+            .width(68.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .background(style.brush)
+                .padding(vertical = 4.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                FestivalCalendar.monthBadge(festival),
+                style = MaterialTheme.typography.labelMedium,
+                color = Color.White,
+                maxLines = 1,
+            )
+        }
+        Text(
+            FestivalCalendar.dayBadge(festival) ?: "🌕",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(vertical = 8.dp),
+            maxLines = 1,
+        )
+    }
+}
+
+@Composable
+private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Rounded.Lightbulb,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "Did you know?",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                fact.fact,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "From: ${fact.item.title} →",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}

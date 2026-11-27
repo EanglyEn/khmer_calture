@@ -8,10 +8,15 @@ data class ExplorerUiState(
     val searchQuery: String = "",
     val selectedCategory: CultureCategory? = null,
     val selectedEraFilter: String? = null,
-    val availableEras: List<String> = listOf("All Eras") + HistoricalPeriod.entries.map { it.displayName },
-    val selectedItem: CulturalItem? = null,
+    val availableEras: List<String> = listOf(ALL_ERAS) + HistoricalPeriod.entries.map { it.displayName },
     val filteredItems: List<CulturalItem> = emptyList(),
-    val featuredItems: List<CulturalItem> = emptyList(),
     val categories: List<CultureCategory> = emptyList(),
-    val isLoading: Boolean = false
-)
+    val isLoading: Boolean = false,
+) {
+    val hasActiveFilters: Boolean
+        get() = searchQuery.isNotBlank() || selectedCategory != null || selectedEraFilter != null
+
+    companion object {
+        const val ALL_ERAS = "All Eras"
+    }
+}

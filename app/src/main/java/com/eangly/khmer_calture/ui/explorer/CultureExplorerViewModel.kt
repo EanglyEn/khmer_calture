@@ -6,6 +6,10 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.HistoricalPeriod
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,17 +18,28 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
-class CultureExplorerViewModel(
-    private val repository: KhmerCultureRepository
+/**
+ * Search and filters for the Explore tab. [initialCategory] and [initialQuery] come from the
+ * navigation route (e.g. tapping a category on Home), passed in by Hilt's assisted injection.
+ */
+@HiltViewModel(assistedFactory = CultureExplorerViewModel.Factory::class)
+class CultureExplorerViewModel @AssistedInject constructor(
+    private val repository: KhmerCultureRepository,
+    @Assisted initialCategory: CultureCategory?,
+    @Assisted initialQuery: String,
 ) : ViewModel() {
+
+    @AssistedFactory
+    interface Factory {
+        fun create(initialCategory: CultureCategory?, initialQuery: String): CultureExplorerViewModel
+    }
 
     private val _uiState = MutableStateFlow(ExplorerUiState(isLoading = true))
     val uiState: StateFlow<ExplorerUiState> = _uiState.asStateFlow()
 
-    private val _searchQuery = MutableStateFlow("")
-    private val _selectedCategory = MutableStateFlow<CultureCategory?>(null)
+    private val _searchQuery = MutableStateFlow(initialQuery)
+    private val _selectedCategory = MutableStateFlow(initialCategory)
     private val _selectedEraFilter = MutableStateFlow<String?>(null)
-    private val _selectedItem = MutableStateFlow<CulturalItem?>(null)
 
     init {
         val categories = repository.getCategories()
@@ -32,29 +47,15 @@ class CultureExplorerViewModel(
 
         combine(
             repository.getAllItems(),
-            repository.getFeaturedItems(),
             _searchQuery,
             _selectedCategory,
             _selectedEraFilter,
-            _selectedItem
-        ) { flows: Array<Any?> ->
-            @Suppress("UNCHECKED_CAST")
-            val allItems = flows[0] as List<CulturalItem>
-            @Suppress("UNCHECKED_CAST")
-            val featuredItems = flows[1] as List<CulturalItem>
-            val query = flows[2] as String
-            val category = flows[3] as CultureCategory?
-            val era = flows[4] as String?
-            val selectedItem = flows[5] as CulturalItem?
-
-            val filtered = filterItems(allItems, query, category, era)
+        ) { allItems, query, category, era ->
             ExplorerUiState(
                 searchQuery = query,
                 selectedCategory = category,
                 selectedEraFilter = era,
-                selectedItem = selectedItem ?: filtered.firstOrNull(),
-                filteredItems = filtered,
-                featuredItems = featuredItems,
+                filteredItems = filterItems(allItems, query, category, era),
                 categories = categories,
                 isLoading = false
             )
@@ -77,11 +78,7 @@ class CultureExplorerViewModel(
     }
 
     fun selectEraFilter(era: String?) {
-        _selectedEraFilter.value = if (era == "All Eras" || _selectedEraFilter.value == era) null else era
-    }
-
-    fun selectItem(item: CulturalItem?) {
-        _selectedItem.value = item
+        _selectedEraFilter.value = if (era == ExplorerUiState.ALL_ERAS || _selectedEraFilter.value == era) null else era
     }
 
     fun clearFilters() {
@@ -107,6 +104,7 @@ class CultureExplorerViewModel(
                 item.shortDescription.contains(trimmedQuery, ignoreCase = true) ||
                 item.description.contains(trimmedQuery, ignoreCase = true) ||
                 item.significance.contains(trimmedQuery, ignoreCase = true) ||
+                item.historicalEra.contains(trimmedQuery, ignoreCase = true) ||
                 item.tags.any { it.contains(trimmedQuery, ignoreCase = true) } ||
                 (item.location != null && (
                     item.location.name.contains(trimmedQuery, ignoreCase = true) ||

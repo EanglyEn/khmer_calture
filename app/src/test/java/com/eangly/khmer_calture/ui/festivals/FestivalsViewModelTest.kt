@@ -1,6 +1,7 @@
 package com.eangly.khmer_calture.ui.festivals
 
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
+import com.eangly.khmer_calture.testing.FixedCurrentDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -10,7 +11,6 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -27,7 +27,8 @@ class FestivalsViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         repository = OfflineKhmerCultureRepository()
-        viewModel = FestivalsViewModel(repository)
+        // Pretend it is March, so April's Khmer New Year is the next festival.
+        viewModel = FestivalsViewModel(repository, FixedCurrentDate(month = 3))
     }
 
     @After
@@ -42,19 +43,20 @@ class FestivalsViewModelTest {
         val state = viewModel.uiState.value
         assertFalse(state.isLoading)
         assertTrue(state.festivals.isNotEmpty())
-        assertNotNull(state.selectedFestival)
         assertNull(state.selectedFilterSeason)
     }
 
     @Test
-    fun selectFestival_updatesSelectedFestival() = runTest {
+    fun festivals_areSortedSoonestFirst() = runTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val firstFestival = viewModel.uiState.value.festivals.first()
-        viewModel.selectFestival(firstFestival)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        assertEquals(firstFestival, viewModel.uiState.value.selectedFestival)
+        val state = viewModel.uiState.value
+        assertEquals("khmer_new_year", state.nextFestival?.id)
+        // March: April New Year, May Ploughing, Sep/Oct Pchum Ben, November Water Festival.
+        assertEquals(
+            listOf("khmer_new_year", "royal_ploughing_ceremony", "pchum_ben", "water_festival"),
+            state.festivals.map { it.id },
+        )
     }
 
     @Test

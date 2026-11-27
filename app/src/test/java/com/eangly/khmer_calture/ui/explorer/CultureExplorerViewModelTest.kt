@@ -28,7 +28,7 @@ class CultureExplorerViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         repository = OfflineKhmerCultureRepository()
-        viewModel = CultureExplorerViewModel(repository)
+        viewModel = CultureExplorerViewModel(repository, initialCategory = null, initialQuery = "")
     }
 
     @After
@@ -44,8 +44,19 @@ class CultureExplorerViewModelTest {
         assertFalse(state.isLoading)
         assertEquals(7, state.categories.size)
         assertTrue(state.filteredItems.isNotEmpty())
-        assertTrue(state.featuredItems.isNotEmpty())
-        assertNotNull(state.selectedItem)
+        assertFalse(state.hasActiveFilters)
+    }
+
+    @Test
+    fun initialArguments_fromNavigation_areApplied() = runTest {
+        val opened = CultureExplorerViewModel(repository, initialCategory = CultureCategory.CUISINE, initialQuery = "fish")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val state = opened.uiState.value
+        assertEquals(CultureCategory.CUISINE, state.selectedCategory)
+        assertEquals("fish", state.searchQuery)
+        assertTrue(state.filteredItems.any { it.id == "fish_amok" })
+        assertTrue(state.filteredItems.all { it.category == CultureCategory.CUISINE })
     }
 
     @Test
@@ -125,18 +136,6 @@ class CultureExplorerViewModelTest {
         val state = viewModel.uiState.value
         assertEquals(CultureCategory.CUISINE, state.selectedCategory)
         assertTrue(state.filteredItems.all { it.category == CultureCategory.CUISINE })
-    }
-
-    @Test
-    fun selectItem_updatesSelectedItem() = runTest {
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        val targetItem = viewModel.uiState.value.filteredItems.first { it.id == "bayon_temple" }
-        viewModel.selectItem(targetItem)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        val state = viewModel.uiState.value
-        assertEquals("bayon_temple", state.selectedItem?.id)
     }
 
     @Test

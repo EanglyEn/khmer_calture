@@ -3,71 +3,63 @@ package com.eangly.khmer_calture.ui.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.CulturalItem
+import com.eangly.khmer_calture.data.repository.FavoritesRepository
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
-import kotlinx.coroutines.flow.MutableStateFlow
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class CulturalDetailViewModel(
-    private val repository: KhmerCultureRepository
+data class DetailUiState(
+    val isLoading: Boolean = true,
+    val item: CulturalItem? = null,
+    val isFavorite: Boolean = false,
+    /** Other items in the same category, for "More like this". */
+    val related: List<CulturalItem> = emptyList(),
+    val notFound: Boolean = false,
+)
+
+/** One item's detail page. [itemId] comes from the navigation route via assisted injection. */
+@HiltViewModel(assistedFactory = CulturalDetailViewModel.Factory::class)
+class CulturalDetailViewModel @AssistedInject constructor(
+    @Assisted private val itemId: String,
+    repository: KhmerCultureRepository,
+    private val favoritesRepository: FavoritesRepository,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(DetailUiState())
-    val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
-
-    private val favorites = mutableSetOf<String>()
-
-    fun loadItem(itemId: String) {
-        _uiState.update { it.copy(itemId = itemId, isLoading = true, error = null) }
-        viewModelScope.launch {
-            val item = repository.getItemById(itemId)
-            if (item != null) {
-                _uiState.update {
-                    it.copy(
-                        culturalItem = item,
-                        isFavorite = favorites.contains(item.id),
-                        isLoading = false,
-                        error = null
-                    )
-                }
-            } else {
-                _uiState.update {
-                    it.copy(
-                        culturalItem = null,
-                        isLoading = false,
-                        error = "Item not found with id: $itemId"
-                    )
-                }
-            }
-        }
+    @AssistedFactory
+    interface Factory {
+        fun create(itemId: String): CulturalDetailViewModel
     }
 
-    fun setItemDirectly(item: CulturalItem?) {
-        if (item == null) {
-            _uiState.update { DetailUiState() }
-        } else {
-            _uiState.update {
-                it.copy(
-                    itemId = item.id,
-                    culturalItem = item,
-                    isFavorite = favorites.contains(item.id),
-                    isLoading = false,
-                    error = null
-                )
-            }
-        }
-    }
+    val uiState: StateFlow<DetailUiState> = combine(
+        repository.getAllItems(),
+        favoritesRepository.favoriteIds,
+    ) { items, favoriteIds ->
+        val item = items.firstOrNull { it.id.equals(itemId, ignoreCase = true) }
+            ?: return@combine DetailUiState(isLoading = false, notFound = true)
+        DetailUiState(
+            isLoading = false,
+            item = item,
+            isFavorite = item.id in favoriteIds,
+            related = items
+                .filter { it.category == item.category && it.id != item.id }
+                .sortedByDescending { it.isFeatured }
+                .take(MAX_RELATED),
+        )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, DetailUiState())
 
     fun toggleFavorite() {
-        val currentItem = _uiState.value.culturalItem ?: return
-        val id = currentItem.id
-        if (favorites.contains(id)) {
-            favorites.remove(id)
-        } else {
-            favorites.add(id)
-        }
-        _uiState.update { it.copy(isFavorite = favorites.contains(id)) }
+        val id = uiState.value.item?.id ?: return
+        viewModelScope.launch { favoritesRepository.toggleFavorite(id) }
+    }
+
+    private companion object {
+        const val MAX_RELATED = 6
     }
 }

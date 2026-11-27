@@ -1,0 +1,55 @@
+package com.eangly.khmer_calture.ui.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.eangly.khmer_calture.data.model.CulturalItem
+import com.eangly.khmer_calture.data.model.CultureCategory
+import com.eangly.khmer_calture.data.model.FestivalCalendar
+import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
+
+data class CategorySummary(val category: CultureCategory, val itemCount: Int)
+
+data class FactOfTheDay(val item: CulturalItem, val fact: String)
+
+data class HomeUiState(
+    val isLoading: Boolean = true,
+    val featured: List<CulturalItem> = emptyList(),
+    val categories: List<CategorySummary> = emptyList(),
+    val nextFestival: CulturalItem? = null,
+    val factOfTheDay: FactOfTheDay? = null,
+    val totalItems: Int = 0,
+)
+
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    repository: KhmerCultureRepository,
+    currentDate: CurrentDate,
+) : ViewModel() {
+
+    val uiState: StateFlow<HomeUiState> = repository.getAllItems()
+        .map { items ->
+            val festivals = items.filter { it.category == CultureCategory.FESTIVALS }
+            val withFacts = items.filter { it.funFacts.isNotEmpty() }
+            val day = currentDate.dayOfYear()
+            HomeUiState(
+                isLoading = false,
+                featured = items.filter { it.isFeatured },
+                categories = CultureCategory.entries.map { category ->
+                    CategorySummary(category, items.count { it.category == category })
+                },
+                nextFestival = FestivalCalendar.nextFestival(festivals, currentDate.month()),
+                factOfTheDay = withFacts.getOrNull(day % withFacts.size.coerceAtLeast(1))?.let { item ->
+                    FactOfTheDay(item, item.funFacts[day % item.funFacts.size])
+                },
+                totalItems = items.size,
+            )
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())
+}

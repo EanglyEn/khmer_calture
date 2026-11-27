@@ -28,7 +28,20 @@ private val DarkColorScheme = darkColorScheme(
     surface = TeakSurfaceDark,
     onSurface = TeakOnSurfaceDark,
     surfaceVariant = TeakSurfaceVariantDark,
-    onSurfaceVariant = TeakOnSurfaceVariantDark
+    onSurfaceVariant = TeakOnSurfaceVariantDark,
+    surfaceTint = KhmerGoldPrimaryDark,
+    surfaceDim = TeakSurfaceDimDark,
+    surfaceBright = TeakSurfaceBrightDark,
+    surfaceContainerLowest = TeakSurfaceContainerLowestDark,
+    surfaceContainerLow = TeakSurfaceContainerLowDark,
+    surfaceContainer = TeakSurfaceContainerDark,
+    surfaceContainerHigh = TeakSurfaceContainerHighDark,
+    surfaceContainerHighest = TeakSurfaceContainerHighestDark,
+    outline = TeakOutlineDark,
+    outlineVariant = TeakOutlineVariantDark,
+    inverseSurface = TeakInverseSurfaceDark,
+    inverseOnSurface = TeakInverseOnSurfaceDark,
+    inversePrimary = KhmerGoldPrimaryLight,
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -49,13 +62,27 @@ private val LightColorScheme = lightColorScheme(
     surface = TeakSurfaceLight,
     onSurface = TeakOnSurfaceLight,
     surfaceVariant = TeakSurfaceVariantLight,
-    onSurfaceVariant = TeakOnSurfaceVariantLight
+    onSurfaceVariant = TeakOnSurfaceVariantLight,
+    surfaceTint = KhmerGoldPrimaryLight,
+    surfaceDim = TeakSurfaceDimLight,
+    surfaceBright = TeakSurfaceBrightLight,
+    surfaceContainerLowest = TeakSurfaceContainerLowestLight,
+    surfaceContainerLow = TeakSurfaceContainerLowLight,
+    surfaceContainer = TeakSurfaceContainerLight,
+    surfaceContainerHigh = TeakSurfaceContainerHighLight,
+    surfaceContainerHighest = TeakSurfaceContainerHighestLight,
+    outline = TeakOutlineLight,
+    outlineVariant = TeakOutlineVariantLight,
+    inverseSurface = TeakInverseSurfaceLight,
+    inverseOnSurface = TeakInverseOnSurfaceLight,
+    inversePrimary = KhmerGoldPrimaryDark,
 )
 
 @Composable
 fun KhmerCultureTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    // Off by default: wallpaper-based colours would replace the Khmer gold & silk-red palette.
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -70,19 +97,6 @@ fun KhmerCultureTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        content = content
-    )
-}
-
-@Composable
-fun Khmer_caltureTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    KhmerCultureTheme(
-        darkTheme = darkTheme,
-        dynamicColor = dynamicColor,
         content = content
     )
 }
