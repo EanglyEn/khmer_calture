@@ -47,8 +47,8 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 
 ## Features
 
-- **Modern look:** an Angkor Wat photo header on Home, soft gold gradients with a faint Khmer flower-lattice pattern behind every screen, and a frosted-glass tab bar that content scrolls under.
-- **Home:** featured highlights, colourful category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
+- **Modern look:** an Angkor Wat photo header on Home, soft gold gradients with a faint Khmer flower-lattice pattern behind every screen, one calm gold-and-bronze palette (categories differ by icon, not colour), and a frosted-glass tab bar that content scrolls under.
+- **Home:** featured highlights, photo category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
 - **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
 - **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
 - **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".

@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.festivals
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -132,11 +133,10 @@ private fun FestivalCard(
         colors = CardDefaults.cardColors(
             containerColor = when {
                 isSelected -> MaterialTheme.colorScheme.primaryContainer
-                isNext -> MaterialTheme.colorScheme.tertiaryContainer
                 else -> glassCardColor()
             }
         ),
-        border = glassCardBorder(),
+        border = if (isNext) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else glassCardBorder(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
@@ -147,7 +147,7 @@ private fun FestivalCard(
                     Text(
                         stringResource(R.string.coming_up_next),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(bottom = 2.dp),
                     )
                 }

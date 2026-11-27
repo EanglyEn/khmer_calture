@@ -1,6 +1,7 @@
 package com.eangly.khmer_calture.ui.detail
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -204,7 +205,7 @@ private fun Hero(
                 icon = if (isInWishlist) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                 contentDescription = stringResource(if (isInWishlist) R.string.remove_from_wishlist else R.string.add_to_wishlist),
                 onClick = onWishlistToggle,
-                tint = if (isInWishlist) Color(0xFFFF8A80) else Color.White,
+                tint = if (isInWishlist) Color(0xFFF3C148) else Color.White,
             )
         }
         Column(
@@ -464,7 +465,8 @@ private fun FunFacts(facts: List<String>, modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(MaterialTheme.colorScheme.tertiaryContainer)
+                    .background(glassCardColor())
+                    .border(glassCardBorder(), RoundedCornerShape(20.dp))
                     .padding(16.dp),
                 verticalAlignment = Alignment.Top,
             ) {
@@ -472,20 +474,20 @@ private fun FunFacts(facts: List<String>, modifier: Modifier = Modifier) {
                     Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.tertiary),
+                        .background(MaterialTheme.colorScheme.primary),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         "${index + 1}",
                         style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onTertiary,
+                        color = MaterialTheme.colorScheme.onPrimary,
                     )
                 }
                 Spacer(Modifier.width(12.dp))
                 Text(
                     fact,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
             }

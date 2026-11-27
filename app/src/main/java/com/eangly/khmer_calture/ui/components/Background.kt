@@ -25,7 +25,7 @@ fun backgroundTopColor(): Color =
 
 /**
  * The app-wide background: a soft gold-to-cream gradient (deep brown in dark mode), two soft glows
- * in gold and silk red, and a faint repeating Khmer flower-lattice pattern (inspired by the
+ * in gold and bronze, and a faint repeating Khmer flower-lattice pattern (inspired by the
  * four-petal "phka" motifs carved on temple walls). Drawn once and cached; it doesn't scroll.
  */
 @Composable
@@ -35,7 +35,7 @@ fun KhmerBackground(modifier: Modifier = Modifier) {
     val top = backgroundTopColor()
     val bottom = scheme.surface
     val glowGold = scheme.primary.copy(alpha = if (isDark) 0.18f else 0.14f)
-    val glowRed = scheme.tertiary.copy(alpha = if (isDark) 0.14f else 0.08f)
+    val glowBronze = scheme.secondary.copy(alpha = if (isDark) 0.12f else 0.07f)
     val patternColor = scheme.onSurface.copy(alpha = if (isDark) 0.05f else 0.045f)
 
     Box(
@@ -48,8 +48,8 @@ fun KhmerBackground(modifier: Modifier = Modifier) {
                     center = Offset(size.width * 0.95f, size.height * 0.12f),
                     radius = size.width * 0.9f,
                 )
-                val red = Brush.radialGradient(
-                    listOf(glowRed, Color.Transparent),
+                val bronze = Brush.radialGradient(
+                    listOf(glowBronze, Color.Transparent),
                     center = Offset(0f, size.height * 0.6f),
                     radius = size.width * 0.85f,
                 )
@@ -71,7 +71,7 @@ fun KhmerBackground(modifier: Modifier = Modifier) {
                 onDrawBehind {
                     drawRect(base)
                     drawRect(gold)
-                    drawRect(red)
+                    drawRect(bronze)
                     var y = 0f
                     while (y < size.height) {
                         var x = 0f

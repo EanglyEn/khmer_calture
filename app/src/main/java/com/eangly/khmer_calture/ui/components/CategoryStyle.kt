@@ -15,13 +15,24 @@ data class CategoryStyle(val icon: ImageVector, val start: Color, val end: Color
     val brush: Brush get() = Brush.linearGradient(listOf(start, end))
 }
 
+/**
+ * One calm palette for every category (Khmer gold fading to temple bronze), so screens don't turn
+ * into a rainbow; categories are told apart by their icons instead.
+ */
+private val KhmerGold = Color(0xFFB8862B)
+private val TempleBronze = Color(0xFF5A3A14)
+
 val CultureCategory.style: CategoryStyle
-    get() = when (this) {
-        CultureCategory.ARCHITECTURE -> CategoryStyle(KhmerIcons.Prang, Color(0xFFB7811E), Color(0xFF6B3F0E))
-        CultureCategory.DANCE -> CategoryStyle(KhmerIcons.Apsara, Color(0xFFB3404F), Color(0xFF651424))
-        CultureCategory.FINE_ARTS -> CategoryStyle(KhmerIcons.ClayJar, Color(0xFF2F8277), Color(0xFF14453F))
-        CultureCategory.CLOTHING -> CategoryStyle(KhmerIcons.Krama, Color(0xFF8A4A9C), Color(0xFF451D57))
-        CultureCategory.FESTIVALS -> CategoryStyle(KhmerIcons.Lotus, Color(0xFFD8731E), Color(0xFF8E340B))
-        CultureCategory.CUISINE -> CategoryStyle(KhmerIcons.RiceBowl, Color(0xFF5E8F2C), Color(0xFF2B4F12))
-        CultureCategory.INSTRUMENTS -> CategoryStyle(KhmerIcons.Roneat, Color(0xFF4562A3), Color(0xFF1E2C5A))
-    }
+    get() = CategoryStyle(
+        icon = when (this) {
+            CultureCategory.ARCHITECTURE -> KhmerIcons.Prang
+            CultureCategory.DANCE -> KhmerIcons.Apsara
+            CultureCategory.FINE_ARTS -> KhmerIcons.ClayJar
+            CultureCategory.CLOTHING -> KhmerIcons.Krama
+            CultureCategory.FESTIVALS -> KhmerIcons.Lotus
+            CultureCategory.CUISINE -> KhmerIcons.RiceBowl
+            CultureCategory.INSTRUMENTS -> KhmerIcons.Roneat
+        },
+        start = KhmerGold,
+        end = TempleBronze,
+    )

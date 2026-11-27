@@ -66,6 +66,8 @@ import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.backgroundTopColor
 import com.eangly.khmer_calture.ui.components.bottomListPadding
+import com.eangly.khmer_calture.ui.components.glassCardBorder
+import com.eangly.khmer_calture.ui.components.glassCardColor
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.LanguagePickerButton
 import com.eangly.khmer_calture.ui.language.localName
@@ -329,7 +331,8 @@ private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifi
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
+        border = glassCardBorder(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -339,23 +342,23 @@ private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifi
                 Text(
                     festival.localTitle(),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
                     festival.otherTitle(),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     festival.shortDescription,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
+            Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

@@ -83,7 +83,7 @@ fun WishlistScreen(
                                 Icon(
                                     Icons.Rounded.Favorite,
                                     contentDescription = stringResource(R.string.remove_named_from_wishlist, item.localTitle()),
-                                    tint = MaterialTheme.colorScheme.tertiary,
+                                    tint = MaterialTheme.colorScheme.primary,
                                 )
                             }
                         },
