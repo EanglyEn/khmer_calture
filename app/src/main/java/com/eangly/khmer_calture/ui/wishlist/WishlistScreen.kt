@@ -1,4 +1,4 @@
-package com.eangly.khmer_calture.ui.saved
+package com.eangly.khmer_calture.ui.wishlist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +22,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.ItemRow
+import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.otherTitle
 
 @Composable
-fun SavedScreen(
-    uiState: SavedUiState,
+fun WishlistScreen(
+    uiState: WishlistUiState,
     onItemClick: (CulturalItem) -> Unit,
     onRemove: (CulturalItem) -> Unit,
     onExploreClick: () -> Unit,
@@ -43,11 +48,11 @@ fun SavedScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
     ) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 12.dp)) {
-            Text("Saved", style = MaterialTheme.typography.headlineMedium)
-            Text("បានរក្សាទុក", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(R.string.wishlist_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.wishlist_subtitle), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             if (uiState.items.isNotEmpty()) {
                 Text(
-                    if (uiState.items.size == 1) "1 item" else "${uiState.items.size} items",
+                    pluralStringResource(R.plurals.item_count, uiState.items.size, uiState.items.size),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -58,9 +63,9 @@ fun SavedScreen(
             uiState.isLoading -> Unit
             uiState.items.isEmpty() -> EmptyState(
                 icon = Icons.Rounded.FavoriteBorder,
-                title = "Nothing saved yet",
-                message = "Tap the heart on any temple, dance, dish or festival to keep it here.",
-                actionLabel = "Start exploring",
+                title = stringResource(R.string.wishlist_empty_title),
+                message = stringResource(R.string.wishlist_empty_message),
+                actionLabel = stringResource(R.string.start_exploring),
                 onAction = onExploreClick,
             )
             else -> LazyColumn(
@@ -77,7 +82,7 @@ fun SavedScreen(
                             IconButton(onClick = { onRemove(item) }) {
                                 Icon(
                                     Icons.Rounded.Favorite,
-                                    contentDescription = "Remove ${item.title} from saved",
+                                    contentDescription = stringResource(R.string.remove_named_from_wishlist, item.localTitle()),
                                     tint = MaterialTheme.colorScheme.tertiary,
                                 )
                             }

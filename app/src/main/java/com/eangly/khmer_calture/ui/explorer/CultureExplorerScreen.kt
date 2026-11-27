@@ -52,15 +52,20 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
+import com.eangly.khmer_calture.data.model.HistoricalPeriod
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.ItemRow
-import com.eangly.khmer_calture.ui.components.shortName
 import com.eangly.khmer_calture.ui.components.style
+import com.eangly.khmer_calture.ui.language.labelRes
+import com.eangly.khmer_calture.ui.language.shortNameRes
 
 @Composable
 fun CultureExplorerScreen(
@@ -83,8 +88,8 @@ fun CultureExplorerScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
     ) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) {
-            Text("Explore", style = MaterialTheme.typography.headlineMedium)
-            Text("ស្វែងយល់វប្បធម៌ខ្មែរ", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(R.string.explore_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.explore_subtitle), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         }
 
         SearchField(
@@ -103,7 +108,7 @@ fun CultureExplorerScreen(
                 FilterChip(
                     selected = uiState.selectedCategory == null,
                     onClick = { onCategorySelect(null) },
-                    label = { Text("All") },
+                    label = { Text(stringResource(R.string.filter_all)) },
                 )
             }
             items(uiState.categories) { category ->
@@ -111,7 +116,7 @@ fun CultureExplorerScreen(
                 FilterChip(
                     selected = selected,
                     onClick = { onCategorySelect(category) },
-                    label = { Text(category.shortName) },
+                    label = { Text(stringResource(category.shortNameRes)) },
                     leadingIcon = {
                         Icon(category.style.icon, contentDescription = null, modifier = Modifier.size(18.dp))
                     },
@@ -140,7 +145,7 @@ fun CultureExplorerScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (uiState.hasActiveFilters) {
-                TextButton(onClick = onClearFilters) { Text("Clear") }
+                TextButton(onClick = onClearFilters) { Text(stringResource(R.string.clear)) }
             } else {
                 Spacer(Modifier.size(8.dp))
             }
@@ -150,9 +155,9 @@ fun CultureExplorerScreen(
             uiState.isLoading -> Unit
             uiState.filteredItems.isEmpty() -> EmptyState(
                 icon = Icons.Rounded.SearchOff,
-                title = "Nothing found",
-                message = "No items match your search and filters. Try a different word, or clear the filters.",
-                actionLabel = "Clear filters",
+                title = stringResource(R.string.nothing_found),
+                message = stringResource(R.string.nothing_found_message),
+                actionLabel = stringResource(R.string.clear_filters),
                 onAction = onClearFilters,
             )
             else -> LazyColumn(
@@ -196,12 +201,12 @@ private fun SearchField(
     TextField(
         value = query,
         onValueChange = onQueryChange,
-        placeholder = { Text("Search temples, food, places…", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        placeholder = { Text(stringResource(R.string.explore_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Rounded.Clear, contentDescription = "Clear search")
+                    Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.clear_search))
                 }
             }
         },
@@ -227,7 +232,7 @@ private fun EraFilter(eras: List<String>, selectedEra: String?, onEraSelect: (St
         FilterChip(
             selected = selectedEra != null,
             onClick = { expanded = true },
-            label = { Text(selectedEra ?: "Any era") },
+            label = { Text(selectedEra?.let { eraLabel(it) } ?: stringResource(R.string.any_era)) },
             leadingIcon = { Icon(Icons.Rounded.History, contentDescription = null, modifier = Modifier.size(18.dp)) },
             trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp)) },
         )
@@ -235,7 +240,7 @@ private fun EraFilter(eras: List<String>, selectedEra: String?, onEraSelect: (St
             eras.forEach { era ->
                 val isAll = era == ExplorerUiState.ALL_ERAS
                 DropdownMenuItem(
-                    text = { Text(if (isAll) "Any era" else era) },
+                    text = { Text(if (isAll) stringResource(R.string.any_era) else eraLabel(era)) },
                     onClick = {
                         expanded = false
                         // The ViewModel toggles off a re-selected era; the menu should just set it.
@@ -247,4 +252,10 @@ private fun EraFilter(eras: List<String>, selectedEra: String?, onEraSelect: (St
     }
 }
 
-private fun resultsLabel(count: Int) = if (count == 1) "1 result" else "$count results"
+@Composable
+private fun resultsLabel(count: Int) = pluralStringResource(R.plurals.result_count, count, count)
+
+/** Era filter values are English keys; show them in the current language. */
+@Composable
+private fun eraLabel(era: String): String =
+    HistoricalPeriod.fromDisplayName(era)?.let { stringResource(it.labelRes) } ?: era

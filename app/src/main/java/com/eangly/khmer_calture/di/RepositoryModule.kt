@@ -1,8 +1,8 @@
 package com.eangly.khmer_calture.di
 
 import com.eangly.khmer_calture.data.repository.CurrentDate
-import com.eangly.khmer_calture.data.repository.DataStoreFavoritesRepository
-import com.eangly.khmer_calture.data.repository.FavoritesRepository
+import com.eangly.khmer_calture.data.repository.DataStoreWishlistRepository
+import com.eangly.khmer_calture.data.repository.WishlistRepository
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
 import com.eangly.khmer_calture.data.repository.SystemCurrentDate
@@ -23,7 +23,7 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindFavoritesRepository(impl: DataStoreFavoritesRepository): FavoritesRepository
+    abstract fun bindWishlistRepository(impl: DataStoreWishlistRepository): WishlistRepository
 
     @Binds
     abstract fun bindCurrentDate(impl: SystemCurrentDate): CurrentDate

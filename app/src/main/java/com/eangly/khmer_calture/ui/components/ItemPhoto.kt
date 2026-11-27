@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.eangly.khmer_calture.data.model.CulturalItem
+import com.eangly.khmer_calture.ui.language.localTitle
 
 /**
  * The item's real photo. While it loads, or if it can't (e.g. offline and not cached yet), the
@@ -32,7 +33,7 @@ fun ItemPhoto(
         )
         AsyncImage(
             model = item.imageUrl,
-            contentDescription = item.title,
+            contentDescription = item.localTitle(),
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )

@@ -1,7 +1,7 @@
 package com.eangly.khmer_calture.ui.detail
 
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
-import com.eangly.khmer_calture.testing.FakeFavoritesRepository
+import com.eangly.khmer_calture.testing.FakeWishlistRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -21,12 +21,12 @@ class CulturalDetailViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private val repository = OfflineKhmerCultureRepository()
-    private lateinit var favorites: FakeFavoritesRepository
+    private lateinit var wishlist: FakeWishlistRepository
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        favorites = FakeFavoritesRepository()
+        wishlist = FakeWishlistRepository()
     }
 
     @After
@@ -34,7 +34,7 @@ class CulturalDetailViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModelFor(itemId: String) = CulturalDetailViewModel(itemId, repository, favorites)
+    private fun viewModelFor(itemId: String) = CulturalDetailViewModel(itemId, repository, wishlist)
 
     @Test
     fun validId_loadsItemAndRelatedItemsFromSameCategory() = runTest {
@@ -62,27 +62,27 @@ class CulturalDetailViewModelTest {
     }
 
     @Test
-    fun toggleFavorite_savesAndUnsavesThroughRepository() = runTest {
+    fun toggleWishlist_addsAndRemovesThroughRepository() = runTest {
         val viewModel = viewModelFor("angkor_wat")
         testDispatcher.scheduler.advanceUntilIdle()
-        assertFalse(viewModel.uiState.value.isFavorite)
+        assertFalse(viewModel.uiState.value.isInWishlist)
 
-        viewModel.toggleFavorite()
+        viewModel.toggleWishlist()
         testDispatcher.scheduler.advanceUntilIdle()
-        assertTrue(viewModel.uiState.value.isFavorite)
-        assertTrue("angkor_wat" in favorites.favoriteIds.value)
+        assertTrue(viewModel.uiState.value.isInWishlist)
+        assertTrue("angkor_wat" in wishlist.wishlistIds.value)
 
-        viewModel.toggleFavorite()
+        viewModel.toggleWishlist()
         testDispatcher.scheduler.advanceUntilIdle()
-        assertFalse(viewModel.uiState.value.isFavorite)
+        assertFalse(viewModel.uiState.value.isInWishlist)
     }
 
     @Test
-    fun favoriteSavedElsewhere_showsAsFavorite() = runTest {
-        favorites = FakeFavoritesRepository(initial = setOf("fish_amok"))
+    fun itemAlreadyInWishlist_showsAsInWishlist() = runTest {
+        wishlist = FakeWishlistRepository(initial = setOf("fish_amok"))
         val viewModel = viewModelFor("fish_amok")
         testDispatcher.scheduler.advanceUntilIdle()
 
-        assertTrue(viewModel.uiState.value.isFavorite)
+        assertTrue(viewModel.uiState.value.isInWishlist)
     }
 }

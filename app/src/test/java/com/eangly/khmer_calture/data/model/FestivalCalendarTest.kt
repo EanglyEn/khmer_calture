@@ -27,6 +27,16 @@ class FestivalCalendarTest {
     }
 
     @Test
+    fun monthBadge_usesTheGivenMonthNames() {
+        val khmerMonths = listOf(
+            "មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា",
+            "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ",
+        )
+        assertEquals("មេសា", FestivalCalendar.monthBadge(festival("khmer_new_year"), khmerMonths))
+        assertEquals("កញ្ញា–តុលា", FestivalCalendar.monthBadge(festival("pchum_ben"), khmerMonths))
+    }
+
+    @Test
     fun nonFestivalItems_haveNoDate() {
         val temple = festival("angkor_wat")
         assertTrue(FestivalCalendar.months(temple).isEmpty())

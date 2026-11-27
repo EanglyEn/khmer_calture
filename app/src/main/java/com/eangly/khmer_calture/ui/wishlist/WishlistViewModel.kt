@@ -1,9 +1,9 @@
-package com.eangly.khmer_calture.ui.saved
+package com.eangly.khmer_calture.ui.wishlist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.CulturalItem
-import com.eangly.khmer_calture.data.repository.FavoritesRepository
+import com.eangly.khmer_calture.data.repository.WishlistRepository
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,25 +13,25 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-data class SavedUiState(
+data class WishlistUiState(
     val isLoading: Boolean = true,
     val items: List<CulturalItem> = emptyList(),
 )
 
 @HiltViewModel
-class SavedViewModel @Inject constructor(
+class WishlistViewModel @Inject constructor(
     repository: KhmerCultureRepository,
-    private val favoritesRepository: FavoritesRepository,
+    private val wishlistRepository: WishlistRepository,
 ) : ViewModel() {
 
-    val uiState: StateFlow<SavedUiState> = combine(
+    val uiState: StateFlow<WishlistUiState> = combine(
         repository.getAllItems(),
-        favoritesRepository.favoriteIds,
-    ) { items, favoriteIds ->
-        SavedUiState(isLoading = false, items = items.filter { it.id in favoriteIds }.sortedBy { it.title })
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, SavedUiState())
+        wishlistRepository.wishlistIds,
+    ) { items, wishlistIds ->
+        WishlistUiState(isLoading = false, items = items.filter { it.id in wishlistIds }.sortedBy { it.title })
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, WishlistUiState())
 
     fun remove(itemId: String) {
-        viewModelScope.launch { favoritesRepository.toggleFavorite(itemId) }
+        viewModelScope.launch { wishlistRepository.toggleWishlist(itemId) }
     }
 }

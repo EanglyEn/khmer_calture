@@ -22,12 +22,12 @@ class AppNavigatorTest {
 
     @Test
     fun detail_belongsToTheTabItWasOpenedFrom() {
-        navigator.selectTab(TopLevelTab.SAVED)
+        navigator.selectTab(TopLevelTab.WISHLIST)
         navigator.openDetail("angkor_wat", fromList = true)
 
-        assertEquals(TopLevelTab.SAVED, navigator.currentTab)
+        assertEquals(TopLevelTab.WISHLIST, navigator.currentTab)
         assertTrue(navigator.goBack())
-        assertEquals(Route.Saved, backStack.last())
+        assertEquals(Route.Wishlist, backStack.last())
     }
 
     @Test
@@ -62,14 +62,14 @@ class AppNavigatorTest {
 
     @Test
     fun topicSearchFromADetail_backReturnsToThatDetail() {
-        navigator.selectTab(TopLevelTab.SAVED)
+        navigator.selectTab(TopLevelTab.WISHLIST)
         navigator.openDetail("apsara_dance", fromList = true)
         navigator.showSearchResults("Pinpeat")
 
         assertEquals(TopLevelTab.EXPLORE, navigator.currentTab)
         navigator.goBack()
         assertEquals(Route.Detail("apsara_dance"), backStack.last())
-        assertEquals(TopLevelTab.SAVED, navigator.currentTab)
+        assertEquals(TopLevelTab.WISHLIST, navigator.currentTab)
     }
 
     @Test

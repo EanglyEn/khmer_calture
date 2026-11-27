@@ -1,3 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Khmer Culture</string>
+    <string name="logo_description">Khmer Culture logo</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_explore">Explore</string>
+    <string name="tab_festivals">Festivals</string>
+    <string name="tab_wishlist">Wishlist</string>
+
+    <!-- Language picker -->
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+
+    <!-- Home. "*_subtitle" strings show the other language under the title. -->
+    <string name="home_title">Khmer Culture</string>
+    <string name="home_title_subtitle">វប្បធម៌ខ្មែរ</string>
+    <string name="home_intro">Discover %1$d treasures of Cambodian heritage, from Angkor\'s temples to the music of the Pinpeat.</string>
+    <string name="home_search_hint">Search temples, dances, food…</string>
+    <string name="featured">Featured</string>
+    <string name="featured_subtitle">លេចធ្លោ</string>
+    <string name="explore_by_category">Explore by category</string>
+    <string name="explore_by_category_subtitle">ស្វែងរកតាមប្រភេទ</string>
+    <string name="next_festival">Next festival</string>
+    <string name="next_festival_subtitle">ពិធីបុណ្យខាងមុខ</string>
+    <string name="all_festivals">All festivals</string>
+    <string name="did_you_know">Did you know?</string>
+    <string name="fact_from">From: %1$s →</string>
+    <plurals name="item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+
+    <!-- Explore -->
+    <string name="explore_title">Explore</string>
+    <string name="explore_subtitle">ស្វែងយល់វប្បធម៌ខ្មែរ</string>
+    <string name="explore_search_hint">Search temples, food, places…</string>
+    <string name="clear_search">Clear search</string>
+    <string name="filter_all">All</string>
+    <string name="any_era">Any era</string>
+    <string name="clear">Clear</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="nothing_found_message">No items match your search and filters. Try a different word, or clear the filters.</string>
+    <string name="clear_filters">Clear filters</string>
+    <plurals name="result_count">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+
+    <!-- Eras -->
+    <string name="era_pre_angkorian">Pre-Angkorian Era</string>
+    <string name="era_angkorian">Angkorian Era</string>
+    <string name="era_post_angkorian">Post-Angkorian Era</string>
+    <string name="era_modern">Modern Era</string>
+
+    <!-- Short category names for chips -->
+    <string name="category_short_architecture">Temples</string>
+    <string name="category_short_dance">Dance</string>
+    <string name="category_short_fine_arts">Arts &amp; Crafts</string>
+    <string name="category_short_clothing">Clothing</string>
+    <string name="category_short_festivals">Festivals</string>
+    <string name="category_short_cuisine">Food</string>
+    <string name="category_short_instruments">Music</string>
+
+    <!-- Festivals -->
+    <string name="festivals_title">Festivals</string>
+    <string name="festivals_subtitle">ពិធីបុណ្យ និងប្រពៃណីខ្មែរ</string>
+    <string name="festivals_intro">Cambodia\'s year of celebrations, soonest first.</string>
+    <string name="season_all">All Seasons</string>
+    <string name="season_dry">Dry Season (Nov–Apr)</string>
+    <string name="season_monsoon">Monsoon (May–Oct)</string>
+    <string name="season_lunar">Lunar Calendar</string>
+    <string name="coming_up_next">COMING UP NEXT</string>
+    <string name="lunar">Lunar</string>
+    <string name="no_festivals_title">No festivals in this season</string>
+    <string name="no_festivals_message">Try another season, or show all festivals.</string>
+    <string name="show_all">Show all</string>
+    <plurals name="day_count">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string-array name="short_months">
+        <item>JAN</item><item>FEB</item><item>MAR</item><item>APR</item>
+        <item>MAY</item><item>JUN</item><item>JUL</item><item>AUG</item>
+        <item>SEP</item><item>OCT</item><item>NOV</item><item>DEC</item>
+    </string-array>
+
+    <!-- Wishlist -->
+    <string name="wishlist_title">Wishlist</string>
+    <string name="wishlist_subtitle">បញ្ជីប្រាថ្នា</string>
+    <string name="wishlist_empty_title">Your wishlist is empty</string>
+    <string name="wishlist_empty_message">Tap the heart on any temple, dance, dish or festival to add it to your wishlist.</string>
+    <string name="start_exploring">Start exploring</string>
+    <string name="remove_named_from_wishlist">Remove %1$s from wishlist</string>
+
+    <!-- Detail -->
+    <string name="back">Back</string>
+    <string name="go_back">Go back</string>
+    <string name="add_to_wishlist">Add to wishlist</string>
+    <string name="remove_from_wishlist">Remove from wishlist</string>
+    <string name="item_not_found">Item not found</string>
+    <string name="item_not_found_message">This item isn\'t available any more.</string>
+    <string name="photo_credit">Photo: %1$s · %2$s · Wikimedia Commons</string>
+    <string name="open_photo_source">Open photo source</string>
+    <string name="fact_era">Era</string>
+    <string name="fact_where">Where</string>
+    <string name="fact_category">Category</string>
+    <string name="fact_unesco">UNESCO</string>
+    <string name="overview">Overview</string>
+    <string name="why_it_matters">Why it matters</string>
+    <string name="related_topics">Related topics</string>
+    <string name="more_like_this">More like this</string>
+    <string name="content_in_english_note">Descriptions are in English for now.</string>
+
+    <string name="about_architecture">Architecture</string>
+    <string name="built_by">Built by</string>
+    <string name="style">Style</string>
+    <string name="construction">Construction</string>
+    <string name="key_features">Key features</string>
+    <string name="about_dance">About the dance</string>
+    <string name="dance_type">Type</string>
+    <string name="costume">Costume</string>
+    <string name="hand_gestures">Hand gestures</string>
+    <string name="hand_gestures_value">%1$d codified gestures (kbach)</string>
+    <string name="key_performances">Key performances</string>
+    <string name="about_craft">About the craft</string>
+    <string name="medium">Medium</string>
+    <string name="origin">Origin</string>
+    <string name="how_its_made">How it\'s made</string>
+    <string name="about_garment">About the garment</string>
+    <string name="garment">Garment</string>
+    <string name="material">Material</string>
+    <string name="when_worn">When it\'s worn</string>
+    <string name="worn_by">Worn by</string>
+    <string name="about_festival">When &amp; how it\'s celebrated</string>
+    <string name="date">Date</string>
+    <string name="duration">Duration</string>
+    <string name="traditions">Traditions</string>
+    <string name="activities">Activities</string>
+    <string name="about_dish">About the dish</string>
+    <string name="flavour">Flavour</string>
+    <string name="spice_level">Spice level</string>
+    <string name="key_ingredients">Key ingredients</string>
+    <string name="about_instrument">About the instrument</string>
+    <string name="instrument_family">Family</string>
+    <string name="ensemble">Ensemble</string>
+    <string name="how_played">How it\'s played</string>
+    <string name="made_from">Made from</string>
+
+    <!-- Tablet detail placeholder -->
+    <string name="detail_placeholder_title">Choose something to explore</string>
+    <string name="detail_placeholder_message">Its story will appear here.</string>
 </resources>

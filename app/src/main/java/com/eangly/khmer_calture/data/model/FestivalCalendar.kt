@@ -26,13 +26,16 @@ object FestivalCalendar {
         return "lunar" in date || "moon" in date
     }
 
-    /** Short month label for a badge, e.g. "APR", or "SEP–OCT" when it spans two months. */
-    fun monthBadge(item: CulturalItem): String {
+    /**
+     * Short month label for a badge, e.g. "APR", or "SEP–OCT" when it spans two months.
+     * [shortMonths] are the 12 month names to use (the UI passes them in the current language).
+     */
+    fun monthBadge(item: CulturalItem, shortMonths: List<String> = DEFAULT_SHORT_MONTHS): String {
         val months = months(item)
         return when {
             months.isEmpty() -> "—"
-            months.size == 1 -> shortMonth(months.first())
-            else -> "${shortMonth(months.first())}–${shortMonth(months.last())}"
+            months.size == 1 -> shortMonths[months.first() - 1]
+            else -> "${shortMonths[months.first() - 1]}–${shortMonths[months.last() - 1]}"
         }
     }
 
@@ -56,7 +59,7 @@ object FestivalCalendar {
     private fun monthsUntil(item: CulturalItem, currentMonth: Int): Int =
         months(item).minOfOrNull { (it - currentMonth + 12) % 12 } ?: Int.MAX_VALUE
 
-    private fun shortMonth(month: Int): String = MONTHS[month - 1].take(3).uppercase()
+    private val DEFAULT_SHORT_MONTHS = MONTHS.map { it.take(3).uppercase() }
 
     private fun dateText(item: CulturalItem): String? =
         (item.details as? CategoryDetails.Festivals)?.seasonOrDate

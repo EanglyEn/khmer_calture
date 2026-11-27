@@ -30,7 +30,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
   <img src="docs/images/screenshots/explore.png" alt="Explore screen with search and filters" width="160" />
   <img src="docs/images/screenshots/detail.png" alt="Detail page for Robam Tep Apsara" width="160" />
   <img src="docs/images/screenshots/festivals.png" alt="Festivals, soonest first" width="160" />
-  <img src="docs/images/screenshots/saved.png" alt="Saved items" width="160" />
+  <img src="docs/images/screenshots/wishlist.png" alt="Wishlist" width="160" />
 </p>
 
 ## Categories
@@ -52,10 +52,10 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
 - **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".
 - **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar.
-- **Saved:** tap the heart on any item to keep it. Saved items stay after the app is closed.
+- **Wishlist:** tap the heart on any item to add it to your wishlist. It stays after the app is closed.
 - **Back always works:** every screen is on a back stack, so Back returns to where you came from, and to Home before leaving the app.
 - **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
-- **Bilingual:** English and Khmer (ខ្មែរ) names throughout.
+- **English or Khmer (ខ្មែរ):** switch the whole interface with the 🌐 button on Home (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Long descriptions are English for now.
 
 ## Tech stack
 
@@ -68,7 +68,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 | Architecture | MVVM with `ViewModel`, Kotlin Coroutines, `StateFlow` |
 | Dependency injection | Hilt (singleton repositories, assisted injection for screen arguments) |
 | Images | Coil (one shared, Hilt-provided image loader with memory and disk cache) |
-| Storage | DataStore Preferences (saved items) |
+| Storage | DataStore Preferences (wishlist) |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
 
 - **Min SDK:** 24 (Android 7.0)
@@ -106,7 +106,11 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew testDebugUnitTest
 ```
 
-There are 59 unit tests covering the data layer, all ViewModels and the navigation rules.
+There are 64 unit tests covering the data layer, all ViewModels, the navigation rules and that every English text has a Khmer translation.
+
+## Translations
+
+All on-screen text lives in string resources: English in `app/src/main/res/values/strings.xml`, Khmer in `app/src/main/res/values-km/strings.xml`. When you add a string, add it to both files; the `TranslationsTest` unit test fails if one is missing.
 
 ## Project structure
 
@@ -117,16 +121,17 @@ app/src/main/java/com/eangly/khmer_calture/
 ├── di/                            # Hilt modules: which implementation to inject, singletons
 ├── data/
 │   ├── model/                     # CulturalItem, CultureCategory, HistoricalPeriod, FestivalCalendar
-│   └── repository/                # Culture data, saved items (DataStore), today's date
+│   └── repository/                # Culture data, wishlist (DataStore), today's date
 └── ui/
     ├── KhmerCultureApp.kt         # App shell: tab bar / rail, NavDisplay, list-detail on tablets
     ├── navigation/                # Routes, tabs and AppNavigator (back-stack rules)
+    ├── language/                  # In-app language switch and bilingual helpers
     ├── components/                # Shared cards, category artwork, empty states
     ├── home/                      # Home screen
     ├── explorer/                  # Search and filters
     ├── detail/                    # Item detail page
     ├── festivals/                 # Festival guide
-    ├── saved/                     # Saved items
+    ├── wishlist/                  # Wishlist
     └── theme/                     # Khmer gold, silk red and teak colour palette
 tools/
 └── generate_launcher_icon.py      # Generates the launcher icon
@@ -137,7 +142,7 @@ tools/
 Hilt creates one shared (singleton) instance of each repository for the whole app and passes it to the ViewModels that need it:
 
 - `KhmerCultureRepository` → `OfflineKhmerCultureRepository` (the built-in data)
-- `FavoritesRepository` → `DataStoreFavoritesRepository` (saved items, on disk)
+- `WishlistRepository` → `DataStoreWishlistRepository` (the wishlist, on disk)
 - `DataStore<Preferences>`, which must be a singleton so two instances never write the same file
 - Coil's `ImageLoader`, so all photos share one memory and disk cache
 
@@ -159,11 +164,12 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 
 ## Roadmap
 
-- [x] Save favourites between app launches
+- [x] Wishlist kept between app launches
 - [x] Real photos for every item (Wikimedia Commons, loaded with Coil)
 - [ ] Bundle photos for fully offline use
 - [ ] Real audio playback for instruments, music and narration
-- [ ] Full Khmer-language interface
+- [x] Khmer-language interface (menus, buttons, labels)
+- [ ] Translate item descriptions, facts and details into Khmer (needs native-speaker review)
 - [ ] Remove unused dependencies (CameraX, Room, Retrofit and others)
 
 ## Photo credits

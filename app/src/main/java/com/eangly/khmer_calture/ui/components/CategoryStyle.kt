@@ -25,15 +25,3 @@ val CultureCategory.style: CategoryStyle
         CultureCategory.CUISINE -> CategoryStyle(KhmerIcons.RiceBowl, Color(0xFF5E8F2C), Color(0xFF2B4F12))
         CultureCategory.INSTRUMENTS -> CategoryStyle(KhmerIcons.Roneat, Color(0xFF4562A3), Color(0xFF1E2C5A))
     }
-
-/** Short label for chips, e.g. "Architecture" instead of "Architectural Wonders". */
-val CultureCategory.shortName: String
-    get() = when (this) {
-        CultureCategory.ARCHITECTURE -> "Temples"
-        CultureCategory.DANCE -> "Dance"
-        CultureCategory.FINE_ARTS -> "Arts & Crafts"
-        CultureCategory.CLOTHING -> "Clothing"
-        CultureCategory.FESTIVALS -> "Festivals"
-        CultureCategory.CUISINE -> "Food"
-        CultureCategory.INSTRUMENTS -> "Music"
-    }

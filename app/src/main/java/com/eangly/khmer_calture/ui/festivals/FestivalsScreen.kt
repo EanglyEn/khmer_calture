@@ -35,12 +35,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.home.DateBadge
+import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.otherTitle
+import com.eangly.khmer_calture.ui.language.seasonLabelRes
 
 @Composable
 fun FestivalsScreen(
@@ -57,11 +63,11 @@ fun FestivalsScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)),
     ) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) {
-            Text("Festivals", style = MaterialTheme.typography.headlineMedium)
-            Text("ពិធីបុណ្យ និងប្រពៃណីខ្មែរ", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(stringResource(R.string.festivals_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.festivals_subtitle), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(4.dp))
             Text(
-                "Cambodia's year of celebrations, soonest first.",
+                stringResource(R.string.festivals_intro),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -76,7 +82,7 @@ fun FestivalsScreen(
                 FilterChip(
                     selected = if (isAll) uiState.selectedFilterSeason == null else uiState.selectedFilterSeason == season,
                     onClick = { onSeasonSelect(season) },
-                    label = { Text(season) },
+                    label = { Text(stringResource(seasonLabelRes(season))) },
                 )
             }
         }
@@ -84,9 +90,9 @@ fun FestivalsScreen(
         if (!uiState.isLoading && uiState.festivals.isEmpty()) {
             EmptyState(
                 icon = Icons.Rounded.EventBusy,
-                title = "No festivals in this season",
-                message = "Try another season, or show all festivals.",
-                actionLabel = "Show all",
+                title = stringResource(R.string.no_festivals_title),
+                message = stringResource(R.string.no_festivals_message),
+                actionLabel = stringResource(R.string.show_all),
                 onAction = { onSeasonSelect(FestivalsUiState.ALL_SEASONS) },
             )
         } else {
@@ -136,14 +142,14 @@ private fun FestivalCard(
             Column(Modifier.weight(1f)) {
                 if (isNext) {
                     Text(
-                        "COMING UP NEXT",
+                        stringResource(R.string.coming_up_next),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.padding(bottom = 2.dp),
                     )
                 }
-                Text(item.title, style = MaterialTheme.typography.titleMedium)
-                Text(item.khmerTitle, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(item.localTitle(), style = MaterialTheme.typography.titleMedium)
+                Text(item.otherTitle(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     item.shortDescription,
@@ -164,7 +170,7 @@ private fun FestivalCard(
                         Icon(Icons.Rounded.Schedule, null, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(
-                            if (details.durationDays == 1) "1 day" else "${details.durationDays} days",
+                            pluralStringResource(R.plurals.day_count, details.durationDays, details.durationDays),
                             style = MaterialTheme.typography.labelMedium,
                         )
                     }

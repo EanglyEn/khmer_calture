@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -38,6 +39,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.ui.components.AppLogo
 import com.eangly.khmer_calture.ui.detail.CulturalDetailScreen
 import com.eangly.khmer_calture.ui.detail.CulturalDetailViewModel
@@ -50,8 +52,8 @@ import com.eangly.khmer_calture.ui.home.HomeViewModel
 import com.eangly.khmer_calture.ui.navigation.AppNavigator
 import com.eangly.khmer_calture.ui.navigation.Route
 import com.eangly.khmer_calture.ui.navigation.TopLevelTab
-import com.eangly.khmer_calture.ui.saved.SavedScreen
-import com.eangly.khmer_calture.ui.saved.SavedViewModel
+import com.eangly.khmer_calture.ui.wishlist.WishlistScreen
+import com.eangly.khmer_calture.ui.wishlist.WishlistViewModel
 
 /** Width from which the app uses a navigation rail and shows list and detail side by side. */
 private val WideLayoutMinWidth = 600.dp
@@ -81,7 +83,7 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                             selected = selected,
                             onClick = { navigator.selectTab(tab) },
                             icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
-                            label = { Text(tab.label) },
+                            label = { Text(stringResource(tab.labelRes)) },
                         )
                     }
                 }
@@ -105,7 +107,7 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                             selected = selected,
                             onClick = { navigator.selectTab(tab) },
                             icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
-                            label = { Text(tab.label) },
+                            label = { Text(stringResource(tab.labelRes)) },
                         )
                     }
                     Spacer(Modifier.weight(1f))
@@ -167,12 +169,12 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                         )
                     }
 
-                    entry<Route.Saved>(
+                    entry<Route.Wishlist>(
                         metadata = ListDetailSceneStrategy.listPane(detailPlaceholder = { DetailPlaceholder() }),
                     ) {
-                        val viewModel = hiltViewModel<SavedViewModel>()
+                        val viewModel = hiltViewModel<WishlistViewModel>()
                         val state by viewModel.uiState.collectAsStateWithLifecycle()
-                        SavedScreen(
+                        WishlistScreen(
                             uiState = state,
                             onItemClick = { navigator.openDetail(it.id, fromList = true) },
                             onRemove = { viewModel.remove(it.id) },
@@ -189,7 +191,7 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                         CulturalDetailScreen(
                             uiState = state,
                             onBackClick = { navigator.goBack() },
-                            onFavoriteToggle = viewModel::toggleFavorite,
+                            onWishlistToggle = viewModel::toggleWishlist,
                             onRelatedClick = { navigator.openDetail(it.id, fromList = false) },
                             onTagClick = { tag -> navigator.showSearchResults(tag) },
                             isFullScreen = !isWide,
@@ -213,9 +215,9 @@ private fun DetailPlaceholder() {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             AppLogo(size = 96.dp)
             Spacer(Modifier.height(16.dp))
-            Text("Choose something to explore", style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Text(stringResource(R.string.detail_placeholder_title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             Text(
-                "Its story will appear here.",
+                stringResource(R.string.detail_placeholder_message),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -25,9 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.data.model.CulturalItem
+import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.otherTitle
+import com.eangly.khmer_calture.ui.language.shortNameRes
 
 /** A list row: artwork thumbnail on the left, title, Khmer title, summary and place on the right. */
 @Composable
@@ -56,13 +60,13 @@ fun ItemRow(
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    item.title,
+                    item.localTitle(),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    item.khmerTitle,
+                    item.otherTitle(),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -127,19 +131,19 @@ fun FeaturedCard(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    item.category.shortName.uppercase(),
+                    stringResource(item.category.shortNameRes).uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White.copy(alpha = 0.85f),
                 )
                 Text(
-                    item.title,
+                    item.localTitle(),
                     style = MaterialTheme.typography.titleLarge,
                     color = Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    item.khmerTitle,
+                    item.otherTitle(),
                     style = MaterialTheme.typography.labelLarge,
                     color = Color.White.copy(alpha = 0.9f),
                     maxLines = 1,
@@ -169,9 +173,9 @@ fun CompactItemCard(
             modifier = Modifier.fillMaxWidth().height(96.dp),
         )
         Column(Modifier.padding(12.dp)) {
-            Text(item.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.localTitle(), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                item.khmerTitle,
+                item.otherTitle(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,

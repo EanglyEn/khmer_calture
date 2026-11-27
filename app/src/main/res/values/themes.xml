@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Khmer_calture" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- AppCompat theme: needed for the in-app language switch (AppCompatActivity). -->
+    <style name="Theme.Khmer_calture" parent="Theme.AppCompat.DayNight.NoActionBar" />
 </resources>

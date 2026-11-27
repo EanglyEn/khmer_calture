@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -41,8 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.FestivalCalendar
@@ -53,6 +57,10 @@ import com.eangly.khmer_calture.ui.components.ItemPhoto
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.style
+import com.eangly.khmer_calture.ui.language.LanguagePickerButton
+import com.eangly.khmer_calture.ui.language.localName
+import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.otherTitle
 
 @Composable
 fun HomeScreen(
@@ -75,8 +83,8 @@ fun HomeScreen(
             if (uiState.featured.isNotEmpty()) {
                 item {
                     SectionHeader(
-                        title = "Featured",
-                        khmerTitle = "លេចធ្លោ",
+                        title = stringResource(R.string.featured),
+                        subtitle = stringResource(R.string.featured_subtitle),
                         modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
                     )
                 }
@@ -98,8 +106,8 @@ fun HomeScreen(
 
             item {
                 SectionHeader(
-                    title = "Explore by category",
-                    khmerTitle = "ស្វែងរកតាមប្រភេទ",
+                    title = stringResource(R.string.explore_by_category),
+                    subtitle = stringResource(R.string.explore_by_category_subtitle),
                     modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 28.dp, bottom = 8.dp),
                 )
             }
@@ -123,9 +131,9 @@ fun HomeScreen(
             uiState.nextFestival?.let { festival ->
                 item {
                     SectionHeader(
-                        title = "Next festival",
-                        khmerTitle = "ពិធីបុណ្យខាងមុខ",
-                        actionLabel = "All festivals",
+                        title = stringResource(R.string.next_festival),
+                        subtitle = stringResource(R.string.next_festival_subtitle),
+                        actionLabel = stringResource(R.string.all_festivals),
                         onAction = onSeeAllFestivals,
                         modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 28.dp, bottom = 8.dp),
                     )
@@ -169,18 +177,19 @@ private fun HomeHeader(totalItems: Int, onSearchClick: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppLogo(size = 52.dp)
             Spacer(Modifier.width(14.dp))
-            Column {
-                Text("Khmer Culture", style = MaterialTheme.typography.headlineSmall)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "វប្បធម៌ខ្មែរ",
+                    stringResource(R.string.home_title_subtitle),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
+            LanguagePickerButton()
         }
         Spacer(Modifier.height(14.dp))
         Text(
-            "Discover $totalItems treasures of Cambodian heritage, from Angkor's temples to the music of the Pinpeat.",
+            stringResource(R.string.home_intro, totalItems),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -199,7 +208,7 @@ private fun HomeHeader(totalItems: Int, onSearchClick: () -> Unit) {
                 Icon(Icons.Rounded.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "Search temples, dances, food…",
+                    stringResource(R.string.home_search_hint),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -230,14 +239,14 @@ private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier
             )
             Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {
                 Text(
-                    summary.category.displayName,
+                    summary.category.localName(),
                     style = MaterialTheme.typography.titleSmall,
                     color = Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    "${summary.itemCount} items",
+                    pluralStringResource(R.plurals.item_count, summary.itemCount, summary.itemCount),
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.85f),
                 )
@@ -271,12 +280,12 @@ private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifi
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    festival.title,
+                    festival.localTitle(),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                 )
                 Text(
-                    festival.khmerTitle,
+                    festival.otherTitle(),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
                 )
@@ -313,7 +322,7 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                FestivalCalendar.monthBadge(festival),
+                FestivalCalendar.monthBadge(festival, stringArrayResource(R.array.short_months).toList()),
                 style = MaterialTheme.typography.labelMedium,
                 color = Color.White,
                 maxLines = 1,
@@ -342,7 +351,7 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
                 )
                 Spacer(Modifier.width(3.dp))
                 Text(
-                    "Lunar",
+                    stringResource(R.string.lunar),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
@@ -370,7 +379,7 @@ private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: 
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    "Did you know?",
+                    stringResource(R.string.did_you_know),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -383,7 +392,7 @@ private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: 
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                "From: ${fact.item.title} →",
+                stringResource(R.string.fact_from, fact.item.localTitle()),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )

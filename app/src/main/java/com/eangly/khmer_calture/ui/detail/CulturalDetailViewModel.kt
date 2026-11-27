@@ -3,7 +3,7 @@ package com.eangly.khmer_calture.ui.detail
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.CulturalItem
-import com.eangly.khmer_calture.data.repository.FavoritesRepository
+import com.eangly.khmer_calture.data.repository.WishlistRepository
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 data class DetailUiState(
     val isLoading: Boolean = true,
     val item: CulturalItem? = null,
-    val isFavorite: Boolean = false,
+    val isInWishlist: Boolean = false,
     /** Other items in the same category, for "More like this". */
     val related: List<CulturalItem> = emptyList(),
     val notFound: Boolean = false,
@@ -29,7 +29,7 @@ data class DetailUiState(
 class CulturalDetailViewModel @AssistedInject constructor(
     @Assisted private val itemId: String,
     repository: KhmerCultureRepository,
-    private val favoritesRepository: FavoritesRepository,
+    private val wishlistRepository: WishlistRepository,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -39,14 +39,14 @@ class CulturalDetailViewModel @AssistedInject constructor(
 
     val uiState: StateFlow<DetailUiState> = combine(
         repository.getAllItems(),
-        favoritesRepository.favoriteIds,
-    ) { items, favoriteIds ->
+        wishlistRepository.wishlistIds,
+    ) { items, wishlistIds ->
         val item = items.firstOrNull { it.id.equals(itemId, ignoreCase = true) }
             ?: return@combine DetailUiState(isLoading = false, notFound = true)
         DetailUiState(
             isLoading = false,
             item = item,
-            isFavorite = item.id in favoriteIds,
+            isInWishlist = item.id in wishlistIds,
             related = items
                 .filter { it.category == item.category && it.id != item.id }
                 .sortedByDescending { it.isFeatured }
@@ -54,9 +54,9 @@ class CulturalDetailViewModel @AssistedInject constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, DetailUiState())
 
-    fun toggleFavorite() {
+    fun toggleWishlist() {
         val id = uiState.value.item?.id ?: return
-        viewModelScope.launch { favoritesRepository.toggleFavorite(id) }
+        viewModelScope.launch { wishlistRepository.toggleWishlist(id) }
     }
 
     private companion object {

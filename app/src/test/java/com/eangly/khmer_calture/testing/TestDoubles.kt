@@ -1,16 +1,16 @@
 package com.eangly.khmer_calture.testing
 
 import com.eangly.khmer_calture.data.repository.CurrentDate
-import com.eangly.khmer_calture.data.repository.FavoritesRepository
+import com.eangly.khmer_calture.data.repository.WishlistRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** In-memory favourites, standing in for the DataStore-backed singleton. */
-class FakeFavoritesRepository(initial: Set<String> = emptySet()) : FavoritesRepository {
+/** In-memory wishlist, standing in for the DataStore-backed singleton. */
+class FakeWishlistRepository(initial: Set<String> = emptySet()) : WishlistRepository {
     private val ids = MutableStateFlow(initial)
-    override val favoriteIds: StateFlow<Set<String>> = ids
+    override val wishlistIds: StateFlow<Set<String>> = ids
 
-    override suspend fun toggleFavorite(itemId: String) {
+    override suspend fun toggleWishlist(itemId: String) {
         ids.value = if (itemId in ids.value) ids.value - itemId else ids.value + itemId
     }
 }

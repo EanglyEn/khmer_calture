@@ -23,7 +23,7 @@ sealed interface Route : NavKey {
     data object Festivals : Route
 
     @Serializable
-    data object Saved : Route
+    data object Wishlist : Route
 
     @Serializable
     data class Detail(val itemId: String) : Route

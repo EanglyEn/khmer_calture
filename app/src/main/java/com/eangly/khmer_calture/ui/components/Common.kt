@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -45,18 +46,18 @@ fun AppLogo(size: Dp, modifier: Modifier = Modifier) {
         // Adaptive-icon art only shows its middle 72 of 108 units; scale it up to match the launcher.
         Image(
             painter = painterResource(R.drawable.ic_launcher_foreground),
-            contentDescription = "Khmer Culture logo",
+            contentDescription = stringResource(R.string.logo_description),
             modifier = Modifier.fillMaxSize().scale(1.4f)
         )
     }
 }
 
-/** Section title with an optional Khmer subtitle and a trailing action like "See all". */
+/** Section title with an optional subtitle (the other language) and a trailing action. */
 @Composable
 fun SectionHeader(
     title: String,
     modifier: Modifier = Modifier,
-    khmerTitle: String? = null,
+    subtitle: String? = null,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
 ) {
@@ -66,9 +67,9 @@ fun SectionHeader(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleLarge)
-            if (khmerTitle != null) {
+            if (subtitle != null) {
                 Text(
-                    khmerTitle,
+                    subtitle,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khmer translations. Please have a native speaker review before publishing. -->
+<resources>
+    <string name="app_name">វប្បធម៌ខ្មែរ</string>
+    <string name="logo_description">និមិត្តសញ្ញាវប្បធម៌ខ្មែរ</string>
+
+    <string name="tab_home">ទំព័រដើម</string>
+    <string name="tab_explore">ស្វែងយល់</string>
+    <string name="tab_festivals">ពិធីបុណ្យ</string>
+    <string name="tab_wishlist">បញ្ជីប្រាថ្នា</string>
+
+    <string name="language">ភាសា</string>
+    <string name="language_system">តាមប្រព័ន្ធ</string>
+
+    <string name="home_title">វប្បធម៌ខ្មែរ</string>
+    <string name="home_title_subtitle">Khmer Culture</string>
+    <string name="home_intro">ស្វែងយល់ពីកំណប់ទ្រព្យនៃបេតិកភណ្ឌកម្ពុជាចំនួន %1$d ចាប់ពីប្រាសាទអង្គរ រហូតដល់តន្ត្រីពិណពាទ្យ។</string>
+    <string name="home_search_hint">ស្វែងរកប្រាសាទ របាំ ម្ហូប…</string>
+    <string name="featured">លេចធ្លោ</string>
+    <string name="featured_subtitle">Featured</string>
+    <string name="explore_by_category">ស្វែងរកតាមប្រភេទ</string>
+    <string name="explore_by_category_subtitle">Explore by category</string>
+    <string name="next_festival">ពិធីបុណ្យខាងមុខ</string>
+    <string name="next_festival_subtitle">Next festival</string>
+    <string name="all_festivals">ពិធីបុណ្យទាំងអស់</string>
+    <string name="did_you_know">តើអ្នកដឹងទេ?</string>
+    <string name="fact_from">ពី៖ %1$s →</string>
+    <plurals name="item_count">
+        <item quantity="other">%d ធាតុ</item>
+    </plurals>
+
+    <string name="explore_title">ស្វែងយល់</string>
+    <string name="explore_subtitle">Discover Khmer culture</string>
+    <string name="explore_search_hint">ស្វែងរកប្រាសាទ ម្ហូប ទីកន្លែង…</string>
+    <string name="clear_search">សម្អាតការស្វែងរក</string>
+    <string name="filter_all">ទាំងអស់</string>
+    <string name="any_era">គ្រប់សម័យកាល</string>
+    <string name="clear">សម្អាត</string>
+    <string name="nothing_found">រកមិនឃើញ</string>
+    <string name="nothing_found_message">គ្មានធាតុណាត្រូវនឹងការស្វែងរក និងតម្រងរបស់អ្នកទេ។ សូមសាកល្បងពាក្យផ្សេង ឬសម្អាតតម្រង។</string>
+    <string name="clear_filters">សម្អាតតម្រង</string>
+    <plurals name="result_count">
+        <item quantity="other">លទ្ធផល %d</item>
+    </plurals>
+
+    <string name="era_pre_angkorian">សម័យមុនអង្គរ</string>
+    <string name="era_angkorian">សម័យអង្គរ</string>
+    <string name="era_post_angkorian">សម័យក្រោយអង្គរ</string>
+    <string name="era_modern">សម័យទំនើប</string>
+
+    <string name="category_short_architecture">ប្រាសាទ</string>
+    <string name="category_short_dance">របាំ</string>
+    <string name="category_short_fine_arts">សិល្បៈ និងសិប្បកម្ម</string>
+    <string name="category_short_clothing">សម្លៀកបំពាក់</string>
+    <string name="category_short_festivals">ពិធីបុណ្យ</string>
+    <string name="category_short_cuisine">ម្ហូប</string>
+    <string name="category_short_instruments">តន្ត្រី</string>
+
+    <string name="festivals_title">ពិធីបុណ្យ</string>
+    <string name="festivals_subtitle">Khmer festivals &amp; traditions</string>
+    <string name="festivals_intro">ពិធីបុណ្យប្រចាំឆ្នាំរបស់កម្ពុជា រៀបតាមលំដាប់ពិធីដែលជិតមកដល់។</string>
+    <string name="season_all">គ្រប់រដូវ</string>
+    <string name="season_dry">រដូវប្រាំង (វិច្ឆិកា–មេសា)</string>
+    <string name="season_monsoon">រដូវវស្សា (ឧសភា–តុលា)</string>
+    <string name="season_lunar">តាមចន្ទគតិ</string>
+    <string name="coming_up_next">ជិតមកដល់</string>
+    <string name="lunar">ចន្ទគតិ</string>
+    <string name="no_festivals_title">គ្មានពិធីបុណ្យក្នុងរដូវនេះទេ</string>
+    <string name="no_festivals_message">សូមសាកល្បងរដូវផ្សេង ឬបង្ហាញពិធីបុណ្យទាំងអស់។</string>
+    <string name="show_all">បង្ហាញទាំងអស់</string>
+    <plurals name="day_count">
+        <item quantity="other">%d ថ្ងៃ</item>
+    </plurals>
+    <string-array name="short_months">
+        <item>មករា</item><item>កុម្ភៈ</item><item>មីនា</item><item>មេសា</item>
+        <item>ឧសភា</item><item>មិថុនា</item><item>កក្កដា</item><item>សីហា</item>
+        <item>កញ្ញា</item><item>តុលា</item><item>វិច្ឆិកា</item><item>ធ្នូ</item>
+    </string-array>
+
+    <string name="wishlist_title">បញ្ជីប្រាថ្នា</string>
+    <string name="wishlist_subtitle">Wishlist</string>
+    <string name="wishlist_empty_title">បញ្ជីប្រាថ្នារបស់អ្នកនៅទទេ</string>
+    <string name="wishlist_empty_message">ចុចរូបបេះដូងលើប្រាសាទ របាំ ម្ហូប ឬពិធីបុណ្យណាមួយ ដើម្បីបន្ថែមវាទៅក្នុងបញ្ជីប្រាថ្នារបស់អ្នក។</string>
+    <string name="start_exploring">ចាប់ផ្តើមស្វែងយល់</string>
+    <string name="remove_named_from_wishlist">ដក %1$s ចេញពីបញ្ជីប្រាថ្នា</string>
+
+    <string name="back">ត្រឡប់ក្រោយ</string>
+    <string name="go_back">ត្រឡប់ក្រោយ</string>
+    <string name="add_to_wishlist">បន្ថែមទៅបញ្ជីប្រាថ្នា</string>
+    <string name="remove_from_wishlist">ដកចេញពីបញ្ជីប្រាថ្នា</string>
+    <string name="item_not_found">រកមិនឃើញធាតុនេះទេ</string>
+    <string name="item_not_found_message">ធាតុនេះលែងមានទៀតហើយ។</string>
+    <string name="photo_credit">រូបថត៖ %1$s · %2$s · Wikimedia Commons</string>
+    <string name="open_photo_source">បើកប្រភពរូបថត</string>
+    <string name="fact_era">សម័យកាល</string>
+    <string name="fact_where">ទីតាំង</string>
+    <string name="fact_category">ប្រភេទ</string>
+    <string name="fact_unesco">យូណេស្កូ</string>
+    <string name="overview">ទិដ្ឋភាពទូទៅ</string>
+    <string name="why_it_matters">ហេតុអ្វីវាសំខាន់</string>
+    <string name="related_topics">ប្រធានបទពាក់ព័ន្ធ</string>
+    <string name="more_like_this">ស្រដៀងគ្នានេះ</string>
+    <string name="content_in_english_note">ការពិពណ៌នាលម្អិតនៅជាភាសាអង់គ្លេសនៅឡើយ។</string>
+
+    <string name="about_architecture">ស្ថាបត្យកម្ម</string>
+    <string name="built_by">សាងសង់ដោយ</string>
+    <string name="style">រចនាប័ទ្ម</string>
+    <string name="construction">ការសាងសង់</string>
+    <string name="key_features">លក្ខណៈពិសេស</string>
+    <string name="about_dance">អំពីរបាំ</string>
+    <string name="dance_type">ប្រភេទ</string>
+    <string name="costume">សម្លៀកបំពាក់</string>
+    <string name="hand_gestures">កាយវិការដៃ</string>
+    <string name="hand_gestures_value">ក្បាច់ចំនួន %1$d</string>
+    <string name="key_performances">ការសម្តែងសំខាន់ៗ</string>
+    <string name="about_craft">អំពីសិប្បកម្ម</string>
+    <string name="medium">សម្ភារៈ</string>
+    <string name="origin">ប្រភពដើម</string>
+    <string name="how_its_made">របៀបធ្វើ</string>
+    <string name="about_garment">អំពីសម្លៀកបំពាក់</string>
+    <string name="garment">ប្រភេទសម្លៀកបំពាក់</string>
+    <string name="material">វត្ថុធាតុ</string>
+    <string name="when_worn">ពេលស្លៀកពាក់</string>
+    <string name="worn_by">អ្នកស្លៀកពាក់</string>
+    <string name="about_festival">ពេលវេលា និងរបៀបប្រារព្ធ</string>
+    <string name="date">កាលបរិច្ឆេទ</string>
+    <string name="duration">រយៈពេល</string>
+    <string name="traditions">ប្រពៃណី</string>
+    <string name="activities">សកម្មភាព</string>
+    <string name="about_dish">អំពីម្ហូប</string>
+    <string name="flavour">រសជាតិ</string>
+    <string name="spice_level">កម្រិតហឹរ</string>
+    <string name="key_ingredients">គ្រឿងផ្សំសំខាន់ៗ</string>
+    <string name="about_instrument">អំពីឧបករណ៍តន្ត្រី</string>
+    <string name="instrument_family">ក្រុម</string>
+    <string name="ensemble">វង់ភ្លេង</string>
+    <string name="how_played">របៀបលេង</string>
+    <string name="made_from">ធ្វើពី</string>
+
+    <string name="detail_placeholder_title">ជ្រើសរើសអ្វីមួយដើម្បីស្វែងយល់</string>
+    <string name="detail_placeholder_message">រឿងរ៉ាវរបស់វានឹងបង្ហាញនៅទីនេះ។</string>
+</resources>

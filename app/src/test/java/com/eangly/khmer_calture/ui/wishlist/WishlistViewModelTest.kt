@@ -1,7 +1,7 @@
-package com.eangly.khmer_calture.ui.saved
+package com.eangly.khmer_calture.ui.wishlist
 
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
-import com.eangly.khmer_calture.testing.FakeFavoritesRepository
+import com.eangly.khmer_calture.testing.FakeWishlistRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -15,7 +15,7 @@ import org.junit.Before
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class SavedViewModelTest {
+class WishlistViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
 
@@ -26,9 +26,9 @@ class SavedViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun showsOnlySavedItems_sortedByTitle() = runTest {
-        val favorites = FakeFavoritesRepository(initial = setOf("fish_amok", "angkor_wat"))
-        val viewModel = SavedViewModel(OfflineKhmerCultureRepository(), favorites)
+    fun showsOnlyWishlistItems_sortedByTitle() = runTest {
+        val wishlist = FakeWishlistRepository(initial = setOf("fish_amok", "angkor_wat"))
+        val viewModel = WishlistViewModel(OfflineKhmerCultureRepository(), wishlist)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(listOf("angkor_wat", "fish_amok"), viewModel.uiState.value.items.map { it.id })
@@ -36,8 +36,8 @@ class SavedViewModelTest {
 
     @Test
     fun remove_takesItemOffTheList() = runTest {
-        val favorites = FakeFavoritesRepository(initial = setOf("angkor_wat"))
-        val viewModel = SavedViewModel(OfflineKhmerCultureRepository(), favorites)
+        val wishlist = FakeWishlistRepository(initial = setOf("angkor_wat"))
+        val viewModel = WishlistViewModel(OfflineKhmerCultureRepository(), wishlist)
         testDispatcher.scheduler.advanceUntilIdle()
 
         viewModel.remove("angkor_wat")

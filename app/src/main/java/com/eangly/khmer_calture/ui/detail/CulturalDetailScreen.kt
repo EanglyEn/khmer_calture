@@ -56,25 +56,33 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.PhotoCredit
-import com.eangly.khmer_calture.ui.components.ItemPhoto
 import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.EmptyState
+import com.eangly.khmer_calture.ui.components.ItemPhoto
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.style
+import com.eangly.khmer_calture.ui.language.isKhmer
+import com.eangly.khmer_calture.ui.language.localName
+import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.otherName
+import com.eangly.khmer_calture.ui.language.otherTitle
 
 @Composable
 fun CulturalDetailScreen(
     uiState: DetailUiState,
     onBackClick: (() -> Unit)?,
-    onFavoriteToggle: () -> Unit,
+    onWishlistToggle: () -> Unit,
     onRelatedClick: (CulturalItem) -> Unit,
     onTagClick: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -95,9 +103,9 @@ fun CulturalDetailScreen(
         ) {
             EmptyState(
                 icon = Icons.Rounded.SearchOff,
-                title = "Item not found",
-                message = "This item isn't available any more.",
-                actionLabel = if (onBackClick != null) "Go back" else null,
+                title = stringResource(R.string.item_not_found),
+                message = stringResource(R.string.item_not_found_message),
+                actionLabel = if (onBackClick != null) stringResource(R.string.go_back) else null,
                 onAction = onBackClick,
             )
         }
@@ -110,9 +118,9 @@ fun CulturalDetailScreen(
                 item {
                     Hero(
                         item = item,
-                        isFavorite = uiState.isFavorite,
+                        isInWishlist = uiState.isInWishlist,
                         onBackClick = onBackClick,
-                        onFavoriteToggle = onFavoriteToggle,
+                        onWishlistToggle = onWishlistToggle,
                     )
                 }
                 item.imageCredit?.let { credit ->
@@ -120,7 +128,7 @@ fun CulturalDetailScreen(
             }
             item { QuickFacts(item, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
                 item {
-                    TextSection("Overview", item.description, Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
+                    TextSection(stringResource(R.string.overview), item.description, Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
                 }
                 item { WhyItMatters(item.significance, Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) }
                 item { DetailsSection(item.details, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
@@ -133,8 +141,8 @@ fun CulturalDetailScreen(
                 if (uiState.related.isNotEmpty()) {
                     item {
                         SectionHeader(
-                            title = "More like this",
-                            khmerTitle = item.category.khmerName,
+                            title = stringResource(R.string.more_like_this),
+                            subtitle = item.category.localName(),
                             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 8.dp),
                         )
                     }
@@ -172,9 +180,9 @@ private fun LightStatusBarIcons() {
 @Composable
 private fun Hero(
     item: CulturalItem,
-    isFavorite: Boolean,
+    isInWishlist: Boolean,
     onBackClick: (() -> Unit)?,
-    onFavoriteToggle: () -> Unit,
+    onWishlistToggle: () -> Unit,
 ) {
     ItemPhoto(
         item = item,
@@ -203,14 +211,14 @@ private fun Hero(
                 .padding(8.dp),
         ) {
             if (onBackClick != null) {
-                HeroButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBackClick)
+                HeroButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), onBackClick)
             }
             Spacer(Modifier.weight(1f))
             HeroButton(
-                icon = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                contentDescription = if (isFavorite) "Remove from saved" else "Save",
-                onClick = onFavoriteToggle,
-                tint = if (isFavorite) Color(0xFFFF8A80) else Color.White,
+                icon = if (isInWishlist) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                contentDescription = stringResource(if (isInWishlist) R.string.remove_from_wishlist else R.string.add_to_wishlist),
+                onClick = onWishlistToggle,
+                tint = if (isInWishlist) Color(0xFFFF8A80) else Color.White,
             )
         }
         Column(
@@ -227,12 +235,12 @@ private fun Hero(
             ) {
                 Icon(item.category.style.icon, null, tint = Color.White, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(item.category.displayName, style = MaterialTheme.typography.labelMedium, color = Color.White)
+                Text(item.category.localName(), style = MaterialTheme.typography.labelMedium, color = Color.White)
             }
             Spacer(Modifier.height(10.dp))
-            Text(item.title, style = MaterialTheme.typography.headlineMedium, color = Color.White)
+            Text(item.localTitle(), style = MaterialTheme.typography.headlineMedium, color = Color.White)
             Text(
-                item.khmerTitle,
+                item.otherTitle(),
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White.copy(alpha = 0.9f),
             )
@@ -248,7 +256,7 @@ private fun PhotoCreditLine(credit: PhotoCredit, modifier: Modifier = Modifier) 
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClickLabel = "Open photo source") { uriHandler.openUri(credit.sourceUrl) }
+            .clickable(onClickLabel = stringResource(R.string.open_photo_source)) { uriHandler.openUri(credit.sourceUrl) }
             .padding(vertical = 4.dp),
     ) {
         Icon(
@@ -259,7 +267,7 @@ private fun PhotoCreditLine(credit: PhotoCredit, modifier: Modifier = Modifier) 
         )
         Spacer(Modifier.width(6.dp))
         Text(
-            "Photo: ${credit.author} · ${credit.license} · Wikimedia Commons",
+            stringResource(R.string.photo_credit, credit.author, credit.license),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -297,10 +305,10 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(vertical = 8.dp)) {
-            FactRow(Icons.Rounded.History, "Era", item.historicalEra)
-            item.location?.let { FactRow(Icons.Rounded.LocationOn, "Where", "${it.name}, ${it.province}") }
-            FactRow(item.category.style.icon, "Category", "${item.category.displayName} · ${item.category.khmerName}")
-            unesco?.let { FactRow(Icons.Rounded.Verified, "UNESCO", it) }
+            FactRow(Icons.Rounded.History, stringResource(R.string.fact_era), item.historicalEra)
+            item.location?.let { FactRow(Icons.Rounded.LocationOn, stringResource(R.string.fact_where), "${it.name}, ${it.province}") }
+            FactRow(item.category.style.icon, stringResource(R.string.fact_category), "${item.category.localName()} · ${item.category.otherName()}")
+            unesco?.let { FactRow(Icons.Rounded.Verified, stringResource(R.string.fact_unesco), it) }
         }
     }
 }
@@ -332,6 +340,14 @@ private fun FactRow(icon: ImageVector, label: String, value: String) {
 private fun TextSection(title: String, body: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(title, style = MaterialTheme.typography.titleLarge)
+        if (isKhmer()) {
+            // Item texts are not translated yet; say so rather than leave the reader guessing.
+            Text(
+                stringResource(R.string.content_in_english_note),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     }
@@ -346,7 +362,7 @@ private fun WhyItMatters(significance: String, modifier: Modifier = Modifier) {
     ) {
         Column(Modifier.padding(20.dp)) {
             Text(
-                "Why it matters",
+                stringResource(R.string.why_it_matters),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -368,47 +384,48 @@ private data class DetailEntry(
     val numbered: Boolean = false,
 )
 
+@Composable
 private fun CategoryDetails.entries(): Pair<String, List<DetailEntry>> = when (this) {
-    is CategoryDetails.Architecture -> "Architecture" to listOf(
-        DetailEntry("Built by", builtBy),
-        DetailEntry("Style", architecturalStyle),
-        DetailEntry("Construction", constructionPeriod),
-        DetailEntry("Key features", list = architecturalFeatures),
+    is CategoryDetails.Architecture -> stringResource(R.string.about_architecture) to listOf(
+        DetailEntry(stringResource(R.string.built_by), builtBy),
+        DetailEntry(stringResource(R.string.style), architecturalStyle),
+        DetailEntry(stringResource(R.string.construction), constructionPeriod),
+        DetailEntry(stringResource(R.string.key_features), list = architecturalFeatures),
     )
-    is CategoryDetails.Dance -> "About the dance" to listOf(
-        DetailEntry("Type", danceType),
-        DetailEntry("Costume", costumeDetails),
-        DetailEntry("Hand gestures", handGesturesCount?.let { "$it codified gestures (kbach)" }),
-        DetailEntry("Key performances", list = keyPerformances),
+    is CategoryDetails.Dance -> stringResource(R.string.about_dance) to listOf(
+        DetailEntry(stringResource(R.string.dance_type), danceType),
+        DetailEntry(stringResource(R.string.costume), costumeDetails),
+        DetailEntry(stringResource(R.string.hand_gestures), handGesturesCount?.let { stringResource(R.string.hand_gestures_value, it) }),
+        DetailEntry(stringResource(R.string.key_performances), list = keyPerformances),
     )
-    is CategoryDetails.FineArts -> "About the craft" to listOf(
-        DetailEntry("Medium", artMedium),
-        DetailEntry("Origin", historicalOrigin),
-        DetailEntry("How it's made", list = craftingProcess, numbered = true),
+    is CategoryDetails.FineArts -> stringResource(R.string.about_craft) to listOf(
+        DetailEntry(stringResource(R.string.medium), artMedium),
+        DetailEntry(stringResource(R.string.origin), historicalOrigin),
+        DetailEntry(stringResource(R.string.how_its_made), list = craftingProcess, numbered = true),
     )
-    is CategoryDetails.Clothing -> "About the garment" to listOf(
-        DetailEntry("Garment", garmentType),
-        DetailEntry("Material", material),
-        DetailEntry("When it's worn", wearingOccasion),
-        DetailEntry("Worn by", genderTarget),
+    is CategoryDetails.Clothing -> stringResource(R.string.about_garment) to listOf(
+        DetailEntry(stringResource(R.string.garment), garmentType),
+        DetailEntry(stringResource(R.string.material), material),
+        DetailEntry(stringResource(R.string.when_worn), wearingOccasion),
+        DetailEntry(stringResource(R.string.worn_by), genderTarget),
     )
-    is CategoryDetails.Festivals -> "When & how it's celebrated" to listOf(
-        DetailEntry("Date", seasonOrDate),
-        DetailEntry("Duration", if (durationDays == 1) "1 day" else "$durationDays days"),
-        DetailEntry("Traditions", list = traditions),
-        DetailEntry("Activities", list = keyActivities),
+    is CategoryDetails.Festivals -> stringResource(R.string.about_festival) to listOf(
+        DetailEntry(stringResource(R.string.date), seasonOrDate),
+        DetailEntry(stringResource(R.string.duration), pluralStringResource(R.plurals.day_count, durationDays, durationDays)),
+        DetailEntry(stringResource(R.string.traditions), list = traditions),
+        DetailEntry(stringResource(R.string.activities), list = keyActivities),
     )
-    is CategoryDetails.Cuisine -> "About the dish" to listOf(
-        DetailEntry("Flavour", flavorProfile),
-        DetailEntry("Spice level", spiceLevel),
-        DetailEntry("Key ingredients", list = keyIngredients),
-        DetailEntry("How it's made", list = recipeOverview, numbered = true),
+    is CategoryDetails.Cuisine -> stringResource(R.string.about_dish) to listOf(
+        DetailEntry(stringResource(R.string.flavour), flavorProfile),
+        DetailEntry(stringResource(R.string.spice_level), spiceLevel),
+        DetailEntry(stringResource(R.string.key_ingredients), list = keyIngredients),
+        DetailEntry(stringResource(R.string.how_its_made), list = recipeOverview, numbered = true),
     )
-    is CategoryDetails.Instruments -> "About the instrument" to listOf(
-        DetailEntry("Family", instrumentFamily),
-        DetailEntry("Ensemble", ensembleType),
-        DetailEntry("How it's played", playingMethod),
-        DetailEntry("Made from", list = materialsUsed),
+    is CategoryDetails.Instruments -> stringResource(R.string.about_instrument) to listOf(
+        DetailEntry(stringResource(R.string.instrument_family), instrumentFamily),
+        DetailEntry(stringResource(R.string.ensemble), ensembleType),
+        DetailEntry(stringResource(R.string.how_played), playingMethod),
+        DetailEntry(stringResource(R.string.made_from), list = materialsUsed),
     )
 }
 
@@ -453,7 +470,7 @@ private fun DetailsSection(details: CategoryDetails, modifier: Modifier = Modifi
 @Composable
 private fun FunFacts(facts: List<String>, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Did you know?", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 4.dp))
+        Text(stringResource(R.string.did_you_know), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 4.dp))
         facts.forEachIndexed { index, fact ->
             Row(
                 modifier = Modifier
@@ -492,7 +509,7 @@ private fun FunFacts(facts: List<String>, modifier: Modifier = Modifier) {
 @Composable
 private fun Tags(tags: List<String>, onTagClick: (String) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier) {
-        Text("Related topics", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.related_topics), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             tags.forEach { tag ->
