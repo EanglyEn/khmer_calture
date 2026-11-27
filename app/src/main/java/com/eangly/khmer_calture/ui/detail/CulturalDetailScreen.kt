@@ -28,14 +28,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.Tag
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
@@ -301,7 +299,7 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
         Column(Modifier.padding(vertical = 8.dp)) {
             FactRow(Icons.Rounded.History, "Era", item.historicalEra)
             item.location?.let { FactRow(Icons.Rounded.LocationOn, "Where", "${it.name}, ${it.province}") }
-            FactRow(Icons.Rounded.Category, "Category", "${item.category.displayName} · ${item.category.khmerName}")
+            FactRow(item.category.style.icon, "Category", "${item.category.displayName} · ${item.category.khmerName}")
             unesco?.let { FactRow(Icons.Rounded.Verified, "UNESCO", it) }
         }
     }
@@ -501,7 +499,6 @@ private fun Tags(tags: List<String>, onTagClick: (String) -> Unit, modifier: Mod
                 AssistChip(
                     onClick = { onTagClick(tag) },
                     label = { Text(tag) },
-                    leadingIcon = { Icon(Icons.Rounded.Tag, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 )
             }
         }

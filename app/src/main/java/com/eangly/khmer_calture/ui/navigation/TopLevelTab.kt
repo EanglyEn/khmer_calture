@@ -1,17 +1,16 @@
 package com.eangly.khmer_calture.ui.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Home
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.eangly.khmer_calture.ui.icons.KhmerIcons
 
-/** The tabs in the bottom bar (phones) or navigation rail (tablets). */
+/**
+ * The tabs in the bottom bar (phones) or navigation rail (tablets). Icons stay filled; the selected
+ * tab is shown by the indicator pill, except Saved, whose heart fills in when selected.
+ */
 enum class TopLevelTab(
     val label: String,
     val khmerLabel: String,
@@ -19,10 +18,10 @@ enum class TopLevelTab(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
 ) {
-    HOME("Home", "ទំព័រដើម", Route.Home, Icons.Rounded.Home, Icons.Outlined.Home),
-    EXPLORE("Explore", "ស្វែងយល់", Route.Explore(), Icons.Rounded.Explore, Icons.Outlined.Explore),
-    FESTIVALS("Festivals", "ពិធីបុណ្យ", Route.Festivals, Icons.Rounded.CalendarMonth, Icons.Outlined.CalendarMonth),
-    SAVED("Saved", "រក្សាទុក", Route.Saved, Icons.Rounded.Favorite, Icons.Outlined.FavoriteBorder);
+    HOME("Home", "ទំព័រដើម", Route.Home, KhmerIcons.Angkor, KhmerIcons.Angkor),
+    EXPLORE("Explore", "ស្វែងយល់", Route.Explore(), Icons.Rounded.Explore, Icons.Rounded.Explore),
+    FESTIVALS("Festivals", "ពិធីបុណ្យ", Route.Festivals, KhmerIcons.Lotus, KhmerIcons.Lotus),
+    SAVED("Saved", "រក្សាទុក", Route.Saved, Icons.Rounded.Favorite, Icons.Rounded.FavoriteBorder);
 
     /** True if [route] is this tab's own root screen. */
     fun isRootOf(route: Route): Boolean = when (this) {

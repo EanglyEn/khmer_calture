@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Card
@@ -318,13 +319,36 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
                 maxLines = 1,
             )
         }
-        Text(
-            FestivalCalendar.dayBadge(festival) ?: "🌕",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(vertical = 8.dp),
-            maxLines = 1,
-        )
+        val days = FestivalCalendar.dayBadge(festival)
+        if (days != null) {
+            Text(
+                days,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(vertical = 8.dp),
+                maxLines = 1,
+            )
+        } else {
+            // Lunar festivals move every year, so show the moon instead of fixed days.
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(vertical = 9.dp),
+            ) {
+                Icon(
+                    Icons.Rounded.DarkMode,
+                    contentDescription = null,
+                    tint = style.start,
+                    modifier = Modifier.size(14.dp),
+                )
+                Spacer(Modifier.width(3.dp))
+                Text(
+                    "Lunar",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
 
