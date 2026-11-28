@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
@@ -34,10 +35,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -57,6 +62,12 @@ import com.eangly.khmer_calture.ui.components.AppLogo
 import com.eangly.khmer_calture.ui.components.KhmerBackground
 import com.eangly.khmer_calture.ui.components.LocalBottomBarPadding
 import com.eangly.khmer_calture.ui.components.barColor
+import com.eangly.khmer_calture.ui.components.deviceCanBlur
+import com.eangly.khmer_calture.ui.components.glassHighlight
+import com.eangly.khmer_calture.ui.components.glassStyle
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import com.eangly.khmer_calture.ui.detail.CulturalDetailScreen
 import com.eangly.khmer_calture.ui.detail.CulturalDetailViewModel
 import com.eangly.khmer_calture.ui.explorer.CultureExplorerScreen
@@ -75,6 +86,9 @@ import com.eangly.khmer_calture.ui.wishlist.WishlistViewModel
 
 /** Width from which the app uses a navigation rail and shows list and detail side by side. */
 private val WideLayoutMinWidth = 600.dp
+
+/** Space around a floating tab bar (Liquid Glass style). */
+private val FloatingBarMargin = 12.dp
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
@@ -99,11 +113,21 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
         bottomBarHeight
     }
 
+    val style = KhmerTheme.style
+    // Live blur behind the bars: only for glass styles, and only on phones fast enough for it.
+    // Elsewhere the bars are tinted (glass styles) or solid, which costs nothing while scrolling.
+    val context = LocalContext.current
+    val canBlur = remember(context) { deviceCanBlur(context) }
+    val realBlur = style.glassBars && canBlur
+    val hazeState = rememberHazeState()
+    val barContainer = if (realBlur) Color.Transparent else barColor()
+    val barGlass = if (realBlur) Modifier.hazeEffect(hazeState, glassStyle()) else Modifier
+    val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
     CompositionLocalProvider(LocalBottomBarPadding provides bottomPadding) {
         Box(modifier.fillMaxSize()) {
-            // The patterned background and the screens, drawn edge to edge. The tab bar sits on top
-            // with a solid background. (A live blur behind it made scrolling stutter on mid-range phones.)
-            Box(Modifier.fillMaxSize()) {
+            // The patterned background and the screens, drawn edge to edge. The tab bar sits on top.
+            Box(Modifier.fillMaxSize().then(if (realBlur) Modifier.hazeSource(hazeState) else Modifier)) {
                 KhmerBackground()
                 Row(Modifier.fillMaxSize()) {
                     if (isWide) Spacer(Modifier.width(railWidth))
@@ -195,14 +219,14 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                 }
             }
 
-            val style = KhmerTheme.style
             if (isWide) {
                 NavigationRail(
-                    containerColor = barColor(),
+                    containerColor = barContainer,
                     header = { AppLogo(size = 44.dp, modifier = Modifier.padding(vertical = 12.dp)) },
                     modifier = Modifier
                         .fillMaxHeight()
-                        .onSizeChanged { railWidth = with(density) { it.width.toDp() } },
+                        .onSizeChanged { railWidth = with(density) { it.width.toDp() } }
+                        .then(barGlass),
                 ) {
                     Spacer(Modifier.weight(1f))
                     TopLevelTab.entries.forEach { tab ->
@@ -223,15 +247,34 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                 }
             } else {
                 val hairline = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                val floating = style.floatingTabBar
+                val capsule = RoundedCornerShape(style.cornerLarge)
+                val highlight = glassHighlight()
                 NavigationBar(
-                    containerColor = barColor(),
+                    containerColor = barContainer,
+                    // A floating bar keeps clear of the gesture area itself (see the padding below).
+                    windowInsets = if (floating) WindowInsets(0) else NavigationBarDefaults.windowInsets,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
+                        // Measured outside the margins, so screens keep clear of a floating bar too.
                         .onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
-                        .drawWithContent {
-                            drawContent()
-                            drawLine(hairline, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
-                        },
+                        .then(
+                            if (floating) {
+                                Modifier
+                                    .padding(start = FloatingBarMargin, end = FloatingBarMargin, bottom = bottomInset + FloatingBarMargin)
+                                    .clip(capsule)
+                                    .border(highlight, capsule)
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .then(barGlass)
+                        .then(
+                            if (floating) Modifier else Modifier.drawWithContent {
+                                drawContent()
+                                drawLine(hairline, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
+                            }
+                        ),
                 ) {
                     TopLevelTab.entries.forEach { tab ->
                         val selected = tab == currentTab

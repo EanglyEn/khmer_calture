@@ -45,11 +45,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eangly.khmer_calture.R
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.shadow
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.ui.components.KhmerBackground
+import com.eangly.khmer_calture.ui.components.glassHighlight
 import com.eangly.khmer_calture.ui.language.AppLanguage
 import com.eangly.khmer_calture.ui.theme.CardLook
 import com.eangly.khmer_calture.ui.theme.styleSpecFor
@@ -83,7 +85,8 @@ fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltView
             Text(stringResource(R.string.app_style), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(12.dp))
             Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
+                // The styles share the width equally, so all of them are always in view.
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.fillMaxWidth().selectableGroup(),
             ) {
                 AppStyle.entries.forEach { style ->
@@ -91,6 +94,7 @@ fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltView
                         style = style,
                         selected = style == appStyle,
                         onClick = { viewModel.setAppStyle(style) },
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
@@ -190,14 +194,13 @@ private fun ThemeSwatch(theme: ColorTheme, selected: Boolean, onClick: () -> Uni
  * style's way (glass, raised, outlined or flat), and the name in the style's title font.
  */
 @Composable
-private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit) {
+private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val spec = remember(style) { styleSpecFor(style) }
     val scheme = MaterialTheme.colorScheme
     val previewShape = RoundedCornerShape(spec.cornerMedium / 2)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .width(76.dp)
+        modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(vertical = 6.dp),
@@ -205,7 +208,8 @@ private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit)
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(width = 64.dp, height = 84.dp)
+                .fillMaxWidth()
+                .aspectRatio(0.74f)
                 .border(
                     BorderStroke(if (selected) 3.dp else 1.dp, if (selected) scheme.primary else scheme.outlineVariant),
                     previewShape,
@@ -216,7 +220,8 @@ private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit)
             // A mini card in the style's look.
             val cardShape = RoundedCornerShape(spec.cornerSmall / 2)
             val miniCard = Modifier
-                .size(width = 44.dp, height = 30.dp)
+                .fillMaxWidth(0.7f)
+                .aspectRatio(1.45f)
                 .then(if (spec.cardLook == CardLook.RAISED) Modifier.shadow(3.dp, cardShape) else Modifier)
                 .clip(cardShape)
                 .background(
@@ -225,12 +230,14 @@ private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit)
                         CardLook.RAISED -> scheme.surfaceContainerLowest
                         CardLook.OUTLINED -> scheme.surface
                         CardLook.FLAT -> scheme.surfaceContainerHigh
+                        CardLook.LIQUID -> scheme.surfaceContainerLowest.copy(alpha = 0.55f)
                     }
                 )
                 .then(
                     when (spec.cardLook) {
                         CardLook.OUTLINED -> Modifier.border(1.5.dp, scheme.outline.copy(alpha = 0.6f), cardShape)
                         CardLook.GLASS -> Modifier.border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), cardShape)
+                        CardLook.LIQUID -> Modifier.border(glassHighlight(), cardShape)
                         else -> Modifier
                     }
                 )
@@ -266,6 +273,7 @@ private val AppStyle.labelRes: Int
         AppStyle.ROYAL_SILK -> R.string.style_royal_silk
         AppStyle.TEMPLE_STONE -> R.string.style_temple_stone
         AppStyle.MODERN_MINIMAL -> R.string.style_modern_minimal
+        AppStyle.LIQUID_GLASS -> R.string.style_liquid_glass
     }
 
 private val ColorTheme.labelRes: Int

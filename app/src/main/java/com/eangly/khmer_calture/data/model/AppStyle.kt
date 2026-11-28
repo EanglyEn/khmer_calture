@@ -16,7 +16,13 @@ enum class AppStyle {
     TEMPLE_STONE,
 
     /** Plain background, flat cards, very round corners, a clean text header, outlined icons. */
-    MODERN_MINIMAL;
+    MODERN_MINIMAL,
+
+    /**
+     * See-through glass cards with a light edge and a floating frosted tab bar. Real blur on fast
+     * phones; a smooth tinted glass without blur on others.
+     */
+    LIQUID_GLASS;
 
     companion object {
         val Default = ANGKOR_CLASSIC

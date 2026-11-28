@@ -43,6 +43,9 @@ enum class CardLook {
 
     /** Solid tone, no outline or shadow. */
     FLAT,
+
+    /** Clearly see-through, with a light highlight along the top edge, like a pane of glass. */
+    LIQUID,
 }
 
 /** The top of the Home screen. */
@@ -75,6 +78,13 @@ data class StyleSpec(
     val titleWeight: FontWeight,
     /** Extra letter spacing for titles (carved-inscription feel for Temple Stone). */
     val titleLetterSpacing: Float = 0f,
+    /**
+     * Frosted-glass tab bar and rail. Real blur only on phones fast enough for it (see
+     * [com.eangly.khmer_calture.ui.components.deviceCanBlur]); others get tinted glass without blur.
+     */
+    val glassBars: Boolean = false,
+    /** Tab bar floats above the bottom edge as a rounded capsule, instead of spanning the width. */
+    val floatingTabBar: Boolean = false,
 )
 
 fun styleSpecFor(style: AppStyle): StyleSpec = when (style) {
@@ -118,6 +128,18 @@ fun styleSpecFor(style: AppStyle): StyleSpec = when (style) {
         outlinedIcons = true,
         titleFont = FontFamily.Default,
         titleWeight = FontWeight.Medium,
+    )
+    AppStyle.LIQUID_GLASS -> StyleSpec(
+        background = BackgroundArt.LATTICE,
+        cardLook = CardLook.LIQUID,
+        cornerLarge = 28.dp, cornerMedium = 22.dp, cornerSmall = 18.dp,
+        homeHeader = HomeHeaderLook.PHOTO,
+        tabPill = true,
+        outlinedIcons = false,
+        titleFont = FontFamily.Default,
+        titleWeight = FontWeight.SemiBold,
+        glassBars = true,
+        floatingTabBar = true,
     )
 }
 
