@@ -7,34 +7,23 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.HazeTint
 
 /**
- * Space the floating glass tab bar covers at the bottom of the screen. Scrolling lists add it to
- * their bottom padding, so their last item can scroll clear of the bar while content still shows
- * (blurred) behind it.
+ * Space the tab bar covers at the bottom of the screen. Screens draw underneath it, so scrolling
+ * lists add it to their bottom padding to let their last item scroll clear of the bar.
  */
 val LocalBottomBarPadding = compositionLocalOf { 0.dp }
 
-/** Bottom padding for a scrolling list: [extra] plus the space under the glass tab bar. */
+/** Bottom padding for a scrolling list: [extra] plus the space under the tab bar. */
 @Composable
 fun bottomListPadding(extra: Dp = 24.dp): Dp = extra + LocalBottomBarPadding.current
 
 /**
- * Frosted-glass look for the tab bar and navigation rail: content behind is blurred and tinted with
- * the surface colour. On Android 11 and older (no real-time blur) Haze shows a stronger tint instead.
+ * Solid background of the tab bar and navigation rail (Material's default bar colour). A live blur
+ * used to sit here, but recalculating it on every frame made scrolling stutter on mid-range phones.
  */
 @Composable
-fun glassStyle(): HazeStyle {
-    val surface = MaterialTheme.colorScheme.surface
-    return HazeStyle(
-        backgroundColor = surface,
-        tint = HazeTint(surface.copy(alpha = 0.72f)),
-        blurRadius = 24.dp,
-        noiseFactor = 0.05f,
-    )
-}
+fun barColor(): Color = MaterialTheme.colorScheme.surfaceContainer
 
 /** Card colour that lets the patterned background show through very slightly. */
 @Composable

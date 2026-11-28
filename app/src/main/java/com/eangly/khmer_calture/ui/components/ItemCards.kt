@@ -115,6 +115,8 @@ fun FeaturedCard(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
+        // The photo fills the whole card; a card colour underneath would be painted for nothing.
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier,
     ) {
         ItemPhoto(

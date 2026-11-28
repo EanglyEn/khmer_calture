@@ -279,7 +279,13 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
 
 @Composable
 private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Card(onClick = onClick, shape = RoundedCornerShape(20.dp), modifier = modifier.height(116.dp)) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(20.dp),
+        // The photo or artwork fills the whole tile; a card colour underneath would be painted for nothing.
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        modifier = modifier.height(116.dp),
+    ) {
         val tileContent: @Composable BoxScope.() -> Unit = {
             // Tinted with the category colour at the bottom so the white text is always readable.
             Box(

@@ -10,7 +10,16 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.ImageShader
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
@@ -30,7 +39,7 @@ fun backgroundTopColor(): Color {
 /**
  * The app-wide background: a soft gold-to-cream gradient (deep brown in dark mode), two soft glows
  * in gold and bronze, and a faint repeating Khmer flower-lattice pattern (inspired by the
- * four-petal "phka" motifs carved on temple walls). Drawn once and cached; it doesn't scroll.
+ * four-petal "phka" motifs carved on temple walls). Drawn once into a single picture; it doesn't scroll.
  */
 @Composable
 fun KhmerBackground(modifier: Modifier = Modifier) {
@@ -57,45 +66,53 @@ fun KhmerBackground(modifier: Modifier = Modifier) {
                     center = Offset(0f, size.height * 0.6f),
                     radius = size.width * 0.85f,
                 )
-                val tile = 64.dp.toPx()
-                val lattice = Path().apply {
-                    // A diamond touching each tile edge: neighbouring tiles join into a lattice.
-                    moveTo(tile / 2, 0f); lineTo(tile, tile / 2); lineTo(tile / 2, tile); lineTo(0f, tile / 2); close()
-                }
-                val petal = Path().apply {
-                    // One lens-shaped petal pointing up from the centre.
-                    val r = tile * 0.22f
-                    val w = tile * 0.09f
-                    moveTo(0f, 0f)
-                    quadraticTo(w, -r / 2, 0f, -r)
-                    quadraticTo(-w, -r / 2, 0f, 0f)
-                    close()
-                }
-                val stroke = Stroke(width = 1.dp.toPx())
-                onDrawBehind {
+                // The lattice is drawn once into one small tile and repeated across the screen.
+                val pattern = ShaderBrush(
+                    ImageShader(latticeTile(this, patternColor), TileMode.Repeated, TileMode.Repeated)
+                )
+                // All four layers are then baked into one picture, once per screen size and colour
+                // theme. Every frame only copies that picture, instead of blending four full-screen
+                // layers, which took most of a mid-range phone's graphics time while scrolling.
+                val baked = ImageBitmap(size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1))
+                CanvasDrawScope().draw(this, layoutDirection, Canvas(baked), size) {
                     drawRect(base)
                     drawRect(gold)
                     drawRect(bronze)
-                    var y = 0f
-                    while (y < size.height) {
-                        var x = 0f
-                        while (x < size.width) {
-                            translate(x, y) {
-                                drawPath(lattice, patternColor, style = stroke)
-                                translate(tile / 2, tile / 2) {
-                                    for (angle in 0 until 360 step 90) {
-                                        rotate(angle.toFloat() + 45f, pivot = Offset.Zero) {
-                                            drawPath(petal, patternColor, style = stroke)
-                                        }
-                                    }
-                                    drawCircle(patternColor, radius = tile * 0.035f, center = Offset.Zero)
-                                }
-                            }
-                            x += tile
-                        }
-                        y += tile
-                    }
+                    drawRect(pattern)
                 }
+                onDrawBehind { drawImage(baked) }
             }
     )
+}
+
+/** One 64 dp tile of the flower lattice: a diamond (neighbouring tiles join up) around a four-petal flower. */
+private fun latticeTile(density: Density, color: Color): ImageBitmap {
+    val tilePx = with(density) { 64.dp.roundToPx() }.coerceAtLeast(1)
+    val tile = tilePx.toFloat()
+    val bitmap = ImageBitmap(tilePx, tilePx)
+    val lattice = Path().apply {
+        moveTo(tile / 2, 0f); lineTo(tile, tile / 2); lineTo(tile / 2, tile); lineTo(0f, tile / 2); close()
+    }
+    val petal = Path().apply {
+        // One lens-shaped petal pointing up from the centre.
+        val r = tile * 0.22f
+        val w = tile * 0.09f
+        moveTo(0f, 0f)
+        quadraticTo(w, -r / 2, 0f, -r)
+        quadraticTo(-w, -r / 2, 0f, 0f)
+        close()
+    }
+    val stroke = Stroke(width = with(density) { 1.dp.toPx() })
+    CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(bitmap), Size(tile, tile)) {
+        drawPath(lattice, color, style = stroke)
+        translate(tile / 2, tile / 2) {
+            for (angle in 0 until 360 step 90) {
+                rotate(angle.toFloat() + 45f, pivot = Offset.Zero) {
+                    drawPath(petal, color, style = stroke)
+                }
+            }
+            drawCircle(color, radius = tile * 0.035f, center = Offset.Zero)
+        }
+    }
+    return bitmap
 }

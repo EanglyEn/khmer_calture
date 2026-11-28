@@ -47,7 +47,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 
 ## Features
 
-- **Modern look:** an Angkor Wat photo header on Home, soft gold gradients with a faint Khmer flower-lattice pattern behind every screen, one calm gold-and-bronze palette (categories differ by icon, not colour), and a frosted-glass tab bar that content scrolls under.
+- **Modern look:** an Angkor Wat photo header on Home, soft gold gradients with a faint Khmer flower-lattice pattern behind every screen, one calm gold-and-bronze palette (categories differ by icon, not colour), and a solid tab bar that stays smooth on mid-range phones.
 - **Home:** featured highlights, photo category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
 - **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
 - **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
@@ -69,7 +69,6 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 | Adaptive layouts | Material 3 Adaptive (list-detail scene strategy for Navigation 3) |
 | Architecture | MVVM with `ViewModel`, Kotlin Coroutines, `StateFlow` |
 | Dependency injection | Hilt (singleton repositories, assisted injection for screen arguments) |
-| Glass effect | Haze (real-time blur behind the tab bar; tinted fallback on Android 11 and older) |
 | Images | Coil (one shared, Hilt-provided image loader with memory and disk cache) |
 | Storage | DataStore Preferences (wishlist) |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |

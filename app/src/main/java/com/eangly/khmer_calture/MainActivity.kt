@@ -5,6 +5,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eangly.khmer_calture.ui.AppThemeViewModel
@@ -29,6 +30,9 @@ class MainActivity : AppCompatActivity() {
                 KhmerCultureTheme(colorTheme = theme) {
                     KhmerCultureApp()
                 }
+                // The app paints its own full-screen background from here on, so the window's
+                // background underneath would only cost the graphics chip a hidden extra layer.
+                LaunchedEffect(Unit) { window.setBackgroundDrawable(null) }
             }
         }
     }

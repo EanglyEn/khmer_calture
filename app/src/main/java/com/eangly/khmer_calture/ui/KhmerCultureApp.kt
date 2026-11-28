@@ -53,7 +53,7 @@ import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.ui.components.AppLogo
 import com.eangly.khmer_calture.ui.components.KhmerBackground
 import com.eangly.khmer_calture.ui.components.LocalBottomBarPadding
-import com.eangly.khmer_calture.ui.components.glassStyle
+import com.eangly.khmer_calture.ui.components.barColor
 import com.eangly.khmer_calture.ui.detail.CulturalDetailScreen
 import com.eangly.khmer_calture.ui.detail.CulturalDetailViewModel
 import com.eangly.khmer_calture.ui.explorer.CultureExplorerScreen
@@ -67,9 +67,6 @@ import com.eangly.khmer_calture.ui.navigation.Route
 import com.eangly.khmer_calture.ui.navigation.TopLevelTab
 import com.eangly.khmer_calture.ui.wishlist.WishlistScreen
 import com.eangly.khmer_calture.ui.wishlist.WishlistViewModel
-import dev.chrisbanes.haze.hazeEffect
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 
 /** Width from which the app uses a navigation rail and shows list and detail side by side. */
 private val WideLayoutMinWidth = 600.dp
@@ -87,9 +84,8 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
     // Highlight the open item in lists that are visible beside it (tablets).
     val openItemId = (backStack.lastOrNull() as? Route.Detail)?.itemId
 
-    val hazeState = rememberHazeState()
     val density = LocalDensity.current
-    // Measured sizes of the floating glass bars, so screens can keep clear of them.
+    // Measured sizes of the tab bar and rail, so screens can keep clear of them.
     var bottomBarHeight by remember { mutableStateOf(0.dp) }
     var railWidth by remember { mutableStateOf(0.dp) }
     val bottomPadding = if (isWide) {
@@ -100,13 +96,9 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
 
     CompositionLocalProvider(LocalBottomBarPadding provides bottomPadding) {
         Box(modifier.fillMaxSize()) {
-            // Everything behind the glass: the patterned background and the screens. Screens draw
-            // edge to edge; the tab bar floats over them and blurs what scrolls underneath.
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .hazeSource(hazeState)
-            ) {
+            // The patterned background and the screens, drawn edge to edge. The tab bar sits on top
+            // with a solid background. (A live blur behind it made scrolling stutter on mid-range phones.)
+            Box(Modifier.fillMaxSize()) {
                 KhmerBackground()
                 Row(Modifier.fillMaxSize()) {
                     if (isWide) Spacer(Modifier.width(railWidth))
@@ -200,12 +192,11 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
 
             if (isWide) {
                 NavigationRail(
-                    containerColor = Color.Transparent,
+                    containerColor = barColor(),
                     header = { AppLogo(size = 44.dp, modifier = Modifier.padding(vertical = 12.dp)) },
                     modifier = Modifier
                         .fillMaxHeight()
-                        .onSizeChanged { railWidth = with(density) { it.width.toDp() } }
-                        .hazeEffect(hazeState, glassStyle()),
+                        .onSizeChanged { railWidth = with(density) { it.width.toDp() } },
                 ) {
                     Spacer(Modifier.weight(1f))
                     TopLevelTab.entries.forEach { tab ->
@@ -222,11 +213,10 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
             } else {
                 val hairline = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                 NavigationBar(
-                    containerColor = Color.Transparent,
+                    containerColor = barColor(),
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
-                        .hazeEffect(hazeState, glassStyle())
                         .drawWithContent {
                             drawContent()
                             drawLine(hairline, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
