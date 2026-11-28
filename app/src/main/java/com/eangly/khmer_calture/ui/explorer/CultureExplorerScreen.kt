@@ -212,7 +212,7 @@ private fun SearchField(
             }
         },
         singleLine = true,
-        shape = CircleShape,
+        shape = MaterialTheme.shapes.extraLarge,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),
         colors = TextFieldDefaults.colors(

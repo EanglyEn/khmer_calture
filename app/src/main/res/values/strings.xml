@@ -12,6 +12,11 @@
     <!-- Language picker -->
     <!-- Settings -->
     <string name="settings">Settings</string>
+    <string name="app_style">Style</string>
+    <string name="style_angkor_classic">Angkor Classic</string>
+    <string name="style_royal_silk">Royal Silk</string>
+    <string name="style_temple_stone">Temple Stone</string>
+    <string name="style_modern_minimal">Modern Minimal</string>
     <string name="color_theme">Color theme</string>
     <string name="theme_khmer_gold">Khmer Gold</string>
     <string name="theme_silk_red">Silk Red</string>

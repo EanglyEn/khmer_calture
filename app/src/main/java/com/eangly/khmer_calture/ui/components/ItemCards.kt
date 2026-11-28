@@ -44,19 +44,20 @@ fun ItemRow(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer
-            else glassCardColor(),
+            else cardColor(),
         ),
-        border = glassCardBorder(),
+        border = cardBorder(),
+        elevation = cardElevation(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             ItemPhoto(
                 item = item,
                 fallbackIconSize = 72.dp,
-                modifier = Modifier.size(84.dp).clip(RoundedCornerShape(16.dp)),
+                modifier = Modifier.size(84.dp).clip(MaterialTheme.shapes.medium),
             )
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -114,7 +115,7 @@ fun FeaturedCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
+        shape = MaterialTheme.shapes.extraLarge,
         // The photo fills the whole card; a card colour underneath would be painted for nothing.
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier,
@@ -166,9 +167,10 @@ fun CompactItemCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
-        border = glassCardBorder(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = cardColor()),
+        border = cardBorder(),
+        elevation = cardElevation(),
         modifier = modifier.width(168.dp),
     ) {
         ItemPhoto(

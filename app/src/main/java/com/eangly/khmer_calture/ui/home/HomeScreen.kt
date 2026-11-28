@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
@@ -65,15 +66,19 @@ import com.eangly.khmer_calture.ui.components.LightStatusBarIcons
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.backgroundTopColor
+import com.eangly.khmer_calture.ui.components.patternBrush
 import com.eangly.khmer_calture.ui.components.bottomListPadding
-import com.eangly.khmer_calture.ui.components.glassCardBorder
-import com.eangly.khmer_calture.ui.components.glassCardColor
+import com.eangly.khmer_calture.ui.components.cardBorder
+import com.eangly.khmer_calture.ui.components.cardColor
+import com.eangly.khmer_calture.ui.components.cardElevation
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.localName
 import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherTitle
 import com.eangly.khmer_calture.ui.settings.SettingsButton
+import com.eangly.khmer_calture.ui.theme.HomeHeaderLook
 import com.eangly.khmer_calture.ui.theme.KhmerTheme
+import com.eangly.khmer_calture.ui.theme.style
 
 @Composable
 fun HomeScreen(
@@ -85,9 +90,9 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
-    // The header photo is dark at the top: light status-bar icons until it scrolls away.
+    // The photo and banner headers are dark at the top: light status-bar icons until they scroll away.
     val headerScrolledAway by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
-    if (!headerScrolledAway) LightStatusBarIcons()
+    if (!headerScrolledAway && KhmerTheme.style.homeHeader != HomeHeaderLook.PLAIN) LightStatusBarIcons()
 
     Box(modifier.fillMaxSize()) {
         LazyColumn(
@@ -186,35 +191,69 @@ fun HomeScreen(
 }
 
 /**
- * Full-width Angkor Wat photo with the title, language button and a glass search bar on top.
- * The photo darkens at the top (for the status bar and text) and fades into the page background.
+ * The top of Home, in the style's look ([HomeHeaderLook]): the Angkor Wat photo, a patterned
+ * colour banner, or plain. Each has the title, settings button, intro and a search bar.
  */
 @Composable
 private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -> Unit) {
+    val look = KhmerTheme.style.homeHeader
+    val onDark = look != HomeHeaderLook.PLAIN
+    val contentColor = if (onDark) Color.White else MaterialTheme.colorScheme.onSurface
     val fadeTo = backgroundTopColor()
     Box(Modifier.fillMaxWidth()) {
-        if (hero != null) {
-            ItemPhoto(item = hero, fallbackIconSize = 220.dp, modifier = Modifier.matchParentSize())
-        }
-        Box(
-            Modifier
-                .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.55f),
-                        0.35f to Color.Black.copy(alpha = 0.25f),
-                        0.72f to Color.Black.copy(alpha = 0.45f),
-                        0.86f to fadeTo.copy(alpha = 0.6f),
-                        1f to fadeTo,
-                    )
+        when (look) {
+            HomeHeaderLook.PHOTO -> {
+                if (hero != null) {
+                    ItemPhoto(item = hero, fallbackIconSize = 220.dp, modifier = Modifier.matchParentSize())
+                }
+                // Darkens the photo at the top (status bar, text) and fades into the page background.
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.verticalGradient(
+                                0f to Color.Black.copy(alpha = 0.55f),
+                                0.35f to Color.Black.copy(alpha = 0.25f),
+                                0.72f to Color.Black.copy(alpha = 0.45f),
+                                0.86f to fadeTo.copy(alpha = 0.6f),
+                                1f to fadeTo,
+                            )
+                        )
                 )
-        )
-        CompositionLocalProvider(LocalContentColor provides Color.White) {
+            }
+            HomeHeaderLook.BANNER -> {
+                // The colour theme's gradient with the style's pattern woven in, rounded at the bottom.
+                val artwork = KhmerTheme.artwork
+                val art = KhmerTheme.style.background
+                val corner = KhmerTheme.style.cornerLarge
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .clip(RoundedCornerShape(bottomStart = corner, bottomEnd = corner))
+                        .background(Brush.linearGradient(listOf(artwork.start, artwork.end)))
+                        .drawWithCache {
+                            val pattern = patternBrush(art, this, Color.White.copy(alpha = 0.14f))
+                            onDrawBehind { drawRect(pattern) }
+                        }
+                )
+            }
+            HomeHeaderLook.PLAIN -> Unit
+        }
+        CompositionLocalProvider(LocalContentColor provides contentColor) {
             Column(
                 Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
-                    .padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 72.dp),
+                    .padding(
+                        start = 20.dp,
+                        end = 8.dp,
+                        top = 12.dp,
+                        bottom = when (look) {
+                            HomeHeaderLook.PHOTO -> 72.dp
+                            HomeHeaderLook.BANNER -> 28.dp
+                            HomeHeaderLook.PLAIN -> 12.dp
+                        },
+                    ),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     AppLogo(size = 48.dp)
@@ -224,7 +263,7 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                         Text(
                             stringResource(R.string.home_title_subtitle),
                             style = MaterialTheme.typography.titleSmall,
-                            color = Color.White.copy(alpha = 0.85f),
+                            color = if (onDark) Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.primary,
                         )
                     }
                     SettingsButton()
@@ -239,10 +278,10 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                 // Looks like a search field; opens Explore where the real search lives.
                 Surface(
                     onClick = onSearchClick,
-                    shape = CircleShape,
-                    color = Color.White.copy(alpha = 0.2f),
-                    contentColor = Color.White,
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.4f)),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    color = if (onDark) Color.White.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = contentColor,
+                    border = if (onDark) BorderStroke(1.dp, Color.White.copy(alpha = 0.4f)) else null,
                     modifier = Modifier
                         .padding(end = 12.dp)
                         .fillMaxWidth()
@@ -257,11 +296,12 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                         Text(
                             stringResource(R.string.home_search_hint),
                             style = MaterialTheme.typography.bodyLarge,
-                            color = Color.White.copy(alpha = 0.9f),
+                            color = contentColor.copy(alpha = if (onDark) 0.9f else 0.7f),
                         )
                     }
                 }
-                hero?.imageCredit?.let { credit ->
+                // Photo credit, only when the photo is shown (required by its licence).
+                hero?.imageCredit?.takeIf { look == HomeHeaderLook.PHOTO }?.let { credit ->
                     Spacer(Modifier.height(8.dp))
                     Text(
                         stringResource(R.string.photo_credit, credit.author, credit.license),
@@ -281,7 +321,7 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
 private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = MaterialTheme.shapes.large,
         // The photo or artwork fills the whole tile; a card colour underneath would be painted for nothing.
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier.height(116.dp),
@@ -337,9 +377,10 @@ private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier
 private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
-        border = glassCardBorder(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = cardColor()),
+        border = cardBorder(),
+        elevation = cardElevation(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -376,7 +417,7 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .width(68.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.surfaceContainerLowest),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -431,7 +472,7 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
 private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         modifier = modifier.fillMaxWidth(),
     ) {

@@ -57,6 +57,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Back always works:** every screen is on a back stack, so Back returns to where you came from, and to Home before leaving the app.
 - **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
 - **Color themes:** pick Khmer Gold, Silk Red, Mekong Blue or Emerald Green in Settings (⚙️ on Home). The whole app follows one calm accent color, in light and dark mode, and the choice is remembered.
+- **Styles:** pick Angkor Classic, Royal Silk, Temple Stone or Modern Minimal in Settings. A style changes the whole look, not just colours: the background art (flower lattice, silk weave, carved stone or plain), corner shapes, cards (glassy, raised, outlined or flat), the Home header (photo, patterned banner or plain), the tab bar, title fonts and icons. Any style works with any colour theme.
 - **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Long descriptions are English for now.
 
 ## Tech stack

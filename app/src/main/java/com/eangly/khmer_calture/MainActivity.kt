@@ -23,11 +23,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val colorTheme by themeViewModel.colorTheme.collectAsStateWithLifecycle()
+            val look by themeViewModel.look.collectAsStateWithLifecycle()
             // Wait the few milliseconds it takes to read the saved theme, so the app never
-            // flashes the default colours first.
-            colorTheme?.let { theme ->
-                KhmerCultureTheme(colorTheme = theme) {
+            // flashes the default colours or style first.
+            look?.let { look ->
+                KhmerCultureTheme(colorTheme = look.colorTheme, style = look.style) {
                     KhmerCultureApp()
                 }
                 // The app paints its own full-screen background from here on, so the window's

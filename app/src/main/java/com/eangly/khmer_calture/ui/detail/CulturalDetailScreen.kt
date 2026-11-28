@@ -70,8 +70,9 @@ import com.eangly.khmer_calture.ui.components.LightStatusBarIcons
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.bottomListPadding
-import com.eangly.khmer_calture.ui.components.glassCardBorder
-import com.eangly.khmer_calture.ui.components.glassCardColor
+import com.eangly.khmer_calture.ui.components.cardBorder
+import com.eangly.khmer_calture.ui.components.cardColor
+import com.eangly.khmer_calture.ui.components.cardElevation
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.isKhmer
 import com.eangly.khmer_calture.ui.language.localName
@@ -287,9 +288,10 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
         else -> null
     }
     Card(
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
-        border = glassCardBorder(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = cardColor()),
+        border = cardBorder(),
+        elevation = cardElevation(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(vertical = 8.dp)) {
@@ -344,7 +346,7 @@ private fun TextSection(title: String, body: String, modifier: Modifier = Modifi
 @Composable
 private fun WhyItMatters(significance: String, modifier: Modifier = Modifier) {
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -422,9 +424,10 @@ private fun DetailsSection(details: CategoryDetails, modifier: Modifier = Modifi
     val (title, entries) = details.entries()
     val visible = entries.filter { it.text != null || it.list.isNotEmpty() }
     Card(
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = glassCardColor()),
-        border = glassCardBorder(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = cardColor()),
+        border = cardBorder(),
+        elevation = cardElevation(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -464,9 +467,9 @@ private fun FunFacts(facts: List<String>, modifier: Modifier = Modifier) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(glassCardColor())
-                    .border(glassCardBorder(), RoundedCornerShape(20.dp))
+                    .clip(MaterialTheme.shapes.large)
+                    .background(cardColor())
+                    .border(cardBorder(), MaterialTheme.shapes.large)
                     .padding(16.dp),
                 verticalAlignment = Alignment.Top,
             ) {

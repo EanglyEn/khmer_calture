@@ -11,6 +11,11 @@
 
     <!-- Settings -->
     <string name="settings">ការកំណត់</string>
+    <string name="app_style">រចនាប័ទ្ម</string>
+    <string name="style_angkor_classic">អង្គរបុរាណ</string>
+    <string name="style_royal_silk">សូត្ររាជវាំង</string>
+    <string name="style_temple_stone">ថ្មប្រាសាទ</string>
+    <string name="style_modern_minimal">ទំនើបសាមញ្ញ</string>
     <string name="color_theme">ពណ៌កម្មវិធី</string>
     <string name="theme_khmer_gold">មាសខ្មែរ</string>
     <string name="theme_silk_red">ក្រហមសូត្រ</string>

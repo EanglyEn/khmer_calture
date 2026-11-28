@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -16,8 +17,10 @@ import javax.inject.Singleton
 /** App preferences the user changes in Settings. (Language is stored by Android itself.) */
 interface SettingsRepository {
     val colorTheme: Flow<ColorTheme>
+    val appStyle: Flow<AppStyle>
 
     suspend fun setColorTheme(theme: ColorTheme)
+    suspend fun setAppStyle(style: AppStyle)
 }
 
 /** Saves settings in the same Preferences DataStore as the wishlist. */
@@ -26,15 +29,23 @@ class DataStoreSettingsRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) : SettingsRepository {
 
-    override val colorTheme: Flow<ColorTheme> = dataStore.data
+    private val prefs: Flow<Preferences> = dataStore.data
         .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
-        .map { prefs -> ColorTheme.fromStored(prefs[COLOR_THEME]) }
+
+    override val colorTheme: Flow<ColorTheme> = prefs.map { ColorTheme.fromStored(it[COLOR_THEME]) }
+
+    override val appStyle: Flow<AppStyle> = prefs.map { AppStyle.fromStored(it[APP_STYLE]) }
 
     override suspend fun setColorTheme(theme: ColorTheme) {
         dataStore.edit { prefs -> prefs[COLOR_THEME] = theme.name }
     }
 
+    override suspend fun setAppStyle(style: AppStyle) {
+        dataStore.edit { prefs -> prefs[APP_STYLE] = style.name }
+    }
+
     private companion object {
         val COLOR_THEME = stringPreferencesKey("color_theme")
+        val APP_STYLE = stringPreferencesKey("app_style")
     }
 }

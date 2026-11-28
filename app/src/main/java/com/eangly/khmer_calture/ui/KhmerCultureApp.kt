@@ -18,8 +18,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
@@ -39,6 +41,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -65,6 +68,8 @@ import com.eangly.khmer_calture.ui.home.HomeViewModel
 import com.eangly.khmer_calture.ui.navigation.AppNavigator
 import com.eangly.khmer_calture.ui.navigation.Route
 import com.eangly.khmer_calture.ui.navigation.TopLevelTab
+import com.eangly.khmer_calture.ui.theme.KhmerTheme
+import com.eangly.khmer_calture.ui.theme.style
 import com.eangly.khmer_calture.ui.wishlist.WishlistScreen
 import com.eangly.khmer_calture.ui.wishlist.WishlistViewModel
 
@@ -190,6 +195,7 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                 }
             }
 
+            val style = KhmerTheme.style
             if (isWide) {
                 NavigationRail(
                     containerColor = barColor(),
@@ -204,8 +210,13 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                         NavigationRailItem(
                             selected = selected,
                             onClick = { navigator.selectTab(tab) },
-                            icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
+                            icon = { Icon(tab.icon(selected, style.outlinedIcons), contentDescription = null) },
                             label = { Text(stringResource(tab.labelRes)) },
+                            colors = if (style.tabPill) NavigationRailItemDefaults.colors() else NavigationRailItemDefaults.colors(
+                                indicatorColor = Color.Transparent,
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                            ),
                         )
                     }
                     Spacer(Modifier.weight(1f))
@@ -227,8 +238,19 @@ fun KhmerCultureApp(modifier: Modifier = Modifier) {
                         NavigationBarItem(
                             selected = selected,
                             onClick = { navigator.selectTab(tab) },
-                            icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
-                            label = { Text(stringResource(tab.labelRes)) },
+                            icon = { Icon(tab.icon(selected, style.outlinedIcons), contentDescription = null) },
+                            label = {
+                                Text(
+                                    stringResource(tab.labelRes),
+                                    // Without a pill, the selected tab also gets a bolder label.
+                                    fontWeight = if (selected && !style.tabPill) FontWeight.Bold else null,
+                                )
+                            },
+                            colors = if (style.tabPill) NavigationBarItemDefaults.colors() else NavigationBarItemDefaults.colors(
+                                indicatorColor = Color.Transparent,
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                            ),
                         )
                     }
                 }

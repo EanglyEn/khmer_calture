@@ -45,8 +45,9 @@ import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.bottomListPadding
-import com.eangly.khmer_calture.ui.components.glassCardBorder
-import com.eangly.khmer_calture.ui.components.glassCardColor
+import com.eangly.khmer_calture.ui.components.cardBorder
+import com.eangly.khmer_calture.ui.components.cardColor
+import com.eangly.khmer_calture.ui.components.cardElevation
 import com.eangly.khmer_calture.ui.home.DateBadge
 import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherTitle
@@ -129,14 +130,15 @@ private fun FestivalCard(
     val details = item.details as? CategoryDetails.Festivals
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(
             containerColor = when {
                 isSelected -> MaterialTheme.colorScheme.primaryContainer
-                else -> glassCardColor()
+                else -> cardColor()
             }
         ),
-        border = if (isNext) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else glassCardBorder(),
+        border = if (isNext) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else cardBorder(),
+        elevation = cardElevation(),
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {

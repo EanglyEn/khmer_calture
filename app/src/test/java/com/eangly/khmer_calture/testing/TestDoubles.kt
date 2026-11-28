@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.testing
 
+import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.SettingsRepository
@@ -24,11 +25,20 @@ class FixedCurrentDate(private val month: Int, private val dayOfYear: Int = 1) :
 }
 
 /** In-memory settings, standing in for the DataStore-backed singleton. */
-class FakeSettingsRepository(initial: ColorTheme = ColorTheme.Default) : SettingsRepository {
+class FakeSettingsRepository(
+    initial: ColorTheme = ColorTheme.Default,
+    initialStyle: AppStyle = AppStyle.Default,
+) : SettingsRepository {
     private val theme = MutableStateFlow(initial)
+    private val style = MutableStateFlow(initialStyle)
     override val colorTheme: StateFlow<ColorTheme> = theme
+    override val appStyle: StateFlow<AppStyle> = style
 
     override suspend fun setColorTheme(theme: ColorTheme) {
         this.theme.value = theme
+    }
+
+    override suspend fun setAppStyle(style: AppStyle) {
+        this.style.value = style
     }
 }

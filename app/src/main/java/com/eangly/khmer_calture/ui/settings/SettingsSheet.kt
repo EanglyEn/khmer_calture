@@ -44,8 +44,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eangly.khmer_calture.R
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.shadow
+import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.ui.components.KhmerBackground
 import com.eangly.khmer_calture.ui.language.AppLanguage
+import com.eangly.khmer_calture.ui.theme.CardLook
+import com.eangly.khmer_calture.ui.theme.styleSpecFor
 import com.eangly.khmer_calture.ui.theme.swatchColor
 
 /** Gear button that opens the Settings sheet. */
@@ -58,16 +65,37 @@ fun SettingsButton(modifier: Modifier = Modifier) {
     if (open) SettingsSheet(onDismiss = { open = false })
 }
 
-/** Bottom sheet with the colour theme and language. Changes apply right away. */
+/** Bottom sheet with the style, colour theme and language. Changes apply right away. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val colorTheme by viewModel.colorTheme.collectAsStateWithLifecycle()
+    val appStyle by viewModel.appStyle.collectAsStateWithLifecycle()
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
+        Column(
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
+        ) {
             Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineSmall)
 
             Spacer(Modifier.height(24.dp))
+            Text(stringResource(R.string.app_style), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(12.dp))
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth().selectableGroup(),
+            ) {
+                AppStyle.entries.forEach { style ->
+                    StyleOption(
+                        style = style,
+                        selected = style == appStyle,
+                        onClick = { viewModel.setAppStyle(style) },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(28.dp))
             Text(stringResource(R.string.color_theme), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(12.dp))
             Row(
@@ -156,6 +184,89 @@ private fun ThemeSwatch(theme: ColorTheme, selected: Boolean, onClick: () -> Uni
         )
     }
 }
+
+/**
+ * A small preview of a style: its background art and corner shape, with a mini card drawn the
+ * style's way (glass, raised, outlined or flat), and the name in the style's title font.
+ */
+@Composable
+private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit) {
+    val spec = remember(style) { styleSpecFor(style) }
+    val scheme = MaterialTheme.colorScheme
+    val previewShape = RoundedCornerShape(spec.cornerMedium / 2)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .width(76.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = 6.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(width = 64.dp, height = 84.dp)
+                .border(
+                    BorderStroke(if (selected) 3.dp else 1.dp, if (selected) scheme.primary else scheme.outlineVariant),
+                    previewShape,
+                )
+                .clip(previewShape),
+        ) {
+            KhmerBackground(art = spec.background)
+            // A mini card in the style's look.
+            val cardShape = RoundedCornerShape(spec.cornerSmall / 2)
+            val miniCard = Modifier
+                .size(width = 44.dp, height = 30.dp)
+                .then(if (spec.cardLook == CardLook.RAISED) Modifier.shadow(3.dp, cardShape) else Modifier)
+                .clip(cardShape)
+                .background(
+                    when (spec.cardLook) {
+                        CardLook.GLASS -> scheme.surfaceContainerLow.copy(alpha = 0.86f)
+                        CardLook.RAISED -> scheme.surfaceContainerLowest
+                        CardLook.OUTLINED -> scheme.surface
+                        CardLook.FLAT -> scheme.surfaceContainerHigh
+                    }
+                )
+                .then(
+                    when (spec.cardLook) {
+                        CardLook.OUTLINED -> Modifier.border(1.5.dp, scheme.outline.copy(alpha = 0.6f), cardShape)
+                        CardLook.GLASS -> Modifier.border(1.dp, scheme.outlineVariant.copy(alpha = 0.6f), cardShape)
+                        else -> Modifier
+                    }
+                )
+            Box(miniCard)
+            if (selected) {
+                Icon(
+                    Icons.Rounded.Check,
+                    contentDescription = null,
+                    tint = scheme.onPrimary,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(4.dp)
+                        .size(18.dp)
+                        .clip(CircleShape)
+                        .background(scheme.primary)
+                        .padding(2.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(style.labelRes),
+            style = MaterialTheme.typography.labelMedium.copy(fontFamily = spec.titleFont),
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
+    }
+}
+
+private val AppStyle.labelRes: Int
+    get() = when (this) {
+        AppStyle.ANGKOR_CLASSIC -> R.string.style_angkor_classic
+        AppStyle.ROYAL_SILK -> R.string.style_royal_silk
+        AppStyle.TEMPLE_STONE -> R.string.style_temple_stone
+        AppStyle.MODERN_MINIMAL -> R.string.style_modern_minimal
+    }
 
 private val ColorTheme.labelRes: Int
     get() = when (this) {

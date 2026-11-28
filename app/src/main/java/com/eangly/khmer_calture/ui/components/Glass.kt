@@ -1,7 +1,12 @@
 package com.eangly.khmer_calture.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CardElevation
 import androidx.compose.material3.MaterialTheme
+import com.eangly.khmer_calture.ui.theme.CardLook
+import com.eangly.khmer_calture.ui.theme.KhmerTheme
+import com.eangly.khmer_calture.ui.theme.style
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -23,12 +28,37 @@ fun bottomListPadding(extra: Dp = 24.dp): Dp = extra + LocalBottomBarPadding.cur
  * used to sit here, but recalculating it on every frame made scrolling stutter on mid-range phones.
  */
 @Composable
-fun barColor(): Color = MaterialTheme.colorScheme.surfaceContainer
+fun barColor(): Color = when (KhmerTheme.style.cardLook) {
+    // Outlined and flat styles keep the bar as calm as the page; the others use a tinted bar.
+    CardLook.OUTLINED, CardLook.FLAT -> MaterialTheme.colorScheme.surface
+    CardLook.GLASS, CardLook.RAISED -> MaterialTheme.colorScheme.surfaceContainer
+}
 
-/** Card colour that lets the patterned background show through very slightly. */
+/** Card colour for the current style (see [CardLook]). */
 @Composable
-fun glassCardColor(): Color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.86f)
+fun cardColor(): Color {
+    val scheme = MaterialTheme.colorScheme
+    return when (KhmerTheme.style.cardLook) {
+        // Lets the patterned background show through very slightly.
+        CardLook.GLASS -> scheme.surfaceContainerLow.copy(alpha = 0.86f)
+        CardLook.RAISED -> scheme.surfaceContainerLowest
+        CardLook.OUTLINED -> scheme.surface
+        CardLook.FLAT -> scheme.surfaceContainer
+    }
+}
 
-/** Hairline edge that keeps translucent cards crisp on the background. */
+/** Card edge for the current style; a zero-width, invisible stroke when the style has none. */
 @Composable
-fun glassCardBorder(): BorderStroke = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+fun cardBorder(): BorderStroke {
+    val scheme = MaterialTheme.colorScheme
+    return when (KhmerTheme.style.cardLook) {
+        CardLook.GLASS -> BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.45f))
+        CardLook.OUTLINED -> BorderStroke(1.5.dp, scheme.outline.copy(alpha = 0.55f))
+        CardLook.RAISED, CardLook.FLAT -> BorderStroke(0.dp, Color.Transparent)
+    }
+}
+
+/** Card shadow for the current style: only raised cards have one. */
+@Composable
+fun cardElevation(): CardElevation =
+    CardDefaults.cardElevation(defaultElevation = if (KhmerTheme.style.cardLook == CardLook.RAISED) 3.dp else 0.dp)

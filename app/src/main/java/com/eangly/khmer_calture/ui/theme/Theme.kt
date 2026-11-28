@@ -10,6 +10,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.remember
+import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 
 private val DarkColorScheme = darkColorScheme(
@@ -83,6 +85,7 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun KhmerCultureTheme(
     colorTheme: ColorTheme = ColorTheme.Default,
+    style: AppStyle = AppStyle.Default,
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Off by default: wallpaper-based colours would replace the app's chosen colour theme.
     dynamicColor: Boolean = false,
@@ -97,10 +100,15 @@ fun KhmerCultureTheme(
         else -> LightColorScheme.withAccent(colorTheme, dark = false)
     }
 
-    CompositionLocalProvider(LocalArtworkColors provides artworkColorsFor(colorTheme)) {
+    val spec = remember(style) { styleSpecFor(style) }
+    CompositionLocalProvider(
+        LocalArtworkColors provides artworkColorsFor(colorTheme),
+        LocalStyleSpec provides spec,
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = remember(spec) { typographyFor(spec) },
+            shapes = remember(spec) { shapesFor(spec) },
             content = content
         )
     }

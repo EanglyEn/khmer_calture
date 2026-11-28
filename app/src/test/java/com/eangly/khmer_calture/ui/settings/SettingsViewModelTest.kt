@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.settings
 
+import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.testing.FakeSettingsRepository
 import kotlinx.coroutines.Dispatchers
@@ -36,5 +37,20 @@ class SettingsViewModelTest {
 
         assertEquals(ColorTheme.EMERALD_GREEN, viewModel.colorTheme.value)
         assertEquals(ColorTheme.EMERALD_GREEN, repository.colorTheme.value)
+    }
+
+    @Test
+    fun startsWithSavedStyle_andSavesNewChoice_withoutChangingColor() = runTest {
+        val repository = FakeSettingsRepository(initial = ColorTheme.SILK_RED, initialStyle = AppStyle.ROYAL_SILK)
+        val viewModel = SettingsViewModel(repository)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(AppStyle.ROYAL_SILK, viewModel.appStyle.value)
+
+        viewModel.setAppStyle(AppStyle.MODERN_MINIMAL)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(AppStyle.MODERN_MINIMAL, viewModel.appStyle.value)
+        assertEquals(AppStyle.MODERN_MINIMAL, repository.appStyle.value)
+        assertEquals(ColorTheme.SILK_RED, viewModel.colorTheme.value)
     }
 }
