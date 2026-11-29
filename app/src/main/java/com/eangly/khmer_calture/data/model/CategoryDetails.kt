@@ -56,6 +56,33 @@ sealed class CategoryDetails {
     ) : CategoryDetails()
 
     @Serializable
+    data class MartialArts(
+        /** What kind of art or game it is, e.g. "Unarmed and armed close combat". */
+        val discipline: String,
+        val origin: String,
+        val techniques: List<String> = emptyList(),
+        val unescoStatus: String? = null,
+    ) : CategoryDetails()
+
+    @Serializable
+    data class Literature(
+        /** Script, epic poem, manuscript tradition... */
+        val literaryForm: String,
+        val writtenIn: String,
+        val notableWorks: List<String> = emptyList(),
+        val unescoStatus: String? = null,
+    ) : CategoryDetails()
+
+    @Serializable
+    data class Customs(
+        val practiceType: String,
+        val whenPracticed: String,
+        val meaning: String,
+        /** The custom step by step, in order. */
+        val howItsDone: List<String> = emptyList(),
+    ) : CategoryDetails()
+
+    @Serializable
     data class Instruments(
         val instrumentFamily: String,
         val materialsUsed: List<String> = emptyList(),

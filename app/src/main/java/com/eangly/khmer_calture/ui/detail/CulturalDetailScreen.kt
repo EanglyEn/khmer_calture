@@ -285,6 +285,8 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
         is CategoryDetails.Architecture -> d.unescoStatus
         is CategoryDetails.Dance -> d.unescoStatus
         is CategoryDetails.FineArts -> d.unescoStatus
+        is CategoryDetails.MartialArts -> d.unescoStatus
+        is CategoryDetails.Literature -> d.unescoStatus
         else -> null
     }
     Card(
@@ -410,6 +412,22 @@ private fun CategoryDetails.entries(): Pair<String, List<DetailEntry>> = when (t
         DetailEntry(stringResource(R.string.spice_level), spiceLevel),
         DetailEntry(stringResource(R.string.key_ingredients), list = keyIngredients),
         DetailEntry(stringResource(R.string.how_its_made), list = recipeOverview, numbered = true),
+    )
+    is CategoryDetails.MartialArts -> stringResource(R.string.about_martial_art) to listOf(
+        DetailEntry(stringResource(R.string.discipline), discipline),
+        DetailEntry(stringResource(R.string.origin), origin),
+        DetailEntry(stringResource(R.string.techniques), list = techniques),
+    )
+    is CategoryDetails.Literature -> stringResource(R.string.about_literature) to listOf(
+        DetailEntry(stringResource(R.string.literary_form), literaryForm),
+        DetailEntry(stringResource(R.string.written_in), writtenIn),
+        DetailEntry(stringResource(R.string.notable_works), list = notableWorks),
+    )
+    is CategoryDetails.Customs -> stringResource(R.string.about_custom) to listOf(
+        DetailEntry(stringResource(R.string.practice_type), practiceType),
+        DetailEntry(stringResource(R.string.when_practiced), whenPracticed),
+        DetailEntry(stringResource(R.string.meaning), meaning),
+        DetailEntry(stringResource(R.string.how_its_done), list = howItsDone, numbered = true),
     )
     is CategoryDetails.Instruments -> stringResource(R.string.about_instrument) to listOf(
         DetailEntry(stringResource(R.string.instrument_family), instrumentFamily),

@@ -47,6 +47,9 @@ val CultureCategory.shortNameRes: Int
         CultureCategory.FESTIVALS -> R.string.category_short_festivals
         CultureCategory.CUISINE -> R.string.category_short_cuisine
         CultureCategory.INSTRUMENTS -> R.string.category_short_instruments
+        CultureCategory.MARTIAL_ARTS -> R.string.category_short_martial_arts
+        CultureCategory.LITERATURE -> R.string.category_short_literature
+        CultureCategory.BELIEFS -> R.string.category_short_beliefs
     }
 
 @get:StringRes

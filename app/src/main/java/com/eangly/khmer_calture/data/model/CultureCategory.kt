@@ -50,6 +50,24 @@ enum class CultureCategory(
         khmerName = "ឧបករណ៍តន្ត្រីបុរាណ",
         iconName = "MusicNote",
         description = "Pinpeat and Mahori instruments including Roneat, Chapei Dang Veng, and Tro."
+    ),
+    MARTIAL_ARTS(
+        displayName = "Martial Arts & Sports",
+        khmerName = "ក្បាច់គុន និងកីឡាប្រពៃណី",
+        iconName = "SportsMartialArts",
+        description = "Kun Lbokator, Kun Khmer boxing, and the tug-of-war games of Khmer New Year."
+    ),
+    LITERATURE(
+        displayName = "Language & Literature",
+        khmerName = "ភាសា និងអក្សរសិល្ប៍",
+        iconName = "MenuBook",
+        description = "The Khmer script, the Reamker epic, and palm-leaf manuscripts kept in pagodas."
+    ),
+    BELIEFS(
+        displayName = "Beliefs & Customs",
+        khmerName = "ជំនឿ និងទំនៀមទម្លាប់",
+        iconName = "Temple",
+        description = "The sampeah greeting, Khmer weddings, spirit houses, and life with the monks."
     );
 
     companion object {

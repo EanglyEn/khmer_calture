@@ -68,6 +68,9 @@
     <string name="category_short_festivals">ពិធីបុណ្យ</string>
     <string name="category_short_cuisine">ម្ហូប</string>
     <string name="category_short_instruments">តន្ត្រី</string>
+    <string name="category_short_martial_arts">ក្បាច់គុន</string>
+    <string name="category_short_literature">អក្សរសិល្ប៍</string>
+    <string name="category_short_beliefs">ទំនៀមទម្លាប់</string>
 
     <string name="festivals_title">ពិធីបុណ្យ</string>
     <string name="festivals_subtitle">Khmer festivals &amp; traditions</string>
@@ -145,6 +148,18 @@
     <string name="spice_level">កម្រិតហឹរ</string>
     <string name="key_ingredients">គ្រឿងផ្សំសំខាន់ៗ</string>
     <string name="about_instrument">អំពីឧបករណ៍តន្ត្រី</string>
+    <string name="about_martial_art">អំពីក្បាច់គុន</string>
+    <string name="discipline">ប្រភេទ</string>
+    <string name="techniques">បច្ចេកទេស</string>
+    <string name="about_literature">អំពីស្នាដៃ</string>
+    <string name="literary_form">ទម្រង់</string>
+    <string name="written_in">សរសេរជា</string>
+    <string name="notable_works">ស្នាដៃល្បីៗ</string>
+    <string name="about_custom">អំពីទំនៀមទម្លាប់</string>
+    <string name="practice_type">ការអនុវត្ត</string>
+    <string name="when_practiced">ពេលវេលា</string>
+    <string name="meaning">អត្ថន័យ</string>
+    <string name="how_its_done">របៀបធ្វើ</string>
     <string name="instrument_family">ក្រុម</string>
     <string name="ensemble">វង់ភ្លេង</string>
     <string name="how_played">របៀបលេង</string>

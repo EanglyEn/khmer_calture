@@ -1310,6 +1310,418 @@ object KhmerCultureSampleData {
                 ensembleType = "Pinpeat & Lakhon Khol Ensembles",
                 playingMethod = "Struck on drumheads and wooden rims with thick wooden sticks"
             )
+        ),
+
+        // MORE ARCHITECTURE
+        CulturalItem(
+            id = "koh_ker",
+            title = "Koh Ker",
+            khmerTitle = "ប្រាសាទកោះកេរ្តិ៍",
+            category = CultureCategory.ARCHITECTURE,
+            shortDescription = "A 10th-century royal capital in the forest, crowned by a seven-tiered pyramid temple.",
+            description = "For a short time in the 10th century, the capital of the Khmer Empire moved away from Angkor to Koh Ker, then called Lingapura or Chok Gargyar. Under King Jayavarman IV, builders raised more than a hundred temples here in only a few decades, with a huge reservoir and colossal statues carved straight from the sandstone. Its landmark, Prasat Thom, is a seven-tiered pyramid about 36 metres high that rises above the jungle of Preah Vihear province.",
+            historicalEra = "Angkorian Era (10th Century, c. 921–944 AD, Jayavarman IV)",
+            location = CulturalLocation(
+                name = "Koh Ker",
+                province = "Preah Vihear",
+                latitude = 13.7848,
+                longitude = 104.5388,
+                addressDetail = "Koh Ker archaeological site, Preah Vihear province"
+            ),
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Koh_Ker%2C_Prasat_Thom_%286225843693%29.jpg/960px-Koh_Ker%2C_Prasat_Thom_%286225843693%29.jpg",
+            imageCredit = PhotoCredit(
+                author = "Arian Zwegers",
+                license = "CC BY 2.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Koh_Ker,_Prasat_Thom_(6225843693).jpg",
+            ),
+            funFacts = listOf(
+                "Koh Ker was the capital of the Khmer Empire instead of Angkor for about two decades, under King Jayavarman IV.",
+                "The Koh Ker style is known for huge, lively statues full of movement, such as wrestling warriors and dancing gods.",
+                "Statues of the warriors Bhima and Duryodhana, looted from Koh Ker's Prasat Chen during the civil war, were returned to Cambodia from the United States in 2014."
+            ),
+            significance = "Cambodia's newest UNESCO World Heritage Site (2023) and a rare whole capital from a single reign.",
+            tags = listOf("UNESCO", "Temple", "Pyramid", "Angkorian", "Preah Vihear", "Jayavarman IV", "Prasat Thom"),
+            rating = 4.8,
+            details = CategoryDetails.Architecture(
+                builtBy = "King Jayavarman IV",
+                architecturalStyle = "Koh Ker Style",
+                unescoStatus = "UNESCO World Heritage Site (2023)",
+                architecturalFeatures = listOf(
+                    "Prasat Thom: a seven-tiered sandstone pyramid about 36 m high",
+                    "More than 100 temples built within a few decades",
+                    "Rahal, a large reservoir dug for the capital",
+                    "Colossal free-standing statues of gods and warriors"
+                ),
+                constructionPeriod = "c. 921 – 944 AD"
+            )
+        ),
+        CulturalItem(
+            id = "ta_prohm",
+            title = "Ta Prohm",
+            khmerTitle = "ប្រាសាទតាព្រហ្ម",
+            category = CultureCategory.ARCHITECTURE,
+            shortDescription = "The jungle temple where giant tree roots grip the ancient stone galleries.",
+            description = "Ta Prohm was built by King Jayavarman VII as a Buddhist monastery and university, consecrated in 1186 and dedicated to his mother. Unlike most of Angkor, it was deliberately left much as it was found: silk-cotton and strangler fig trees grow out of its towers, their roots pouring over walls and doorways. A stone inscription records that thousands of people lived inside, and tens of thousands from surrounding villages served the temple.",
+            historicalEra = "Angkorian Era (late 12th Century, 1186 AD, Jayavarman VII)",
+            location = CulturalLocation(
+                name = "Angkor Archaeological Park",
+                province = "Siem Reap",
+                latitude = 13.4350,
+                longitude = 103.8890,
+                addressDetail = "East of Angkor Thom, Angkor Archaeological Park"
+            ),
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Tree_roots_and_temple%2C_Ta_Prohm%2C_Angkor%2C_Cambodia.jpg/960px-Tree_roots_and_temple%2C_Ta_Prohm%2C_Angkor%2C_Cambodia.jpg",
+            imageCredit = PhotoCredit(
+                author = "David Sim",
+                license = "CC BY 2.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Tree_roots_and_temple,_Ta_Prohm,_Angkor,_Cambodia.jpg",
+            ),
+            funFacts = listOf(
+                "Its original name was Rajavihara, the 'royal monastery'.",
+                "The temple's foundation stele lists the people who served it, the food they received, and even the hundreds of dancers living there.",
+                "Its tree-covered ruins became world-famous as a film location in the 2001 movie Lara Croft: Tomb Raider."
+            ),
+            significance = "Shows how the jungle and the temples of Angkor live together; part of the Angkor UNESCO World Heritage Site.",
+            tags = listOf("UNESCO", "Temple", "Angkorian", "Siem Reap", "Jayavarman VII", "Jungle", "Tree roots"),
+            rating = 4.9,
+            details = CategoryDetails.Architecture(
+                builtBy = "King Jayavarman VII",
+                architecturalStyle = "Bayon Style",
+                unescoStatus = "UNESCO World Heritage Site (1992, as part of Angkor)",
+                architecturalFeatures = listOf(
+                    "Silk-cotton and fig tree roots growing over the stone",
+                    "Concentric galleries around a central sanctuary",
+                    "Hall of Dancers with carved apsaras",
+                    "Foundation stele describing temple life"
+                ),
+                constructionPeriod = "Consecrated 1186 AD"
+            )
+        ),
+
+        // MARTIAL ARTS & SPORTS
+        CulturalItem(
+            id = "kun_lbokator",
+            title = "Kun Lbokator",
+            khmerTitle = "គុនល្បុក្កតោ",
+            category = CultureCategory.MARTIAL_ARTS,
+            shortDescription = "Cambodia's ancient battlefield martial art, using elbows, knees, staffs and the krama.",
+            description = "Kun Lbokator is a complete Khmer martial art: strikes with the hands, elbows, knees and feet, throws and locks, and weapons such as staffs, short sticks and the krama scarf. Fighters similar to its practitioners appear on the bas-reliefs of Angkor's temples. The art almost disappeared during the Khmer Rouge years, when many masters were killed, and was revived from the 2000s by surviving teachers. Students wear a krama around the waist whose colour shows their level.",
+            historicalEra = "Angkorian roots, revived in the 21st Century",
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Bokator_1920_%28MMA%29.jpg/960px-Bokator_1920_%28MMA%29.jpg",
+            imageCredit = PhotoCredit(
+                author = "Labokatorkh",
+                license = "Public domain",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Bokator_1920_(MMA).jpg",
+            ),
+            funFacts = listOf(
+                "The name is often explained as 'pounding a lion' (lbok = to pound, tao = lion).",
+                "Fighters tie cords called sangvar around their head and arms, once believed to give protection.",
+                "UNESCO added Kun Lbokator to its list of the world's intangible cultural heritage in 2022."
+            ),
+            significance = "A living link to the soldiers of the Khmer Empire and a symbol of the revival of Khmer culture after the Khmer Rouge.",
+            tags = listOf("UNESCO", "Martial Arts", "Bokator", "Self-defence", "Krama", "Angkorian"),
+            isFeatured = true,
+            rating = 4.8,
+            details = CategoryDetails.MartialArts(
+                discipline = "Unarmed and armed close combat",
+                origin = "Battlefield combat of the Khmer armies, carried on by village masters",
+                techniques = listOf(
+                    "Elbow and knee strikes",
+                    "Kicks, sweeps and throws",
+                    "Joint locks and ground fighting",
+                    "Staff, short stick and krama weapons"
+                ),
+                unescoStatus = "UNESCO Intangible Cultural Heritage (2022)"
+            )
+        ),
+        CulturalItem(
+            id = "kun_khmer",
+            title = "Kun Khmer",
+            khmerTitle = "គុនខ្មែរ",
+            category = CultureCategory.MARTIAL_ARTS,
+            shortDescription = "Khmer kickboxing: punches, kicks, elbows and knees in the ring, to live traditional music.",
+            description = "Kun Khmer, also known as Pradal Serey ('free boxing'), is Cambodia's national ring sport. Fighters use punches, kicks, elbows and knees, and can clinch at close range. Before each fight they perform a slow ritual dance to honour their teachers, and the bout itself is played out to a live band of sralai oboe, drums and chhing cymbals, whose tempo rises with the action. Fights are shown on television every weekend and draw big crowds in Phnom Penh.",
+            historicalEra = "20th Century ring sport with Angkorian roots",
+            location = CulturalLocation(
+                name = "Phnom Penh boxing stadiums",
+                province = "Phnom Penh",
+                latitude = 11.5564,
+                longitude = 104.9282
+            ),
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg/960px-Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg",
+            imageCredit = PhotoCredit(
+                author = "Ian Taylor",
+                license = "CC BY 4.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg",
+            ),
+            funFacts = listOf(
+                "The music during a fight speeds up as the action gets more intense.",
+                "Cambodia used the name Kun Khmer for the kickboxing events when it hosted the 2023 Southeast Asian Games.",
+                "Many fighters wear a cord around the head or arm, given by their teacher for luck and protection."
+            ),
+            significance = "Cambodia's most popular traditional sport and a proud expression of Khmer identity.",
+            tags = listOf("Martial Arts", "Kickboxing", "Pradal Serey", "Sport", "Phnom Penh", "Music"),
+            rating = 4.7,
+            details = CategoryDetails.MartialArts(
+                discipline = "Kickboxing: stand-up striking and clinch fighting",
+                origin = "Khmer combat arts, organised as a ring sport in the 20th century",
+                techniques = listOf(
+                    "Punches and roundhouse kicks",
+                    "Elbow strikes",
+                    "Knee strikes from the clinch",
+                    "Ritual teacher-honouring dance before the bout"
+                )
+            )
+        ),
+        CulturalItem(
+            id = "teanh_prot",
+            title = "Teanh Prot (Tug of War)",
+            khmerTitle = "ទាញព្រ័ត្រ",
+            category = CultureCategory.MARTIAL_ARTS,
+            shortDescription = "The Khmer New Year tug of war, an old rice-farming ritual for rain and a good harvest.",
+            description = "Teanh Prot is a tug of war played in villages and pagodas, especially at Khmer New Year. Two teams, often men against women, pull a thick rope while the crowd sings and drums. More than a game, it began as a ritual in rice-farming communities to call for rain and bring a good harvest, and it brings neighbours together. The same image of a cosmic tug appears in stone at Angkor, where gods and demons pull the serpent Vasuki to churn the Ocean of Milk, as in this photo from Preah Khan.",
+            historicalEra = "Ancient rice-farming ritual, still played every Khmer New Year",
+            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/7/7a/Asura_West_Causeway_Preah_Khan_Angkor1012.jpg",
+            imageCredit = PhotoCredit(
+                author = "Michael Gunther",
+                license = "CC BY-SA 4.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Asura_West_Causeway_Preah_Khan_Angkor1012.jpg",
+            ),
+            funFacts = listOf(
+                "In 2015 UNESCO listed 'tugging rituals and games' as shared heritage of Cambodia, the Philippines, South Korea and Viet Nam.",
+                "Games often end without a clear winner: the point is the community and the blessing, not the score.",
+                "The photo shows a demon on the causeway of Preah Khan pulling the serpent Vasuki in the Churning of the Ocean of Milk."
+            ),
+            significance = "A shared moment of New Year joy that keeps an old farming blessing alive.",
+            tags = listOf("UNESCO", "Khmer New Year", "Game", "Tug of war", "Rice farming", "Community"),
+            rating = 4.6,
+            details = CategoryDetails.MartialArts(
+                discipline = "Ritual team game",
+                origin = "Rice-farming communities, as a prayer for rain and a good harvest",
+                techniques = listOf(
+                    "Two teams take each end of a thick rope",
+                    "Players pull together on the rhythm of songs and drums",
+                    "The team that pulls the other across the line wins"
+                ),
+                unescoStatus = "UNESCO Intangible Cultural Heritage (2015, tugging rituals and games)"
+            )
+        ),
+
+        // LANGUAGE & LITERATURE
+        CulturalItem(
+            id = "khmer_script",
+            title = "Khmer Script",
+            khmerTitle = "អក្សរខ្មែរ",
+            category = CultureCategory.LITERATURE,
+            shortDescription = "One of Southeast Asia's oldest scripts, carved in stone for over 1,400 years.",
+            description = "The Khmer script grew from the Pallava script of southern India and has been used to write the Khmer language since at least the 7th century. The oldest dated inscription in Khmer, from Angkor Borei in Takeo province, was carved in 611 AD. Temple walls across the empire carry inscriptions in Khmer and Sanskrit that record kings, donations and daily life. Today the same script is written in two main styles: the slanted Aksar Chriang for everyday writing and the rounded Aksar Mul for titles and signs.",
+            historicalEra = "Pre-Angkorian (7th Century AD) to today",
+            location = CulturalLocation(
+                name = "Angkor Borei",
+                province = "Takeo",
+                latitude = 10.9963,
+                longitude = 104.9897
+            ),
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Ancient_Khmer_script.jpg/960px-Ancient_Khmer_script.jpg",
+            imageCredit = PhotoCredit(
+                author = "Petr Ruzicka",
+                license = "CC BY 2.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Ancient_Khmer_script.jpg",
+            ),
+            funFacts = listOf(
+                "Khmer has 33 consonants, and most have a small subscript form that stacks under another consonant.",
+                "Vowel signs can sit before, after, above or below the consonant they belong to.",
+                "The Thai and Lao scripts are both descended from the Khmer script."
+            ),
+            significance = "The written memory of Khmer civilisation, from Angkor's inscriptions to today's books and phones.",
+            tags = listOf("Writing", "Alphabet", "Inscription", "Angkor Borei", "Takeo", "Pre-Angkorian", "Language"),
+            rating = 4.8,
+            details = CategoryDetails.Literature(
+                literaryForm = "Abugida: consonants carrying vowel signs",
+                writtenIn = "Khmer, and also Pali and Sanskrit",
+                notableWorks = listOf(
+                    "Angkor Borei inscription (611 AD), the oldest dated text in Khmer",
+                    "Inscriptions of Angkor Wat and the Bayon",
+                    "Chbab, traditional poems of good conduct"
+                )
+            )
+        ),
+        CulturalItem(
+            id = "reamker",
+            title = "Reamker",
+            khmerTitle = "រាមកេរ្តិ៍",
+            category = CultureCategory.LITERATURE,
+            shortDescription = "Cambodia's own Ramayana: the epic of Preah Ream, Neang Seda and the monkey general Hanuman.",
+            description = "The Reamker, 'the glory of Rama', is the Khmer version of the Indian Ramayana. Prince Preah Ream rescues his wife Neang Seda from the demon king Krong Reap with the help of the white monkey general Hanuman. The story is carved on the walls of Angkor Wat, painted along the galleries of the Silver Pagoda in Phnom Penh, and performed as masked Lakhon Khol dance and Sbek Thom shadow theatre. The Khmer telling has its own characters and Buddhist values, and written versions survive from the 16th–17th centuries.",
+            historicalEra = "Angkorian carvings; written Khmer version from the 16th–17th Century",
+            location = CulturalLocation(
+                name = "Silver Pagoda, Royal Palace",
+                province = "Phnom Penh",
+                latitude = 11.5617,
+                longitude = 104.9310
+            ),
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Silver_pagoda%2C_Phnom_Penh_Fresques_du_Ramayana.jpg/960px-Silver_pagoda%2C_Phnom_Penh_Fresques_du_Ramayana.jpg",
+            imageCredit = PhotoCredit(
+                author = "Pierre André",
+                license = "CC BY-SA 4.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Silver_pagoda,_Phnom_Penh_Fresques_du_Ramayana.jpg",
+            ),
+            funFacts = listOf(
+                "The Reamker mural in the Silver Pagoda runs around the whole courtyard gallery and was painted in the early 20th century.",
+                "The Battle of Lanka from the story is one of the most famous bas-reliefs at Angkor Wat.",
+                "Hanuman is one of the best-loved characters and appears often in Khmer dance and art."
+            ),
+            significance = "The great epic behind Khmer dance, shadow theatre, painting and temple carving.",
+            tags = listOf("Epic", "Ramayana", "Hanuman", "Silver Pagoda", "Phnom Penh", "Lakhon Khol", "Literature"),
+            rating = 4.8,
+            details = CategoryDetails.Literature(
+                literaryForm = "Epic poem",
+                writtenIn = "Khmer verse",
+                notableWorks = listOf(
+                    "Reamker mural, Silver Pagoda, Phnom Penh",
+                    "Battle of Lanka bas-relief, Angkor Wat",
+                    "Lakhon Khol and Sbek Thom performances of the story"
+                )
+            )
+        ),
+
+        // BELIEFS & CUSTOMS
+        CulturalItem(
+            id = "sampeah",
+            title = "Sampeah Greeting",
+            khmerTitle = "ការសំពះ",
+            category = CultureCategory.BELIEFS,
+            shortDescription = "The Khmer greeting: palms pressed together like a lotus bud, held higher to show more respect.",
+            description = "Instead of shaking hands, Cambodians greet each other with the sampeah: palms pressed together, fingers pointing up like a lotus bud, with a slight bow. The higher the hands are held, the more respect is shown. It is also used to say thank you, sorry and goodbye. Returning a sampeah is polite, and children learn early which level to use for friends, elders, parents and teachers, and monks.",
+            historicalEra = "Ancient Khmer custom, used every day",
+            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sampeah.jpg",
+            imageCredit = PhotoCredit(
+                author = "n ole",
+                license = "CC BY 2.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Sampeah.jpg",
+            ),
+            funFacts = listOf(
+                "Hands at chest height greet friends and people of the same age; at the chin or mouth, older people and superiors.",
+                "Hands at the nose show respect to parents, grandparents and teachers, and at the eyebrows to monks and the King.",
+                "The highest sampeah, at the forehead, is for praying to the Buddha."
+            ),
+            significance = "The everyday sign of respect and humility at the heart of Khmer manners.",
+            tags = listOf("Greeting", "Etiquette", "Respect", "Daily life", "Customs"),
+            rating = 4.9,
+            details = CategoryDetails.Customs(
+                practiceType = "Greeting and sign of respect",
+                whenPracticed = "Every day: hello, thank you, sorry and goodbye",
+                meaning = "Respect and humility: the higher the hands, the greater the respect",
+                howItsDone = listOf(
+                    "Press your palms together, fingers pointing up",
+                    "Raise your hands to the right height for the person",
+                    "Bow your head slightly",
+                    "Lower your hands after the greeting is returned"
+                )
+            )
+        ),
+        CulturalItem(
+            id = "khmer_wedding",
+            title = "Khmer Wedding",
+            khmerTitle = "អាពាហ៍ពិពាហ៍ខ្មែរ",
+            category = CultureCategory.BELIEFS,
+            shortDescription = "A day of processions, blessings and outfit changes, ending with family tying red threads on the couple's wrists.",
+            description = "A traditional Khmer wedding is a series of ceremonies, once spread over three days and now often held in one or two. It begins with the groom's procession bringing trays of fruit and gifts to the bride's home. Monks give blessings, and in a symbolic hair-cutting ceremony the couple are prepared for their new life. Candles are passed around them seven times, and in the knot-tying ceremony relatives tie red threads around their wrists with wishes for happiness. The bride and groom change into many silk outfits during the day, each one tied to a ceremony.",
+            historicalEra = "Ancient Khmer tradition, still followed today",
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Traditional_Khmer_wedding_dress.jpg/960px-Traditional_Khmer_wedding_dress.jpg",
+            imageCredit = PhotoCredit(
+                author = "Ttee9898",
+                license = "CC0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Traditional_Khmer_wedding_dress.jpg",
+            ),
+            funFacts = listOf(
+                "The photo shows the outfits worn for the knot-tying ceremony: the groom on the left and the bride on the right.",
+                "Wedding music played by a small ensemble guides each step of the ceremonies.",
+                "Guests usually give money in an envelope, which is written down so the couple can give back at the guest's own family events."
+            ),
+            significance = "Joins two families as well as two people, with blessings from elders, monks and ancestors.",
+            tags = listOf("Wedding", "Ceremony", "Family", "Silk", "Customs", "Blessing"),
+            rating = 4.8,
+            details = CategoryDetails.Customs(
+                practiceType = "Life ceremony",
+                whenPracticed = "Usually in the dry season, on a day chosen with an achar or fortune teller",
+                meaning = "Unites two families and blesses the couple's new life together",
+                howItsDone = listOf(
+                    "Groom's procession brings gifts to the bride's family",
+                    "Monks chant blessings",
+                    "Hair-cutting ceremony prepares the couple for a new life",
+                    "Candles are passed around the couple seven times",
+                    "Relatives tie red threads on the couple's wrists with good wishes"
+                )
+            )
+        ),
+        CulturalItem(
+            id = "neak_ta",
+            title = "Neak Ta & Spirit Houses",
+            khmerTitle = "អ្នកតា និងខ្ទមអ្នកតា",
+            category = CultureCategory.BELIEFS,
+            shortDescription = "Small shrines where Cambodians offer incense, fruit and water to the guardian spirits of the land.",
+            description = "Long before Hinduism and Buddhism arrived, Khmer villagers honoured Neak Ta, the guardian spirits of a place: a village, a field, a mountain or a great tree. Their shrines, often small houses on a pillar, stand outside homes, shops, pagodas and offices. People bring incense, fruit, rice and water, ask for protection and luck, and tell the spirit about big family events. These beliefs live comfortably side by side with Buddhism.",
+            historicalEra = "Pre-Angkorian animist beliefs, still alive today",
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/The_spirit_house.jpg/960px-The_spirit_house.jpg",
+            imageCredit = PhotoCredit(
+                author = "SOPHEAP92",
+                license = "CC BY-SA 4.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:The_spirit_house.jpg",
+            ),
+            funFacts = listOf(
+                "Each village usually has its own Neak Ta, often thought of as a founding ancestor or a local hero.",
+                "New homes and businesses set up a spirit house so the spirit of the land will protect them.",
+                "Offerings are often renewed on holy days and before important events."
+            ),
+            significance = "Shows the old bond between Khmer people and their land, older than the temples themselves.",
+            tags = listOf("Spirits", "Shrine", "Offerings", "Beliefs", "Animism", "Pre-Angkorian"),
+            rating = 4.7,
+            details = CategoryDetails.Customs(
+                practiceType = "Offerings to guardian spirits",
+                whenPracticed = "Daily or on holy days, and before big family events",
+                meaning = "Asking the guardian spirits of the land for protection and good fortune",
+                howItsDone = listOf(
+                    "Light incense at the spirit house",
+                    "Offer fruit, rice, water or flowers",
+                    "Join your palms and ask for protection",
+                    "Renew the offerings on holy days"
+                )
+            )
+        ),
+        CulturalItem(
+            id = "monks_pagoda",
+            title = "Monks & Pagoda Life",
+            khmerTitle = "ព្រះសង្ឃ និងជីវិតក្នុងវត្ត",
+            category = CultureCategory.BELIEFS,
+            shortDescription = "Saffron robes, morning alms rounds and the village pagoda at the centre of Khmer life.",
+            description = "Theravada Buddhism has been the main religion of Cambodia since the end of the Angkor period, and it is the state religion today. Every village has its pagoda (wat), which is a place of worship, a school, a community hall and a home for monks. Each morning monks walk barefoot through the streets to receive food from families. Many young men become monks or novices for a time, to learn, to make merit for their parents and to gain a good education.",
+            historicalEra = "Theravada Buddhism since the 13th–14th Century",
+            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Monks_in_Cambodia.jpg/960px-Monks_in_Cambodia.jpg",
+            imageCredit = PhotoCredit(
+                author = "Mark J. Sebastian",
+                license = "CC BY-SA 2.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Monks_in_Cambodia.jpg",
+            ),
+            funFacts = listOf(
+                "Cambodia has two Buddhist orders: the larger Mohanikay and the Thommayut.",
+                "Monks may not touch women, so a woman hands an offering to a monk by placing it near him or on a cloth.",
+                "Festivals such as Pchum Ben and Khmer New Year are celebrated largely at the pagoda."
+            ),
+            significance = "The pagoda is the spiritual and social heart of every Khmer community.",
+            tags = listOf("Buddhism", "Monks", "Pagoda", "Wat", "Alms", "Beliefs", "Theravada"),
+            rating = 4.8,
+            details = CategoryDetails.Customs(
+                practiceType = "Buddhist religious life",
+                whenPracticed = "Every day, with special ceremonies on holy days and festivals",
+                meaning = "Making merit, learning the Buddha's teaching, and caring for the community",
+                howItsDone = listOf(
+                    "Monks walk the morning alms round to receive food",
+                    "Families give food and receive a blessing",
+                    "Young men may ordain as novices or monks for a time",
+                    "The community gathers at the pagoda on holy days"
+                )
+            )
         )
     )
 }

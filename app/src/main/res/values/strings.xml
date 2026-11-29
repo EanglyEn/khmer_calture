@@ -75,6 +75,9 @@
     <string name="category_short_festivals">Festivals</string>
     <string name="category_short_cuisine">Food</string>
     <string name="category_short_instruments">Music</string>
+    <string name="category_short_martial_arts">Martial Arts</string>
+    <string name="category_short_literature">Literature</string>
+    <string name="category_short_beliefs">Customs</string>
 
     <!-- Festivals -->
     <string name="festivals_title">Festivals</string>
@@ -156,6 +159,18 @@
     <string name="spice_level">Spice level</string>
     <string name="key_ingredients">Key ingredients</string>
     <string name="about_instrument">About the instrument</string>
+    <string name="about_martial_art">About the martial art</string>
+    <string name="discipline">Type</string>
+    <string name="techniques">Techniques</string>
+    <string name="about_literature">About the work</string>
+    <string name="literary_form">Form</string>
+    <string name="written_in">Written in</string>
+    <string name="notable_works">Notable works</string>
+    <string name="about_custom">About the custom</string>
+    <string name="practice_type">Practice</string>
+    <string name="when_practiced">When</string>
+    <string name="meaning">Meaning</string>
+    <string name="how_its_done">How it\'s done</string>
     <string name="instrument_family">Family</string>
     <string name="ensemble">Ensemble</string>
     <string name="how_played">How it\'s played</string>

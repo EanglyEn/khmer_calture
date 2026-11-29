@@ -19,7 +19,7 @@
 
 ## About
 
-Khmer Culture Explorer is an Android app that works as a pocket guide to the heritage of Cambodia. It brings together **32 hand-picked cultural treasures** in **7 categories**, from the stone towers of Angkor Wat to the sound of the Chapei Dang Veng. Every item has both an English and a Khmer name.
+Khmer Culture Explorer is an Android app that works as a pocket guide to the heritage of Cambodia. It brings together **43 hand-picked cultural treasures** in **10 categories**, from the stone towers of Angkor Wat to the sound of the Chapei Dang Veng. Every item has both an English and a Khmer name.
 
 Every item has a **real photo** from Wikimedia Commons. The text is built into the app and works offline; photos load from the internet and are cached, so ones you've already seen still show offline.
 
@@ -37,13 +37,16 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 
 | | Category | Examples |
 |---|---|---|
-| 🏛️ | **Architectural Wonders** | Angkor Wat, Bayon, Banteay Srei, Preah Vihear, Sambor Prei Kuk |
+| 🏛️ | **Architectural Wonders** | Angkor Wat, Bayon, Banteay Srei, Preah Vihear, Sambor Prei Kuk, Koh Ker, Ta Prohm |
 | 💃 | **Traditional Dance** | Royal Apsara dance, Lakhon Khol, Robam Trot, Pailin Peacock dance |
 | 🎨 | **Fine Arts & Crafts** | Sbek Thom shadow theatre, Khmer silk weaving, silverwork, pottery |
 | 👘 | **Traditional Clothing** | Sampot Chang Kben, Sampot Hol, royal ceremonial dress, Krama |
 | 🎉 | **Festivals & Ceremonies** | Khmer New Year, Pchum Ben, Water Festival, Royal Ploughing Ceremony |
 | 🍲 | **Khmer Cuisine** | Fish Amok, Samlor Korko, Nom Banh Chok, Beef Lok Lak, Kralan |
 | 🎵 | **Traditional Instruments** | Roneat Ek, Chapei Dang Veng, Tro Khmer, Kraapeu, Chhing, Skor Thom |
+| 🥋 | **Martial Arts & Sports** | Kun Lbokator, Kun Khmer, Teanh Prot (tug of war) |
+| 📜 | **Language & Literature** | Khmer script, Reamker |
+| 🙏 | **Beliefs & Customs** | Sampeah greeting, Khmer wedding, Neak Ta & spirit houses, monks & pagoda life |
 
 ## Features
 
@@ -182,7 +185,7 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 All photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and are used under their licences. Each item's page in the app shows its photo credit and links to the source.
 
 <details>
-<summary>Show all 32 photo credits</summary>
+<summary>Show all 43 photo credits</summary>
 
 | Item | Photographer / source | Licence |
 |---|---|---|
@@ -218,6 +221,17 @@ All photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and are
 | Kraapeu (Crocodile Zither) | [Turaids](https://commons.wikimedia.org/wiki/File:Krapeu_(Sounds_of_Angkor).jpg) | CC BY-SA 4.0 |
 | Chhing Finger Cymbals | [Paul_012](https://commons.wikimedia.org/wiki/File:Ching_(musical_instrument).jpg) | CC BY-SA 3.0 |
 | Skor Thom Barrel Drums | [Turaids](https://commons.wikimedia.org/wiki/File:Skor_thom_(Sounds_of_Angkor).jpg) | CC BY-SA 4.0 |
+| Koh Ker | [Arian Zwegers](https://commons.wikimedia.org/wiki/File:Koh_Ker,_Prasat_Thom_(6225843693).jpg) | CC BY 2.0 |
+| Ta Prohm | [David Sim](https://commons.wikimedia.org/wiki/File:Tree_roots_and_temple,_Ta_Prohm,_Angkor,_Cambodia.jpg) | CC BY 2.0 |
+| Kun Lbokator | [Labokatorkh](https://commons.wikimedia.org/wiki/File:Bokator_1920_(MMA).jpg) | Public domain |
+| Kun Khmer | [Ian Taylor](https://commons.wikimedia.org/wiki/File:Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg) | CC BY 4.0 |
+| Teanh Prot (Tug of War) | [Michael Gunther](https://commons.wikimedia.org/wiki/File:Asura_West_Causeway_Preah_Khan_Angkor1012.jpg) | CC BY-SA 4.0 |
+| Khmer Script | [Petr Ruzicka](https://commons.wikimedia.org/wiki/File:Ancient_Khmer_script.jpg) | CC BY 2.0 |
+| Reamker | [Pierre André](https://commons.wikimedia.org/wiki/File:Silver_pagoda,_Phnom_Penh_Fresques_du_Ramayana.jpg) | CC BY-SA 4.0 |
+| Sampeah Greeting | [n ole](https://commons.wikimedia.org/wiki/File:Sampeah.jpg) | CC BY 2.0 |
+| Khmer Wedding | [Ttee9898](https://commons.wikimedia.org/wiki/File:Traditional_Khmer_wedding_dress.jpg) | CC0 |
+| Neak Ta & Spirit Houses | [SOPHEAP92](https://commons.wikimedia.org/wiki/File:The_spirit_house.jpg) | CC BY-SA 4.0 |
+| Monks & Pagoda Life | [Mark J. Sebastian](https://commons.wikimedia.org/wiki/File:Monks_in_Cambodia.jpg) | CC BY-SA 2.0 |
 
 </details>
 

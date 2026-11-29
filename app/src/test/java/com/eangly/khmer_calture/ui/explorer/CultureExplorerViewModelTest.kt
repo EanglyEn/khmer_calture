@@ -42,7 +42,7 @@ class CultureExplorerViewModelTest {
         val state = viewModel.uiState.value
 
         assertFalse(state.isLoading)
-        assertEquals(7, state.categories.size)
+        assertEquals(CultureCategory.entries.size, state.categories.size)
         assertTrue(state.filteredItems.isNotEmpty())
         assertFalse(state.hasActiveFilters)
     }

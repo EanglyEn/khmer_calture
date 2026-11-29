@@ -11,7 +11,7 @@ class CulturalItemTest {
     @Test
     fun testCultureCategoriesCountAndFromKey() {
         val categories = CultureCategory.entries
-        assertEquals(7, categories.size)
+        assertEquals(10, categories.size)
 
         val architecture = CultureCategory.fromKey("ARCHITECTURE")
         assertNotNull(architecture)

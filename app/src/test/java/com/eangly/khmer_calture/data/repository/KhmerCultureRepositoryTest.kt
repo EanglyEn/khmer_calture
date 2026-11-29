@@ -27,9 +27,9 @@ class KhmerCultureRepositoryTest {
     }
 
     @Test
-    fun getCategories_returnsAllSevenCategories() {
+    fun getCategories_returnsAllTenCategories() {
         val categories = repository.getCategories()
-        assertEquals(7, categories.size)
+        assertEquals(10, categories.size)
         assertTrue(categories.contains(CultureCategory.ARCHITECTURE))
         assertTrue(categories.contains(CultureCategory.DANCE))
         assertTrue(categories.contains(CultureCategory.FINE_ARTS))
