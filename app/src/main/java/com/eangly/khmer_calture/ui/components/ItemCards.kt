@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.localShortDescription
 import com.eangly.khmer_calture.ui.language.otherTitle
 import com.eangly.khmer_calture.ui.language.shortNameRes
 
@@ -76,7 +77,7 @@ fun ItemRow(
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    item.shortDescription,
+                    item.localShortDescription(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

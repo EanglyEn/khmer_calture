@@ -74,6 +74,8 @@ import com.eangly.khmer_calture.ui.components.cardElevation
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.localName
 import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.localFunFacts
+import com.eangly.khmer_calture.ui.language.localShortDescription
 import com.eangly.khmer_calture.ui.language.otherTitle
 import com.eangly.khmer_calture.ui.settings.SettingsButton
 import com.eangly.khmer_calture.ui.theme.HomeHeaderLook
@@ -399,7 +401,7 @@ private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifi
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    festival.shortDescription,
+                    festival.localShortDescription(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -493,7 +495,7 @@ private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: 
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                fact.fact,
+                fact.item.localFunFacts().getOrElse(fact.index) { fact.fact },
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )

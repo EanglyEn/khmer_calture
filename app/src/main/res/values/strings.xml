@@ -23,6 +23,9 @@
     <string name="theme_silk_red">Silk Red</string>
     <string name="theme_mekong_blue">Mekong Blue</string>
     <string name="theme_emerald_green">Emerald Green</string>
+    <string name="festival_reminders">Festival reminders</string>
+    <string name="festival_reminders_description">A notification 3 days before Khmer New Year, the Royal Ploughing Ceremony, Pchum Ben and the Water Festival</string>
+    <string name="festival_reminder_title">%1$s starts in %2$d days</string>
     <string name="language">Language</string>
     <string name="language_system">System default</string>
 
@@ -127,7 +130,6 @@
     <string name="why_it_matters">Why it matters</string>
     <string name="related_topics">Related topics</string>
     <string name="more_like_this">More like this</string>
-    <string name="content_in_english_note">Descriptions are in English for now.</string>
 
     <string name="about_architecture">Architecture</string>
     <string name="built_by">Built by</string>

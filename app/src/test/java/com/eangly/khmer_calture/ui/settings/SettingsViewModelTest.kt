@@ -2,6 +2,7 @@ package com.eangly.khmer_calture.ui.settings
 
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.testing.FakeFestivalReminders
 import com.eangly.khmer_calture.testing.FakeSettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,7 +29,7 @@ class SettingsViewModelTest {
     @Test
     fun startsWithSavedTheme_andSavesNewChoice() = runTest {
         val repository = FakeSettingsRepository(initial = ColorTheme.MEKONG_BLUE)
-        val viewModel = SettingsViewModel(repository)
+        val viewModel = SettingsViewModel(repository, FakeFestivalReminders())
         testDispatcher.scheduler.advanceUntilIdle()
         assertEquals(ColorTheme.MEKONG_BLUE, viewModel.colorTheme.value)
 
@@ -42,7 +43,7 @@ class SettingsViewModelTest {
     @Test
     fun startsWithSavedStyle_andSavesNewChoice_withoutChangingColor() = runTest {
         val repository = FakeSettingsRepository(initial = ColorTheme.SILK_RED, initialStyle = AppStyle.ROYAL_SILK)
-        val viewModel = SettingsViewModel(repository)
+        val viewModel = SettingsViewModel(repository, FakeFestivalReminders())
         testDispatcher.scheduler.advanceUntilIdle()
         assertEquals(AppStyle.ROYAL_SILK, viewModel.appStyle.value)
 
@@ -52,5 +53,24 @@ class SettingsViewModelTest {
         assertEquals(AppStyle.MODERN_MINIMAL, viewModel.appStyle.value)
         assertEquals(AppStyle.MODERN_MINIMAL, repository.appStyle.value)
         assertEquals(ColorTheme.SILK_RED, viewModel.colorTheme.value)
+    }
+
+    @Test
+    fun festivalReminders_startOff_andTurningThemOnSchedulesAndOffCancels() = runTest {
+        val repository = FakeSettingsRepository()
+        val reminders = FakeFestivalReminders()
+        val viewModel = SettingsViewModel(repository, reminders)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(false, viewModel.festivalRemindersOn.value)
+
+        viewModel.setFestivalReminders(true)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(true, viewModel.festivalRemindersOn.value)
+        assertEquals(true, reminders.scheduled)
+
+        viewModel.setFestivalReminders(false)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(false, repository.festivalReminders.value)
+        assertEquals(false, reminders.scheduled)
     }
 }

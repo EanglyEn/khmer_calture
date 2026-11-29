@@ -21,7 +21,8 @@ data class CategorySummary(
     val cover: CulturalItem? = null,
 )
 
-data class FactOfTheDay(val item: CulturalItem, val fact: String)
+/** One fun fact from [item]: [fact] in English, and its position so the screen can show the translation. */
+data class FactOfTheDay(val item: CulturalItem, val fact: String, val index: Int)
 
 data class HomeUiState(
     val isLoading: Boolean = true,
@@ -59,7 +60,8 @@ class HomeViewModel @Inject constructor(
                 },
                 nextFestival = FestivalCalendar.nextFestival(festivals, currentDate.month()),
                 factOfTheDay = withFacts.getOrNull(day % withFacts.size.coerceAtLeast(1))?.let { item ->
-                    FactOfTheDay(item, item.funFacts[day % item.funFacts.size])
+                    val index = day % item.funFacts.size
+                    FactOfTheDay(item, item.funFacts[index], index)
                 },
                 totalItems = items.size,
             )

@@ -104,6 +104,9 @@ class CultureExplorerViewModel @AssistedInject constructor(
                 item.shortDescription.contains(trimmedQuery, ignoreCase = true) ||
                 item.description.contains(trimmedQuery, ignoreCase = true) ||
                 item.significance.contains(trimmedQuery, ignoreCase = true) ||
+                // Khmer descriptions too, so a search typed in Khmer finds more than titles.
+                item.khmer?.shortDescription?.contains(trimmedQuery) == true ||
+                item.khmer?.description?.contains(trimmedQuery) == true ||
                 item.historicalEra.contains(trimmedQuery, ignoreCase = true) ||
                 item.tags.any { it.contains(trimmedQuery, ignoreCase = true) } ||
                 (item.location != null && (

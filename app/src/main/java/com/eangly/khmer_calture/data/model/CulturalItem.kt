@@ -22,4 +22,6 @@ data class CulturalItem(
     val isFeatured: Boolean = false,
     val rating: Double = 5.0,
     val details: CategoryDetails,
+    /** Longer texts in Khmer; see [KhmerText]. Null until translated. */
+    val khmer: KhmerText? = null,
 )

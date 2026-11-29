@@ -55,13 +55,13 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
 - **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
 - **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".
-- **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar.
+- **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar. Turn on **festival reminders** in Settings for a notification 3 days before Khmer New Year, the Royal Ploughing Ceremony, Pchum Ben and the Water Festival (exact dates for each year are listed in `FestivalDates.kt`; add new years as they are announced).
 - **Wishlist:** tap the heart on any item to add it to your wishlist. It stays after the app is closed.
 - **Back always works:** every screen is on a back stack, so Back returns to where you came from, and to Home before leaving the app.
 - **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
 - **Color themes:** pick Khmer Gold, Silk Red, Mekong Blue or Emerald Green in Settings (⚙️ on Home). The whole app follows one calm accent color, in light and dark mode, and the choice is remembered.
 - **Styles:** pick Angkor Classic, Royal Silk, Temple Stone, Modern Minimal or Liquid Glass in Settings. A style changes the whole look, not just colours: the background art (flower lattice, silk weave, carved stone or plain), corner shapes, cards (glassy, raised, outlined or flat), the Home header (photo, patterned banner or plain), the tab bar, title fonts and icons. Any style works with any colour theme. Liquid Glass has see-through cards and a floating frosted tab bar: real blur on Android 12+ phones with at least 4 GB of memory, nearly solid glass without blur on older or low-memory phones, so it stays smooth everywhere.
-- **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Long descriptions are English for now.
+- **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Descriptions, "why it matters" and fun facts are in Khmer too (first draft in `KhmerTranslations.kt`, to be reviewed by a native speaker); detail values such as ingredients are still English.
 
 ## Tech stack
 
@@ -74,7 +74,8 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 | Architecture | MVVM with `ViewModel`, Kotlin Coroutines, `StateFlow` |
 | Dependency injection | Hilt (singleton repositories, assisted injection for screen arguments) |
 | Images | Coil (one shared, Hilt-provided image loader with memory and disk cache) |
-| Storage | DataStore Preferences (wishlist) |
+| Storage | DataStore Preferences (wishlist and settings) |
+| Reminders | WorkManager (festival reminder notifications) |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
 
 - **Min SDK:** 24 (Android 7.0)
@@ -112,7 +113,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew testDebugUnitTest
 ```
 
-There are 67 unit tests covering the data layer, all ViewModels, the navigation rules and that every English text has a Khmer translation.
+There are 82 unit tests covering the data layer, all ViewModels, the navigation rules, festival reminder dates, the styles, and that every English text and every item has a Khmer translation.
 
 ## Translations
 
@@ -177,8 +178,11 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 - [ ] Bundle photos for fully offline use
 - [ ] Real audio playback for instruments, music and narration
 - [x] Khmer-language interface (menus, buttons, labels)
-- [ ] Translate item descriptions, facts and details into Khmer (needs native-speaker review)
-- [ ] Remove unused dependencies (CameraX, Room, Retrofit and others)
+- [x] Translate item descriptions and facts into Khmer (native-speaker review still needed)
+- [ ] Translate detail values (builders, ingredients, materials) into Khmer
+- [x] Festival reminders
+- [ ] Add festival dates for 2028 and later once announced
+- [x] Remove unused dependencies (CameraX, Room, Retrofit and others)
 
 ## Photo credits
 

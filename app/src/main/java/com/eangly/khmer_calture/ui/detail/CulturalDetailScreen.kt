@@ -77,6 +77,9 @@ import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.isKhmer
 import com.eangly.khmer_calture.ui.language.localName
 import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.localFunFacts
+import com.eangly.khmer_calture.ui.language.localSignificance
+import com.eangly.khmer_calture.ui.language.localDescription
 import com.eangly.khmer_calture.ui.language.otherName
 import com.eangly.khmer_calture.ui.language.otherTitle
 
@@ -130,12 +133,12 @@ fun CulturalDetailScreen(
             }
             item { QuickFacts(item, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
                 item {
-                    TextSection(stringResource(R.string.overview), item.description, Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
+                    TextSection(stringResource(R.string.overview), item.localDescription(), Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
                 }
-                item { WhyItMatters(item.significance, Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) }
+                item { WhyItMatters(item.localSignificance(), Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) }
                 item { DetailsSection(item.details, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
                 if (item.funFacts.isNotEmpty()) {
-                    item { FunFacts(item.funFacts, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
+                    item { FunFacts(item.localFunFacts(), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
                 }
                 if (item.tags.isNotEmpty()) {
                     item { Tags(item.tags, onTagClick, Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp)) }
@@ -332,14 +335,6 @@ private fun FactRow(icon: ImageVector, label: String, value: String) {
 private fun TextSection(title: String, body: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(title, style = MaterialTheme.typography.titleLarge)
-        if (isKhmer()) {
-            // Item texts are not translated yet; say so rather than leave the reader guessing.
-            Text(
-                stringResource(R.string.content_in_english_note),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
         Spacer(Modifier.height(8.dp))
         Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     }

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.repository.SettingsRepository
+import com.eangly.khmer_calture.reminders.FestivalReminders
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
+    private val festivalReminders: FestivalReminders,
 ) : ViewModel() {
 
     val colorTheme: StateFlow<ColorTheme> = settingsRepository.colorTheme
@@ -23,11 +25,25 @@ class SettingsViewModel @Inject constructor(
     val appStyle: StateFlow<AppStyle> = settingsRepository.appStyle
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppStyle.Default)
 
+    val festivalRemindersOn: StateFlow<Boolean> = settingsRepository.festivalReminders
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     fun setColorTheme(theme: ColorTheme) {
         viewModelScope.launch { settingsRepository.setColorTheme(theme) }
     }
 
     fun setAppStyle(style: AppStyle) {
         viewModelScope.launch { settingsRepository.setAppStyle(style) }
+    }
+
+    /**
+     * Saves the choice and schedules or cancels the reminders. The screen asks for notification
+     * permission (Android 13+) before turning them on.
+     */
+    fun setFestivalReminders(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setFestivalReminders(enabled)
+            if (enabled) festivalReminders.scheduleAll() else festivalReminders.cancelAll()
+        }
     }
 }

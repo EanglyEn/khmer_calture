@@ -14,3 +14,8 @@
 # build.gradle.kts, repackaging put a class outside kotlin.text while it still extended a
 # package-private kotlin.text class, so the release app crashed on start (IllegalAccessError).
 -dontrepackage
+
+# WorkManager (festival reminders) creates its internal Room database by reflection; keep the
+# generated database class and its constructor, or the release app crashes on start
+# (NoSuchMethodException: WorkDatabase_Impl.<init>).
+-keep class * extends androidx.room.RoomDatabase { <init>(); }

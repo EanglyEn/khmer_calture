@@ -8,6 +8,8 @@ import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.SystemCurrentDate
+import com.eangly.khmer_calture.reminders.FestivalReminders
+import com.eangly.khmer_calture.reminders.WorkManagerFestivalReminders
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -33,4 +35,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindCurrentDate(impl: SystemCurrentDate): CurrentDate
+
+    @Binds
+    abstract fun bindFestivalReminders(impl: WorkManagerFestivalReminders): FestivalReminders
 }

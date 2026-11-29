@@ -1,5 +1,15 @@
 package com.eangly.khmer_calture.ui.settings
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Switch
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -67,7 +77,7 @@ fun SettingsButton(modifier: Modifier = Modifier) {
     if (open) SettingsSheet(onDismiss = { open = false })
 }
 
-/** Bottom sheet with the style, colour theme and language. Changes apply right away. */
+/** Bottom sheet with the style, colour theme, festival reminders and language. Changes apply right away. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
@@ -115,7 +125,14 @@ fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltView
                 }
             }
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(20.dp))
+            val remindersOn by viewModel.festivalRemindersOn.collectAsStateWithLifecycle()
+            FestivalRemindersRow(
+                checked = remindersOn,
+                onCheckedChange = viewModel::setFestivalReminders,
+            )
+
+            Spacer(Modifier.height(20.dp))
             Text(stringResource(R.string.language), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             val currentLanguage = remember { AppLanguage.current() }
@@ -186,6 +203,46 @@ private fun ThemeSwatch(theme: ColorTheme, selected: Boolean, onClick: () -> Uni
             textAlign = TextAlign.Center,
             maxLines = 2,
         )
+    }
+}
+
+/**
+ * Festival reminders on/off. On Android 13+ turning them on first asks for permission to show
+ * notifications; if the person says no, the switch stays off.
+ */
+@Composable
+private fun FestivalRemindersRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) onCheckedChange(true)
+    }
+    val turnOn = {
+        val needsPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else onCheckedChange(true)
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = { on -> if (on) turnOn() else onCheckedChange(false) },
+            )
+            .padding(vertical = 8.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.festival_reminders), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.festival_reminders_description),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

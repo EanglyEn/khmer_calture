@@ -2,6 +2,7 @@ package com.eangly.khmer_calture.data.repository
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -18,9 +19,11 @@ import javax.inject.Singleton
 interface SettingsRepository {
     val colorTheme: Flow<ColorTheme>
     val appStyle: Flow<AppStyle>
+    val festivalReminders: Flow<Boolean>
 
     suspend fun setColorTheme(theme: ColorTheme)
     suspend fun setAppStyle(style: AppStyle)
+    suspend fun setFestivalReminders(enabled: Boolean)
 }
 
 /** Saves settings in the same Preferences DataStore as the wishlist. */
@@ -36,8 +39,15 @@ class DataStoreSettingsRepository @Inject constructor(
 
     override val appStyle: Flow<AppStyle> = prefs.map { AppStyle.fromStored(it[APP_STYLE]) }
 
+    /** Off until the user turns reminders on in Settings. */
+    override val festivalReminders: Flow<Boolean> = prefs.map { it[FESTIVAL_REMINDERS] ?: false }
+
     override suspend fun setColorTheme(theme: ColorTheme) {
         dataStore.edit { prefs -> prefs[COLOR_THEME] = theme.name }
+    }
+
+    override suspend fun setFestivalReminders(enabled: Boolean) {
+        dataStore.edit { prefs -> prefs[FESTIVAL_REMINDERS] = enabled }
     }
 
     override suspend fun setAppStyle(style: AppStyle) {
@@ -47,5 +57,6 @@ class DataStoreSettingsRepository @Inject constructor(
     private companion object {
         val COLOR_THEME = stringPreferencesKey("color_theme")
         val APP_STYLE = stringPreferencesKey("app_style")
+        val FESTIVAL_REMINDERS = booleanPreferencesKey("festival_reminders")
     }
 }

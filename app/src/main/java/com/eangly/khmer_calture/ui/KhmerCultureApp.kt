@@ -29,6 +29,7 @@ import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -92,9 +93,20 @@ private val FloatingBarMargin = 12.dp
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun KhmerCultureApp(modifier: Modifier = Modifier) {
+fun KhmerCultureApp(
+    modifier: Modifier = Modifier,
+    /** An item to open right away (from a tapped festival reminder). */
+    itemToOpen: String? = null,
+    onItemOpened: () -> Unit = {},
+) {
     val backStack = rememberNavBackStack(Route.Home)
     val navigator = remember(backStack) { AppNavigator(backStack) }
+    LaunchedEffect(itemToOpen) {
+        if (itemToOpen != null) {
+            navigator.openDetail(itemToOpen, fromList = false)
+            onItemOpened()
+        }
+    }
     val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
     val isWide = windowWidth >= WideLayoutMinWidth
     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()

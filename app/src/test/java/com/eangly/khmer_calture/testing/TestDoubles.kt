@@ -5,6 +5,7 @@ import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
+import com.eangly.khmer_calture.reminders.FestivalReminders
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -40,5 +41,26 @@ class FakeSettingsRepository(
 
     override suspend fun setAppStyle(style: AppStyle) {
         this.style.value = style
+    }
+
+    private val reminders = MutableStateFlow(false)
+    override val festivalReminders: StateFlow<Boolean> = reminders
+
+    override suspend fun setFestivalReminders(enabled: Boolean) {
+        reminders.value = enabled
+    }
+}
+
+/** Records scheduling instead of talking to WorkManager. */
+class FakeFestivalReminders : FestivalReminders {
+    var scheduled = false
+        private set
+
+    override fun scheduleAll() {
+        scheduled = true
+    }
+
+    override fun cancelAll() {
+        scheduled = false
     }
 }

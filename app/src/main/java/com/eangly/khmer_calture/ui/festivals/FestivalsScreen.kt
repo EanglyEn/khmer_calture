@@ -50,6 +50,7 @@ import com.eangly.khmer_calture.ui.components.cardColor
 import com.eangly.khmer_calture.ui.components.cardElevation
 import com.eangly.khmer_calture.ui.home.DateBadge
 import com.eangly.khmer_calture.ui.language.localTitle
+import com.eangly.khmer_calture.ui.language.localShortDescription
 import com.eangly.khmer_calture.ui.language.otherTitle
 import com.eangly.khmer_calture.ui.language.seasonLabelRes
 
@@ -157,7 +158,7 @@ private fun FestivalCard(
                 Text(item.otherTitle(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    item.shortDescription,
+                    item.localShortDescription(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 3,

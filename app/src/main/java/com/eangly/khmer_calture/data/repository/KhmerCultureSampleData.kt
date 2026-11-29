@@ -8,7 +8,12 @@ import com.eangly.khmer_calture.data.model.CultureCategory
 
 object KhmerCultureSampleData {
 
-    val items: List<CulturalItem> = listOf(
+    /** Every item, with its Khmer texts from [KhmerTranslations] attached. */
+    val items: List<CulturalItem> by lazy {
+        englishItems.map { item -> item.copy(khmer = KhmerTranslations.texts[item.id]) }
+    }
+
+    private val englishItems: List<CulturalItem> = listOf(
         // ARCHITECTURE
         CulturalItem(
             id = "angkor_wat",
@@ -31,8 +36,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
             ),
-            audioUrl = "audio/angkor_wat_guide.mp3",
-            videoUrl = "https://www.youtube.com/watch?v=angkor_wat",
             funFacts = listOf(
                 "Angkor Wat faces west, unlike most Khmer temples, symbolizing its association with Vishnu and funerary rituals.",
                 "It appears on Cambodia's national flag, making Cambodia one of only two nations with a building on its flag.",
@@ -76,7 +79,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 3.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Bayon,_Angkor_Thom,_Camboya,_2013-08-17,_DD_37.JPG",
             ),
-            audioUrl = "audio/bayon_audio_guide.mp3",
             funFacts = listOf(
                 "The smiling faces face all four cardinal directions, representing omnipresent royal vigilance and compassion.",
                 "It features over 11,000 carved figures across 1.2 kilometers of outer wall reliefs."
@@ -118,7 +120,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 3.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Banteay_Srei_full2.jpg",
             ),
-            audioUrl = "audio/banteay_srei.mp3",
             funFacts = listOf(
                 "Carvings are so detailed that folklore claimed they could only have been sculpted by women with delicate hands.",
                 "It was rediscovered in 1914 and famously restored using anastylosis."
@@ -160,7 +161,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:03_Prasat_Preah_Vihear-nX-06478.jpg",
             ),
-            audioUrl = "audio/preah_vihear.mp3",
             funFacts = listOf(
                 "The layout follows a north-south axis rather than the customary east-facing rectangular plan.",
                 "Perched on a dramatic 525m cliff top with sweeping panoramic views."
@@ -202,7 +202,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Sambor_Prei_Kuk_N16_(2)_en_2014.jpg",
             ),
-            audioUrl = "audio/sambor_prei_kuk.mp3",
             funFacts = listOf(
                 "Features rare octagonal brick shrines not seen anywhere else in Southeast Asia.",
                 "Ancient banyan tree roots intertwine with the 1,400-year-old brickwork."
@@ -245,8 +244,6 @@ object KhmerCultureSampleData {
                 license = "CC0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Apsara_Cambodia12.jpg",
             ),
-            audioUrl = "audio/apsara_pinpeat_music.mp3",
-            videoUrl = "https://www.youtube.com/watch?v=apsara_dance",
             funFacts = listOf(
                 "Princess Norodom Buppha Devi was the most celebrated Apsara prima ballerina of Cambodia.",
                 "Dancers' fingers are so supple they can bend backward almost touching the wrist.",
@@ -285,7 +282,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodian_Lakhon_Khol_C.20th_Century.jpg",
             ),
-            audioUrl = "audio/lakhon_khol_narration.mp3",
             funFacts = listOf(
                 "Masks are sacred objects requiring ritual blessing before dancers put them on.",
                 "Performances traditionally last three consecutive nights under moonlight."
@@ -322,7 +318,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Trot_Dances.jpg",
             ),
-            audioUrl = "audio/robam_trot_music.mp3",
             funFacts = listOf(
                 "When the deer is symbolically captured, it brings rain and prosperity for the upcoming farming season.",
                 "Dancers perform house-to-house during Khmer New Year to bless families."
@@ -359,7 +354,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:2016_Phnom_Penh,_Tradycyjny_Kambod%C5%BCa%C5%84ski_Pokaz_Ta%C5%84ca_(076).jpg",
             ),
-            audioUrl = "audio/pailin_peacock.mp3",
             funFacts = listOf(
                 "Peacocks are revered by the Kula people as symbols of loyalty, happiness, and good fortune.",
                 "The wooden tail frame expands and contracts dramatically during the dance climax."
@@ -398,7 +392,6 @@ object KhmerCultureSampleData {
                 license = "CC0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Rama_removes_the_arrow_that_wounded_Laksmana,_Nang_Sbek,_Cambodia_-_Museu_do_Oriente_-_Lisbon,_Portugal_-_DSC06803.JPG",
             ),
-            audioUrl = "audio/sbek_thom_narration.mp3",
             funFacts = listOf(
                 "Puppets are carved from leather during sacred rituals using natural dyes from bark.",
                 "Puppet masters must undergo initiation ceremonies (Sampeah Kru) before handling divine character puppets."
@@ -439,7 +432,6 @@ object KhmerCultureSampleData {
                 license = "CC BY 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Khmer_silk_weaving_golden.jpg",
             ),
-            audioUrl = "audio/silk_weaving_loom.mp3",
             funFacts = listOf(
                 "Golden silk threads are naturally yellow without artificial bleaches.",
                 "A single Hol Pidau tapestry wall hanging can take over 6 months of continuous master weaving."
@@ -481,7 +473,6 @@ object KhmerCultureSampleData {
                 license = "CC BY 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Download~2_Apsara_motif_silver_Khmer_Cambodian_kbach.jpg",
             ),
-            audioUrl = "audio/silversmith_hammer.mp3",
             funFacts = listOf(
                 "Royal silversmiths crafted animal-shaped betel nut containers for Cambodian kings.",
                 "The silver is kept malleable during hammering by filling containers with warm pitch resin."
@@ -523,7 +514,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 3.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodian_pottery_on_cow_cart.JPG",
             ),
-            audioUrl = "audio/pottery_paddle.mp3",
             funFacts = listOf(
                 "Pots are fired outdoors under mounds of burning rice straw rather than brick kilns.",
                 "Kampong Chhnang clay water jars naturally keep drinking water cool even in tropical heat."
@@ -567,7 +557,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Emile-gsell-femme-cambodgienne-1_6de777ed4c5f4948fc8924edc23620f8.webp",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "Historically, specific colors of Sampot Chang Kben were worn on specific days of the week following astrology.",
                 "Sunday was Red, Monday was Orange, Tuesday was Purple, Wednesday was Mustard, Thursday was Green, Friday was Blue, Saturday was Dark Violet."
@@ -603,7 +592,6 @@ object KhmerCultureSampleData {
                 license = "CC BY 2.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Krama_-_%E3%81%8A%E5%9C%9F%E7%94%A3%E3%81%AB%E8%B2%B7%E3%81%A3%E3%81%9F%E3%82%AF%E3%83%AD%E3%83%9E%E3%83%BC%EF%BC%88%E3%83%9E%E3%83%95%E3%83%A9%E3%83%BC%EF%BC%89.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "In 2018, Cambodians set a Guinness World Record by weaving a 1,149-meter long Krama in Phnom Penh.",
                 "Bokator martial artists use stiff rolled Kramas as defensive blocks and binding tools."
@@ -639,7 +627,6 @@ object KhmerCultureSampleData {
                 license = "CC0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Woman%27s_hip_wrapper_from_Cambodia,_Honolulu_Museum_of_Art_11104.1.JPG",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "Authentic Sampot Hol contains no modern synthetic dyes, relying on traditional tree bark and lac recipes."
             ),
@@ -674,7 +661,6 @@ object KhmerCultureSampleData {
                 license = "CC BY 2.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Traditional_clothes_Cambodian_queen_Phnom_Penh.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "The Sbaai shawl is wrapped so meticulously that it takes two expert dressers up to 2 hours to fit the bride or dancer."
             ),
@@ -711,7 +697,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Khmer_New_Year_Sand_Hill_Ceremony.jpg",
             ),
-            audioUrl = "audio/khmer_new_year_trot.mp3",
             funFacts = listOf(
                 "Villagers gather at pagodas to play ancient games like Bos Angkunh (nut tossing) and Leak Kanseng.",
                 "Mounds of sand (Phnom Sandik) are built at temples to seek forgiveness for past mistakes."
@@ -752,7 +737,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Pchum_Ben_Day_-_Bay_Ben.jpg",
             ),
-            audioUrl = "audio/pchum_ben_chanting.mp3",
             funFacts = listOf(
                 "It is believed the gates of hell open during this lunar period, allowing spirits to search for food offerings from living relatives.",
                 "Devotees wake up at 3:00 AM to perform the 'Boh Bay Ben' rice tossing ritual."
@@ -793,7 +777,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Water_festival_in_Phnom_Penh_16.jpg",
             ),
-            audioUrl = "audio/dragon_boat_cheering.mp3",
             funFacts = listOf(
                 "Dragon boats carry up to 80 rowers clad in matching uniforms paddling to rhythmic drumbeats.",
                 "The Tonle Sap is one of the only rivers in the world whose flow direction reverses twice a year."
@@ -834,7 +817,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:26630682203_86a6494b44_o_-_Copy.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "If the royal oxen choose rice and corn, abundant grain harvests are predicted for the year.",
                 "If they drink wine, astrologers warn of potential security disturbances or disputes."
@@ -876,7 +858,6 @@ object KhmerCultureSampleData {
                 license = "CC0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Fish_Amok_with_Rice.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "Noni leaves give authentic Amok a subtle herbal bitterness that balances rich coconut cream.",
                 "Steaming inside banana leaf cups infuses a delicate sweet floral aroma."
@@ -924,7 +905,6 @@ object KhmerCultureSampleData {
                 license = "CC0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Samlor_Korko_Khmer_at_Peace_Cafe.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "Legend says a true Samlor Korko should contain at least 10 different green vegetables and herbs.",
                 "'Korko' means to continuously stir as ingredients are added in sequence."
@@ -971,7 +951,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 2.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Num_Banh_Chok.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "Preah Dak village near Banteay Srei is world-famous as the epicenter of handmade Nom Banh Chok.",
                 "Women traditionally carried Nom Banh Chok baskets balanced on shoulder poles (Rong) through villages."
@@ -1018,7 +997,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 3.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodian_Lok_Lak.jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "'Lok Lak' refers to the rapid shaking action of the wok while flash-sear cooking the beef cubes.",
                 "Authentic Khmer Lok Lak must be served with Kampot Pepper lime dip, not tomato ketchup."
@@ -1065,7 +1043,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Roadside_kralan_vendor,_Siem_Reap_Province,_2018_(01).jpg",
             ),
-            audioUrl = null,
             funFacts = listOf(
                 "Khmer soldiers carried Kralan during ancient military marches because the bamboo kept rice fresh for days.",
                 "Thma Kreb in Kratie and Samrong Tong in Kampong Speu produce Cambodia's most prized Kralan."
@@ -1115,7 +1092,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Roneat_Ek.jpg",
             ),
-            audioUrl = "audio/roneat_ek_solo.mp3",
             funFacts = listOf(
                 "The boat-shaped soundbox symbolizes the dragon/naga navigating sacred waters.",
                 "Bars are tuned by applying a mixture of beeswax and lead shavings underneath each bar end."
@@ -1151,7 +1127,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodian_musician_playing_Chapey,_1880.jpg",
             ),
-            audioUrl = "audio/chapei_storytelling.mp3",
             funFacts = listOf(
                 "Grand Master Kong Nay was the most iconic blind master of Chapei Dang Veng, known as the 'Ray Charles of Cambodia'.",
                 "Chapei masters can improvise rhyming lyrics on any topic given by the audience on the spot."
@@ -1187,7 +1162,6 @@ object KhmerCultureSampleData {
                 license = "Public domain",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Emile_gsell_cambodian_woman.jpg",
             ),
-            audioUrl = "audio/tro_khmer_melody.mp3",
             funFacts = listOf(
                 "The bow hair is permanently woven between the strings so it cannot be separated from the instrument.",
                 "A small wooden bridge rests on the python skin membrane to transfer string vibrations."
@@ -1223,7 +1197,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Krapeu_(Sounds_of_Angkor).jpg",
             ),
-            audioUrl = "audio/kraapeu_zither.mp3",
             funFacts = listOf(
                 "The head of the instrument is often carved into a crocodile head with mother-of-pearl teeth.",
                 "It produces a resonant buzzing timbre due to raised bamboo frets."
@@ -1259,7 +1232,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 3.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Ching_(musical_instrument).jpg",
             ),
-            audioUrl = "audio/chhing_rhythm.mp3",
             funFacts = listOf(
                 "Without the Chhing, a Pinpeat or Mahori orchestra cannot maintain rhythm.",
                 "The alternating 'Chhing' (open) and 'Chhap' (closed) strikes define Khmer musical meter."
@@ -1295,7 +1267,6 @@ object KhmerCultureSampleData {
                 license = "CC BY-SA 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Skor_thom_(Sounds_of_Angkor).jpg",
             ),
-            audioUrl = "audio/skor_thom_drums.mp3",
             funFacts = listOf(
                 "The two drums are named Skor Thom Proh (Male Drum - high pitch) and Skor Thom Srey (Female Drum - low pitch).",
                 "During dramatic battle scenes in Lakhon Khol, the Skor Thom rhythms mimic explosive thunder and warfare."

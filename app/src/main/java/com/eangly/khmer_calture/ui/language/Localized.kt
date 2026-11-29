@@ -12,7 +12,8 @@ import com.eangly.khmer_calture.data.model.HistoricalPeriod
 /**
  * Helpers for showing bilingual content in the current language. Item and category names exist in
  * both English and Khmer, so the current language goes first and the other one underneath.
- * Longer texts (descriptions, facts) are English-only for now.
+ * Descriptions, significance and fun facts show in Khmer where translated ([CulturalItem.khmer]),
+ * falling back to English. Detail-section values (builder, ingredients...) are English for now.
  */
 @Composable
 @ReadOnlyComposable
@@ -27,6 +28,29 @@ fun CulturalItem.localTitle(): String = if (isKhmer()) khmerTitle else title
 @Composable
 @ReadOnlyComposable
 fun CulturalItem.otherTitle(): String = if (isKhmer()) title else khmerTitle
+
+@Composable
+@ReadOnlyComposable
+fun CulturalItem.localShortDescription(): String =
+    if (isKhmer()) khmer?.shortDescription ?: shortDescription else shortDescription
+
+@Composable
+@ReadOnlyComposable
+fun CulturalItem.localDescription(): String =
+    if (isKhmer()) khmer?.description ?: description else description
+
+@Composable
+@ReadOnlyComposable
+fun CulturalItem.localSignificance(): String =
+    if (isKhmer()) khmer?.significance ?: significance else significance
+
+/** Fun facts in the current language; English unless every fact has a Khmer translation. */
+@Composable
+@ReadOnlyComposable
+fun CulturalItem.localFunFacts(): List<String> {
+    val translated = khmer?.funFacts
+    return if (isKhmer() && translated != null && translated.size == funFacts.size) translated else funFacts
+}
 
 @Composable
 @ReadOnlyComposable

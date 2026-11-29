@@ -22,6 +22,9 @@
     <string name="theme_silk_red">ក្រហមសូត្រ</string>
     <string name="theme_mekong_blue">ខៀវមេគង្គ</string>
     <string name="theme_emerald_green">បៃតងមរកត</string>
+    <string name="festival_reminders">ការរំលឹកពិធីបុណ្យ</string>
+    <string name="festival_reminders_description">ការជូនដំណឹង ៣ ថ្ងៃមុនបុណ្យចូលឆ្នាំខ្មែរ ព្រះរាជពិធីច្រត់ព្រះនង្គ័ល បុណ្យភ្ជុំបិណ្ឌ និងបុណ្យអុំទូក</string>
+    <string name="festival_reminder_title">%1$s នឹងចាប់ផ្ដើមក្នុងរយៈពេល %2$d ថ្ងៃទៀត</string>
     <string name="language">ភាសា</string>
     <string name="language_system">តាមប្រព័ន្ធ</string>
 
@@ -116,7 +119,6 @@
     <string name="why_it_matters">ហេតុអ្វីវាសំខាន់</string>
     <string name="related_topics">ប្រធានបទពាក់ព័ន្ធ</string>
     <string name="more_like_this">ស្រដៀងគ្នានេះ</string>
-    <string name="content_in_english_note">ការពិពណ៌នាលម្អិតនៅជាភាសាអង់គ្លេសនៅឡើយ។</string>
 
     <string name="about_architecture">ស្ថាបត្យកម្ម</string>
     <string name="built_by">សាងសង់ដោយ</string>
