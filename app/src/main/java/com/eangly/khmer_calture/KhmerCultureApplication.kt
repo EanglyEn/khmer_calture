@@ -31,6 +31,12 @@ class KhmerCultureApplication : Application(), ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
+        // OpenStreetMap asks apps to identify themselves; keep downloaded map tiles in the app's cache.
+        org.osmdroid.config.Configuration.getInstance().apply {
+            userAgentValue = "$packageName/${BuildConfig.VERSION_NAME}"
+            osmdroidBasePath = cacheDir.resolve("osmdroid")
+            osmdroidTileCache = cacheDir.resolve("osmdroid/tiles")
+        }
         // If reminders are on, make sure every known festival date is scheduled. This picks up the
         // next year's dates after an app update; already-scheduled reminders are left as they are.
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {

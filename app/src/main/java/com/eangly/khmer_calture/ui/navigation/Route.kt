@@ -27,4 +27,20 @@ sealed interface Route : NavKey {
 
     @Serializable
     data class Detail(val itemId: String) : Route
+
+    /** About the app: version, credits for every photo, libraries and the privacy policy. */
+    @Serializable
+    data object About : Route
+
+    /** A short quiz built from the items: guess the photo, find the category. */
+    @Serializable
+    data object Quiz : Route
+
+    /** Every item with a place, as pins on a map of Cambodia. */
+    @Serializable
+    data object Map : Route
+
+    /** Everyday Khmer phrases with pronunciation. */
+    @Serializable
+    data object Phrasebook : Route
 }

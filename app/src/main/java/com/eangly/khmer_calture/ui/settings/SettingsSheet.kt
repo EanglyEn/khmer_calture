@@ -32,7 +32,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -74,18 +76,22 @@ import com.eangly.khmer_calture.ui.theme.swatchColor
 
 /** Gear button that opens the Settings sheet. */
 @Composable
-fun SettingsButton(modifier: Modifier = Modifier) {
+fun SettingsButton(modifier: Modifier = Modifier, onOpenAbout: () -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
     IconButton(onClick = { open = true }, modifier = modifier) {
         Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings))
     }
-    if (open) SettingsSheet(onDismiss = { open = false })
+    if (open) SettingsSheet(onDismiss = { open = false }, onOpenAbout = onOpenAbout)
 }
 
 /** Bottom sheet with style, colour theme, light/dark, text size, festival reminders and language. Changes apply right away. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsSheet(
+    onDismiss: () -> Unit,
+    onOpenAbout: () -> Unit = {},
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val colorTheme by viewModel.colorTheme.collectAsStateWithLifecycle()
     val appStyle by viewModel.appStyle.collectAsStateWithLifecycle()
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -193,6 +199,25 @@ fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltView
                         )
                     }
                 }
+            }
+
+            Spacer(Modifier.height(20.dp))
+            // Version, privacy policy and credits for every photo.
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable {
+                        onDismiss()
+                        onOpenAbout()
+                    }
+                    .padding(vertical = 12.dp),
+            ) {
+                Icon(Icons.Rounded.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.about_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
             }
         }
     }

@@ -14,7 +14,9 @@ data class CulturalItem(
     val location: CulturalLocation? = null,
     val imageUrl: String,
     val imageCredit: PhotoCredit? = null,
+    /** A recording to listen to on the detail page (streamed), with its [audioCredit]. */
     val audioUrl: String? = null,
+    val audioCredit: PhotoCredit? = null,
     val videoUrl: String? = null,
     val funFacts: List<String> = emptyList(),
     val significance: String,

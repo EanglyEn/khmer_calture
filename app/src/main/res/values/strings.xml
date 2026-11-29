@@ -191,4 +191,74 @@
     <!-- Tablet detail placeholder -->
     <string name="detail_placeholder_title">Choose something to explore</string>
     <string name="detail_placeholder_message">Its story will appear here.</string>
+
+    <!-- About, privacy and credits -->
+    <string name="about_title">About &amp; credits</string>
+    <string name="about_subtitle">អំពីកម្មវិធី</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_text">A pocket guide to Cambodian heritage: %1$d cultural treasures with real photos, in English and Khmer. Free, with no ads, accounts or tracking.</string>
+    <string name="about_made_by">Made by EanglyEn · Project on GitHub</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_summary">The app collects no personal information. Your wishlist, progress and settings stay on your phone. The internet is used only to load photos from Wikimedia Commons and map tiles from OpenStreetMap.</string>
+    <string name="privacy_read_full">Read the full privacy policy</string>
+    <string name="photo_credits_title">Photo credits</string>
+    <string name="photo_credits_note">Photos from Wikimedia Commons, used under their licences. Tap one to see its source.</string>
+    <string name="libraries_title">Open-source libraries</string>
+    <string name="libraries_license">All under the Apache License 2.0.</string>
+    <string name="map_data_credit">Map data © OpenStreetMap contributors</string>
+
+    <!-- Share and learned -->
+    <string name="share_footer">Khmer Culture Explorer · វប្បធម៌ខ្មែរ</string>
+    <string name="share_item">Share %1$s</string>
+    <string name="open_in_maps">Open in Maps</string>
+    <string name="open">Open</string>
+    <string name="learned">Learned</string>
+    <string name="mark_as_learned">Mark as learned</string>
+    <string name="tile_learned">%1$s · %2$d learned</string>
+
+    <!-- Home shortcuts -->
+    <string name="more_to_discover">More to discover</string>
+    <string name="more_to_discover_subtitle">ស្វែងយល់បន្ថែម</string>
+
+    <!-- Quiz -->
+    <string name="quiz_title">Quiz</string>
+    <string name="quiz_subtitle">សំណួរ</string>
+    <string name="quiz_teaser">10 questions: guess the photo, the category and the Khmer name</string>
+    <string name="quiz_progress">Question %1$d of %2$d</string>
+    <string name="quiz_q_photo">What is this?</string>
+    <string name="quiz_q_category">Which category is %1$s in?</string>
+    <string name="quiz_q_other_name">What is %1$s called in Khmer?</string>
+    <string name="quiz_right">Correct!</string>
+    <string name="quiz_wrong">Not quite</string>
+    <string name="quiz_next">Next question</string>
+    <string name="quiz_see_results">See my score</string>
+    <string name="quiz_score">You got %1$d of %2$d right</string>
+    <string name="quiz_best">Your best: %1$d</string>
+    <string name="quiz_play_again">Play again</string>
+
+    <!-- Map -->
+    <string name="map_title">Map</string>
+    <string name="map_subtitle">%1$d places · ផែនទី</string>
+    <string name="map_teaser">Temples, villages and places on a map of Cambodia</string>
+
+    <!-- Phrasebook -->
+    <string name="phrasebook_title">Khmer phrases</string>
+    <string name="phrasebook_subtitle">ឃ្លាភាសាខ្មែរ</string>
+    <string name="phrasebook_teaser">Say hello, thank you and more, with pronunciation</string>
+    <string name="phrasebook_no_voice">To hear the phrases, add a Khmer voice in your phone\'s text-to-speech settings.</string>
+    <string name="phrasebook_listen">Listen: %1$s</string>
+    <string name="phrases_greetings">Greetings</string>
+    <string name="phrases_polite">Polite words</string>
+    <string name="phrases_food_shopping">Food and shopping</string>
+    <string name="phrases_getting_around">Getting around</string>
+
+    <!-- Audio -->
+    <string name="audio_listen">Listen</string>
+    <string name="audio_hint">Tap play to hear a recording</string>
+    <string name="audio_loading">Loading…</string>
+    <string name="audio_playing">Playing</string>
+    <string name="audio_error">Couldn\'t play the recording. Check your internet connection.</string>
+    <string name="audio_play">Play</string>
+    <string name="audio_pause">Pause</string>
+    <string name="audio_credit">Recording: %1$s · %2$s</string>
 </resources>

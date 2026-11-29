@@ -62,6 +62,13 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Color themes:** pick Khmer Gold, Silk Red, Mekong Blue or Emerald Green in Settings (⚙️ on Home). The whole app follows one calm accent color, in light and dark mode, and the choice is remembered.
 - **Styles:** pick Angkor Classic, Royal Silk, Temple Stone, Modern Minimal or Liquid Glass in Settings. A style changes the whole look, not just colours: the background art (flower lattice, silk weave, carved stone or plain), corner shapes, cards (glassy, raised, outlined or flat), the Home header (photo, patterned banner or plain), the tab bar, title fonts and icons. Any style works with any colour theme. Liquid Glass has see-through cards and a floating frosted tab bar: real blur on Android 12+ phones with at least 4 GB of memory, nearly solid glass without blur on older or low-memory phones, so it stays smooth everywhere.
 - **Light or dark, and text size:** choose Auto (follow the phone), Light or Dark, and Normal, Large or Larger text in Settings. Larger text helps with Khmer script; it adds to the phone's own font size.
+- **Quiz:** 10 questions from the collection (guess the photo, the category, the Khmer name); your best score is saved.
+- **Map:** every place on an OpenStreetMap map of Cambodia; tap a pin for its card. On a detail page, "Open in Maps" opens the place in your maps app.
+- **Khmer phrases:** everyday phrases in Khmer script, with pronunciation and meaning; a speaker button reads them aloud if the phone has a Khmer voice.
+- **Share as a picture:** share any item as a picture card (photo, both names, short description) to Telegram, Facebook and other apps.
+- **Learning progress:** mark items as learned; Home shows how many you have learned in each category.
+- **Forgiving search:** finds Khmer words however they are spelled in English (Pchum or Phchum Ben, krama or kroma, Bokator).
+- **About & privacy:** version, credits for every photo, libraries used, and the [privacy policy](PRIVACY.md) (no personal data is collected).
 - **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Descriptions, "why it matters" and fun facts are in Khmer too (first draft in `KhmerTranslations.kt`, to be reviewed by a native speaker); detail values such as ingredients are still English.
 
 ## Tech stack
@@ -75,6 +82,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 | Architecture | MVVM with `ViewModel`, Kotlin Coroutines, `StateFlow` |
 | Dependency injection | Hilt (singleton repositories, assisted injection for screen arguments) |
 | Images | Coil (one shared, Hilt-provided image loader with memory and disk cache) |
+| Map | osmdroid with OpenStreetMap tiles (no API key needed) |
 | Storage | DataStore Preferences (wishlist and settings) |
 | Reminders | WorkManager (festival reminder notifications) |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
@@ -108,13 +116,29 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+### Build a signed release (for Google Play)
+
+1. Create your own release key once, from the project folder (keep the file and passwords safe: Google Play needs the same key for every update):
+   ```bash
+   keytool -genkeypair -v -keystore khmer-culture-release.jks -alias khmer-culture -keyalg RSA -keysize 4096 -validity 10000
+   ```
+   (`keytool` comes with Android Studio, in `<Android Studio>/jbr/bin`.)
+2. Copy `keystore.properties.example` to `keystore.properties` and fill in your passwords. Both files are ignored by git.
+3. Build the bundle for Google Play:
+   ```bash
+   ./gradlew bundleRelease
+   ```
+   It is written to `app/build/outputs/bundle/release/app-release.aab`.
+
+The privacy policy for the store listing is in [PRIVACY.md](PRIVACY.md).
+
 ### Run the tests
 
 ```bash
 ./gradlew testDebugUnitTest
 ```
 
-There are 89 unit tests covering the data layer, all ViewModels, the navigation rules, festival reminder dates, the styles, and that every English text and every item has a Khmer translation.
+There are 99 unit tests covering the data layer, all ViewModels, the navigation rules, festival reminder dates, the styles, and that every English text and every item has a Khmer translation.
 
 ## Translations
 
@@ -177,10 +201,11 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 - [x] Wishlist kept between app launches
 - [x] Real photos for every item (Wikimedia Commons, loaded with Coil)
 - [ ] Bundle photos for fully offline use
-- [ ] Real audio playback for instruments, music and narration
+- [x] Audio player (Kun Khmer fight music so far)
+- [ ] More free recordings for instruments, Smot and narration
 - [x] Khmer-language interface (menus, buttons, labels)
 - [x] Translate item descriptions and facts into Khmer (native-speaker review still needed)
-- [ ] Translate detail values (builders, ingredients, materials) into Khmer
+- [x] Translate detail values (builders, ingredients, materials) into Khmer
 - [x] Festival reminders
 - [ ] Add festival dates for 2028 and later once announced
 - [x] Remove unused dependencies (CameraX, Room, Retrofit and others)

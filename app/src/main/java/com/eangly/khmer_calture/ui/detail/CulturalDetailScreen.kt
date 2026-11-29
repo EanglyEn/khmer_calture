@@ -1,5 +1,19 @@
 package com.eangly.khmer_calture.ui.detail
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import com.eangly.khmer_calture.ui.share.ShareCard
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -80,6 +94,8 @@ import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.localFunFacts
 import com.eangly.khmer_calture.ui.language.localSignificance
 import com.eangly.khmer_calture.ui.language.localDescription
+import com.eangly.khmer_calture.ui.language.localDetails
+import com.eangly.khmer_calture.ui.language.localEra
 import com.eangly.khmer_calture.ui.language.otherName
 import com.eangly.khmer_calture.ui.language.otherTitle
 
@@ -93,6 +109,7 @@ fun CulturalDetailScreen(
     modifier: Modifier = Modifier,
     /** True when the detail fills the screen (phones): status-bar icons turn light over the dark hero. */
     isFullScreen: Boolean = true,
+    onLearnedToggle: () -> Unit = {},
 ) {
     val listState = rememberLazyListState()
     // Once the dark hero scrolls off, show a solid status bar with normal (dark) icons.
@@ -132,11 +149,27 @@ fun CulturalDetailScreen(
                 item { PhotoCreditLine(credit, Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) }
             }
             item { QuickFacts(item, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
+                item.audioUrl?.let { audio ->
+                    item {
+                        AudioCard(
+                            url = audio,
+                            credit = item.audioCredit,
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                        )
+                    }
+                }
+                item {
+                    LearnedButton(
+                        learned = uiState.isLearned,
+                        onClick = onLearnedToggle,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                    )
+                }
                 item {
                     TextSection(stringResource(R.string.overview), item.localDescription(), Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
                 }
                 item { WhyItMatters(item.localSignificance(), Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp)) }
-                item { DetailsSection(item.details, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
+                item { DetailsSection(item.localDetails(), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
                 if (item.funFacts.isNotEmpty()) {
                     item { FunFacts(item.localFunFacts(), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) }
                 }
@@ -205,6 +238,17 @@ private fun Hero(
                 HeroButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), onBackClick)
             }
             Spacer(Modifier.weight(1f))
+            // Share the item as a picture card.
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            val khmer = isKhmer()
+            val accent = MaterialTheme.colorScheme.primary.toArgb()
+            HeroButton(
+                icon = Icons.Rounded.Share,
+                contentDescription = stringResource(R.string.share_item, item.localTitle()),
+                onClick = { scope.launch { ShareCard.share(context, item, khmer, accent) } },
+            )
+            Spacer(Modifier.width(8.dp))
             HeroButton(
                 icon = if (isInWishlist) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                 contentDescription = stringResource(if (isInWishlist) R.string.remove_from_wishlist else R.string.add_to_wishlist),
@@ -284,7 +328,7 @@ private fun HeroButton(
 
 @Composable
 private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
-    val unesco = when (val d = item.details) {
+    val unesco = when (val d = item.localDetails()) {
         is CategoryDetails.Architecture -> d.unescoStatus
         is CategoryDetails.Dance -> d.unescoStatus
         is CategoryDetails.FineArts -> d.unescoStatus
@@ -300,18 +344,66 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(vertical = 8.dp)) {
-            FactRow(Icons.Rounded.History, stringResource(R.string.fact_era), item.historicalEra)
-            item.location?.let { FactRow(Icons.Rounded.LocationOn, stringResource(R.string.fact_where), "${it.name}, ${it.province}") }
+            FactRow(Icons.Rounded.History, stringResource(R.string.fact_era), item.localEra())
+            item.location?.let { place ->
+                // Tapping the place opens it in the phone's maps app.
+                val context = LocalContext.current
+                FactRow(
+                    icon = Icons.Rounded.LocationOn,
+                    label = stringResource(R.string.fact_where),
+                    value = "${place.name}, ${place.province}",
+                    actionLabel = stringResource(R.string.open_in_maps),
+                    onClick = { openInMaps(context, place.latitude, place.longitude, place.name) },
+                )
+            }
             FactRow(item.category.style.icon, stringResource(R.string.fact_category), "${item.category.localName()} · ${item.category.otherName()}")
             unesco?.let { FactRow(Icons.Rounded.Verified, stringResource(R.string.fact_unesco), it) }
         }
     }
 }
 
+/** Opens a place in the phone's maps app; does nothing if no maps app is installed. */
+private fun openInMaps(context: Context, latitude: Double, longitude: Double, name: String) {
+    val uri = Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude(${Uri.encode(name)})")
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+    } catch (_: ActivityNotFoundException) {
+        // No maps app: nothing to open.
+    }
+}
+
+/** "Mark as learned" / "Learned ✓": the user's own record of what they have studied. */
 @Composable
-private fun FactRow(icon: ImageVector, label: String, value: String) {
+private fun LearnedButton(learned: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(if (learned) R.string.learned else R.string.mark_as_learned)
+    if (learned) {
+        FilledTonalButton(onClick = onClick, modifier = modifier.fillMaxWidth()) {
+            Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(label)
+        }
+    } else {
+        OutlinedButton(onClick = onClick, modifier = modifier.fillMaxWidth()) {
+            Icon(Icons.Rounded.School, contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(label)
+        }
+    }
+}
+
+@Composable
+private fun FactRow(
+    icon: ImageVector,
+    label: String,
+    value: String,
+    actionLabel: String? = null,
+    onClick: (() -> Unit)? = null,
+) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClickLabel = actionLabel, onClick = onClick) else Modifier)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.Top,
     ) {
         Box(
@@ -327,6 +419,9 @@ private fun FactRow(icon: ImageVector, label: String, value: String) {
         Column(Modifier.weight(1f)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+            if (actionLabel != null) {
+                Text(actionLabel, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            }
         }
     }
 }

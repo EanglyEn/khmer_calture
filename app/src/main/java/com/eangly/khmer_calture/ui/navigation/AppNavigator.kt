@@ -59,6 +59,11 @@ class AppNavigator(private val backStack: MutableList<NavKey>) {
         }
     }
 
+    /** Opens a screen on top of the current one (About, Quiz, Map, Phrasebook); Back returns. */
+    fun open(route: Route) {
+        if (backStack.lastOrNull() != route) backStack.add(route)
+    }
+
     /** Returns false when already at the start (the system should then close the app). */
     fun goBack(): Boolean {
         if (backStack.size <= 1) return false

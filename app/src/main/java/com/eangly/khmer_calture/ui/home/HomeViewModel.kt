@@ -7,6 +7,7 @@ import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.FestivalCalendar
 import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import com.eangly.khmer_calture.data.repository.ProgressRepository
 import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -19,6 +20,8 @@ import kotlinx.coroutines.flow.stateIn
 data class CategorySummary(
     val category: CultureCategory,
     val itemCount: Int,
+    /** How many of this category's items the user marked as learned. */
+    val learnedCount: Int = 0,
     /** Item whose photo represents the category (a featured one when available). */
     val cover: CulturalItem? = null,
 )
@@ -44,10 +47,15 @@ class HomeViewModel @Inject constructor(
     repository: KhmerCultureRepository,
     currentDate: CurrentDate,
     recentlyViewed: RecentlyViewedRepository,
+    progress: ProgressRepository,
 ) : ViewModel() {
 
-    val uiState: StateFlow<HomeUiState> = combine(repository.getAllItems(), recentlyViewed.recentIds) { items, recentIds -> items to recentIds }
-        .map { (items, recentIds) ->
+    val uiState: StateFlow<HomeUiState> = combine(
+        repository.getAllItems(),
+        recentlyViewed.recentIds,
+        progress.learnedIds,
+    ) { items, recentIds, learnedIds -> Triple(items, recentIds, learnedIds) }
+        .map { (items, recentIds, learnedIds) ->
             val festivals = items.filter { it.category == CultureCategory.FESTIVALS }
             val withFacts = items.filter { it.funFacts.isNotEmpty() }
             val day = currentDate.dayOfYear()
@@ -60,6 +68,7 @@ class HomeViewModel @Inject constructor(
                     CategorySummary(
                         category = category,
                         itemCount = inCategory.size,
+                        learnedCount = inCategory.count { it.id in learnedIds },
                         cover = inCategory.firstOrNull { it.isFeatured } ?: inCategory.firstOrNull(),
                     )
                 },

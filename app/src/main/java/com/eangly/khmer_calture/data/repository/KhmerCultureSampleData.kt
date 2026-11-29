@@ -8,9 +8,13 @@ import com.eangly.khmer_calture.data.model.CultureCategory
 
 object KhmerCultureSampleData {
 
-    /** Every item, with its Khmer texts from [KhmerTranslations] attached. */
+    /** Every item, with its Khmer texts ([KhmerTranslations]) and details ([KhmerDetailTranslations]) attached. */
     val items: List<CulturalItem> by lazy {
-        englishItems.map { item -> item.copy(khmer = KhmerTranslations.texts[item.id]) }
+        englishItems.map { item ->
+            val text = KhmerTranslations.texts[item.id]
+            val detail = KhmerDetailTranslations.details[item.id]
+            item.copy(khmer = text?.copy(historicalEra = detail?.era, details = detail?.details))
+        }
     }
 
     private val englishItems: List<CulturalItem> = listOf(
@@ -1424,6 +1428,13 @@ object KhmerCultureSampleData {
                 author = "Ian Taylor",
                 license = "CC BY 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg",
+            ),
+            // The band music that accompanies a fight: sralai, drums and chhing.
+            audioUrl = "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Kun_Khmer_fight_music.wav/Kun_Khmer_fight_music.wav.mp3",
+            audioCredit = PhotoCredit(
+                author = "Kke802",
+                license = "CC0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Kun_Khmer_fight_music.wav",
             ),
             funFacts = listOf(
                 "The music during a fight speeds up as the action gets more intense.",

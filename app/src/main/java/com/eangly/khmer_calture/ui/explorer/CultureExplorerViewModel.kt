@@ -6,6 +6,7 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.HistoricalPeriod
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import com.eangly.khmer_calture.data.repository.SearchMatcher
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -98,22 +99,8 @@ class CultureExplorerViewModel @AssistedInject constructor(
             val matchesCategory = category == null || item.category == category
             val matchesEra = era == null || HistoricalPeriod.fromDisplayName(era)?.matches(item.historicalEra)
                 ?: item.historicalEra.contains(era, ignoreCase = true)
-            val matchesQuery = trimmedQuery.isEmpty() || (
-                item.title.contains(trimmedQuery, ignoreCase = true) ||
-                item.khmerTitle.contains(trimmedQuery, ignoreCase = true) ||
-                item.shortDescription.contains(trimmedQuery, ignoreCase = true) ||
-                item.description.contains(trimmedQuery, ignoreCase = true) ||
-                item.significance.contains(trimmedQuery, ignoreCase = true) ||
-                // Khmer descriptions too, so a search typed in Khmer finds more than titles.
-                item.khmer?.shortDescription?.contains(trimmedQuery) == true ||
-                item.khmer?.description?.contains(trimmedQuery) == true ||
-                item.historicalEra.contains(trimmedQuery, ignoreCase = true) ||
-                item.tags.any { it.contains(trimmedQuery, ignoreCase = true) } ||
-                (item.location != null && (
-                    item.location.name.contains(trimmedQuery, ignoreCase = true) ||
-                    item.location.province.contains(trimmedQuery, ignoreCase = true)
-                ))
-            )
+            // Matches the texts in both languages, and other spellings of Khmer words (see SearchMatcher).
+            val matchesQuery = SearchMatcher.matches(item, trimmedQuery)
             matchesCategory && matchesEra && matchesQuery
         }
     }

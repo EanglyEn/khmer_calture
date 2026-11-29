@@ -2,6 +2,7 @@ package com.eangly.khmer_calture.ui.home
 
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
+import com.eangly.khmer_calture.testing.FakeProgressRepository
 import com.eangly.khmer_calture.testing.FakeRecentlyViewedRepository
 import com.eangly.khmer_calture.testing.FixedCurrentDate
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +31,7 @@ class HomeViewModelTest {
 
     @Test
     fun loadsFeaturedItemsAndEveryCategoryWithCounts() = runTest {
-        val viewModel = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 1), FakeRecentlyViewedRepository())
+        val viewModel = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 1), FakeRecentlyViewedRepository(), FakeProgressRepository())
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
@@ -48,8 +49,8 @@ class HomeViewModelTest {
 
     @Test
     fun nextFestival_followsTodaysMonth() = runTest {
-        val inOctober = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 10), FakeRecentlyViewedRepository())
-        val inDecember = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 12), FakeRecentlyViewedRepository())
+        val inOctober = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 10), FakeRecentlyViewedRepository(), FakeProgressRepository())
+        val inDecember = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 12), FakeRecentlyViewedRepository(), FakeProgressRepository())
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals("pchum_ben", inOctober.uiState.value.nextFestival?.id)
@@ -59,7 +60,7 @@ class HomeViewModelTest {
 
     @Test
     fun factOfTheDay_isAFactFromItsItem() = runTest {
-        val viewModel = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 5, dayOfYear = 123), FakeRecentlyViewedRepository())
+        val viewModel = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 5, dayOfYear = 123), FakeRecentlyViewedRepository(), FakeProgressRepository())
         testDispatcher.scheduler.advanceUntilIdle()
 
         val fact = checkNotNull(viewModel.uiState.value.factOfTheDay)
@@ -69,7 +70,7 @@ class HomeViewModelTest {
     @Test
     fun recentlyViewed_showsOpenedItemsNewestFirst_andSkipsUnknownIds() = runTest {
         val recent = FakeRecentlyViewedRepository(initial = listOf("fish_amok", "removed_item", "angkor_wat"))
-        val viewModel = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 1), recent)
+        val viewModel = HomeViewModel(OfflineKhmerCultureRepository(), FixedCurrentDate(month = 1), recent, FakeProgressRepository())
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(listOf("fish_amok", "angkor_wat"), viewModel.uiState.value.recent.map { it.id })

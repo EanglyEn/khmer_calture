@@ -16,3 +16,8 @@ local.properties
 
 # Kotlin compiler session/cache files
 .kotlin/
+
+# Release signing key and its passwords: keep these off GitHub.
+keystore.properties
+*.jks
+*.keystore

@@ -6,6 +6,13 @@
     <!-- Festival reminders (asked for in Settings, only when the user turns reminders on). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Lets the phrasebook find the phone's text-to-speech engine (Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".KhmerCultureApplication"
         android:allowBackup="true"
@@ -29,6 +36,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Lets the share menu read the picture card of a shared item. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
         <!-- Remembers the in-app language on Android 12 and older (Android 13+ stores it itself). -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

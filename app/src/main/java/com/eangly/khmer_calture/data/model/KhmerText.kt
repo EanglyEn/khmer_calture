@@ -13,4 +13,11 @@ data class KhmerText(
     val description: String,
     val significance: String,
     val funFacts: List<String> = emptyList(),
+    /** The era line of the quick facts, in Khmer. */
+    val historicalEra: String? = null,
+    /**
+     * The detail section in Khmer: same kind as the item's own [CulturalItem.details] (numbers such
+     * as hand gestures or days stay the same), or null to show the English one.
+     */
+    val details: CategoryDetails? = null,
 )

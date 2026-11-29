@@ -1,5 +1,10 @@
 package com.eangly.khmer_calture.ui.home
 
+import com.eangly.khmer_calture.ui.navigation.Route
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -90,6 +95,8 @@ fun HomeScreen(
     onCategoryClick: (CultureCategory) -> Unit,
     onItemClick: (CulturalItem) -> Unit,
     onSeeAllFestivals: () -> Unit,
+    /** Opens a full screen: About, Quiz, Map or Phrasebook. */
+    onOpenScreen: (Route) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -108,6 +115,7 @@ fun HomeScreen(
                     hero = uiState.hero,
                     totalItems = uiState.totalItems,
                     onSearchClick = onSearchClick,
+                    onOpenAbout = { onOpenScreen(Route.About) },
                 )
             }
 
@@ -180,6 +188,31 @@ fun HomeScreen(
                 }
             }
 
+            // Shortcuts to the learning screens.
+            item {
+                SectionHeader(
+                    title = stringResource(R.string.more_to_discover),
+                    subtitle = stringResource(R.string.more_to_discover_subtitle),
+                    modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 28.dp, bottom = 8.dp),
+                )
+            }
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                ) {
+                    ShortcutCard(Icons.Rounded.Quiz, stringResource(R.string.quiz_title), stringResource(R.string.quiz_teaser)) {
+                        onOpenScreen(Route.Quiz)
+                    }
+                    ShortcutCard(Icons.Rounded.Map, stringResource(R.string.map_title), stringResource(R.string.map_teaser)) {
+                        onOpenScreen(Route.Map)
+                    }
+                    ShortcutCard(Icons.Rounded.Translate, stringResource(R.string.phrasebook_title), stringResource(R.string.phrasebook_teaser)) {
+                        onOpenScreen(Route.Phrasebook)
+                    }
+                }
+            }
+
             uiState.nextFestival?.let { festival ->
                 item {
                     SectionHeader(
@@ -219,7 +252,7 @@ fun HomeScreen(
  * colour banner, or plain. Each has the title, settings button, intro and a search bar.
  */
 @Composable
-private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -> Unit) {
+private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -> Unit, onOpenAbout: () -> Unit) {
     val look = KhmerTheme.style.homeHeader
     val onDark = look != HomeHeaderLook.PLAIN
     val contentColor = if (onDark) Color.White else MaterialTheme.colorScheme.onSurface
@@ -290,7 +323,7 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                             color = if (onDark) Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.primary,
                         )
                     }
-                    SettingsButton()
+                    SettingsButton(onOpenAbout = onOpenAbout)
                 }
                 Spacer(Modifier.height(36.dp))
                 Text(
@@ -378,7 +411,9 @@ private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    pluralStringResource(R.plurals.item_count, summary.itemCount, summary.itemCount),
+                    pluralStringResource(R.plurals.item_count, summary.itemCount, summary.itemCount).let { count ->
+                        if (summary.learnedCount > 0) stringResource(R.string.tile_learned, count, summary.learnedCount) else count
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.85f),
                 )
@@ -529,6 +564,37 @@ private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: 
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
+        }
+    }
+}
+
+/** A shortcut to a learning screen: icon, title and one line about it. */
+@Composable
+private fun ShortcutCard(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = cardColor()),
+        border = cardBorder(),
+        elevation = cardElevation(),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

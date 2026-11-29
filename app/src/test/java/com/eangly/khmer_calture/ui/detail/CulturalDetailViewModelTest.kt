@@ -1,6 +1,7 @@
 package com.eangly.khmer_calture.ui.detail
 
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
+import com.eangly.khmer_calture.testing.FakeProgressRepository
 import com.eangly.khmer_calture.testing.FakeRecentlyViewedRepository
 import com.eangly.khmer_calture.testing.FakeWishlistRepository
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ class CulturalDetailViewModelTest {
     private val repository = OfflineKhmerCultureRepository()
     private lateinit var wishlist: FakeWishlistRepository
     private val recent = FakeRecentlyViewedRepository()
+    private val progress = FakeProgressRepository()
 
     @Before
     fun setUp() {
@@ -36,7 +38,7 @@ class CulturalDetailViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModelFor(itemId: String) = CulturalDetailViewModel(itemId, repository, wishlist, recent)
+    private fun viewModelFor(itemId: String) = CulturalDetailViewModel(itemId, repository, wishlist, recent, progress)
 
     @Test
     fun validId_loadsItemAndRelatedItemsFromSameCategory() = runTest {
@@ -103,5 +105,21 @@ class CulturalDetailViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertTrue(recent.recentIds.value.isEmpty())
+    }
+
+    @Test
+    fun markingAsLearned_togglesAndIsShown() = runTest {
+        val viewModel = viewModelFor("angkor_wat")
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.isLearned)
+
+        viewModel.toggleLearned()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.isLearned)
+        assertTrue("angkor_wat" in progress.learnedIds.value)
+
+        viewModel.toggleLearned()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.isLearned)
     }
 }

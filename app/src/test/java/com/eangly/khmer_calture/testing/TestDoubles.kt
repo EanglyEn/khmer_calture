@@ -5,6 +5,7 @@ import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.model.TextSize
 import com.eangly.khmer_calture.data.model.ThemeMode
 import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.ProgressRepository
 import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
@@ -88,5 +89,21 @@ class FakeRecentlyViewedRepository(initial: List<String> = emptyList()) : Recent
 
     override suspend fun markViewed(itemId: String) {
         ids.value = RecentlyViewedRepository.updated(ids.value, itemId)
+    }
+}
+
+/** In-memory learning progress. */
+class FakeProgressRepository(initialLearned: Set<String> = emptySet()) : ProgressRepository {
+    private val learned = MutableStateFlow(initialLearned)
+    private val best = MutableStateFlow(0)
+    override val learnedIds: StateFlow<Set<String>> = learned
+    override val bestQuizScore: StateFlow<Int> = best
+
+    override suspend fun toggleLearned(itemId: String) {
+        learned.value = if (itemId in learned.value) learned.value - itemId else learned.value + itemId
+    }
+
+    override suspend fun recordQuizScore(score: Int) {
+        if (score > best.value) best.value = score
     }
 }

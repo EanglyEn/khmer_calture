@@ -41,4 +41,40 @@ class KhmerTranslationsTest {
             assertTrue(item.id, khmer.description.any { it in 'ក'..'៿' })
         }
     }
+
+    @Test
+    fun everyItemHasKhmerDetailsOfTheSameKind_andAKhmerEra() {
+        items.forEach { item ->
+            val khmer = requireNotNull(item.khmer) { item.id }
+            val details = requireNotNull(khmer.details) { "${item.id} has no Khmer details" }
+            assertEquals(item.id, item.details::class, details::class)
+            assertTrue(item.id, khmer.historicalEra.orEmpty().any { it in 'ក'..'៿' })
+        }
+    }
+
+    @Test
+    fun khmerDetailLists_lineUpWithTheEnglishOnes() {
+        // Same number of features, ingredients, steps... so nothing is lost in translation.
+        fun sizes(d: com.eangly.khmer_calture.data.model.CategoryDetails): List<Int> = when (d) {
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Architecture -> listOf(d.architecturalFeatures.size)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Dance -> listOf(d.keyPerformances.size, d.handGesturesCount ?: -1)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.FineArts -> listOf(d.craftingProcess.size)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Clothing -> emptyList()
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Festivals -> listOf(d.traditions.size, d.keyActivities.size, d.durationDays)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Cuisine -> listOf(d.keyIngredients.size, d.recipeOverview.size)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Instruments -> listOf(d.materialsUsed.size)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.MartialArts -> listOf(d.techniques.size)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Literature -> listOf(d.notableWorks.size)
+            is com.eangly.khmer_calture.data.model.CategoryDetails.Customs -> listOf(d.howItsDone.size)
+        }
+        items.forEach { item ->
+            assertEquals(item.id, sizes(item.details), sizes(requireNotNull(item.khmer?.details)))
+        }
+    }
+
+    @Test
+    fun detailTranslationsOnlyUseKnownItemIds() {
+        val ids = items.map { it.id }.toSet()
+        assertTrue((KhmerDetailTranslations.details.keys - ids).isEmpty())
+    }
 }

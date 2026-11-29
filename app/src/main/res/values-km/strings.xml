@@ -179,4 +179,74 @@
 
     <string name="detail_placeholder_title">ជ្រើសរើសអ្វីមួយដើម្បីស្វែងយល់</string>
     <string name="detail_placeholder_message">រឿងរ៉ាវរបស់វានឹងបង្ហាញនៅទីនេះ។</string>
+
+    <!-- About, privacy and credits -->
+    <string name="about_title">អំពីកម្មវិធី និងឥណទាន</string>
+    <string name="about_subtitle">About &amp; credits</string>
+    <string name="about_version">កំណែ %1$s</string>
+    <string name="about_text">មគ្គុទ្ទេសក៍ហោប៉ៅអំពីបេតិកភណ្ឌកម្ពុជា៖ កំណប់ទ្រព្យវប្បធម៌ចំនួន %1$d ជាមួយរូបថតពិតៗ ជាភាសាអង់គ្លេស និងខ្មែរ។ ឥតគិតថ្លៃ គ្មានការផ្សាយពាណិជ្ជកម្ម គណនី ឬការតាមដាន។</string>
+    <string name="about_made_by">បង្កើតដោយ EanglyEn · គម្រោងនៅលើ GitHub</string>
+    <string name="privacy_title">ឯកជនភាព</string>
+    <string name="privacy_summary">កម្មវិធីនេះមិនប្រមូលព័ត៌មានផ្ទាល់ខ្លួនទេ។ បញ្ជីប្រាថ្នា វឌ្ឍនភាព និងការកំណត់របស់អ្នក ស្ថិតនៅលើទូរស័ព្ទរបស់អ្នកប៉ុណ្ណោះ។ អ៊ីនធឺណិតត្រូវបានប្រើតែដើម្បីទាញយករូបថតពី Wikimedia Commons និងផែនទីពី OpenStreetMap ប៉ុណ្ណោះ។</string>
+    <string name="privacy_read_full">អានគោលការណ៍ឯកជនភាពពេញលេញ</string>
+    <string name="photo_credits_title">ឥណទានរូបថត</string>
+    <string name="photo_credits_note">រូបថតពី Wikimedia Commons ប្រើតាមអាជ្ញាប័ណ្ណរបស់វា។ ចុចលើរូបណាមួយ ដើម្បីមើលប្រភព។</string>
+    <string name="libraries_title">បណ្ណាល័យកូដចំហ</string>
+    <string name="libraries_license">ទាំងអស់ស្ថិតក្រោមអាជ្ញាប័ណ្ណ Apache 2.0។</string>
+    <string name="map_data_credit">ទិន្នន័យផែនទី © អ្នករួមចំណែក OpenStreetMap</string>
+
+    <!-- Share and learned -->
+    <string name="share_footer">Khmer Culture Explorer · វប្បធម៌ខ្មែរ</string>
+    <string name="share_item">ចែករំលែក %1$s</string>
+    <string name="open_in_maps">បើកក្នុងផែនទី</string>
+    <string name="open">បើក</string>
+    <string name="learned">បានរៀនហើយ</string>
+    <string name="mark_as_learned">សម្គាល់ថាបានរៀន</string>
+    <string name="tile_learned">%1$s · បានរៀន %2$d</string>
+
+    <!-- Home shortcuts -->
+    <string name="more_to_discover">ស្វែងយល់បន្ថែម</string>
+    <string name="more_to_discover_subtitle">More to discover</string>
+
+    <!-- Quiz -->
+    <string name="quiz_title">សំណួរ</string>
+    <string name="quiz_subtitle">Quiz</string>
+    <string name="quiz_teaser">សំណួរ ១០៖ ទាយរូបថត ប្រភេទ និងឈ្មោះ</string>
+    <string name="quiz_progress">សំណួរទី %1$d នៃ %2$d</string>
+    <string name="quiz_q_photo">តើនេះជាអ្វី?</string>
+    <string name="quiz_q_category">តើ %1$s ស្ថិតក្នុងប្រភេទណា?</string>
+    <string name="quiz_q_other_name">តើ %1$s ហៅជាភាសាអង់គ្លេសថាអ្វី?</string>
+    <string name="quiz_right">ត្រឹមត្រូវ!</string>
+    <string name="quiz_wrong">មិនទាន់ត្រូវទេ</string>
+    <string name="quiz_next">សំណួរបន្ទាប់</string>
+    <string name="quiz_see_results">មើលពិន្ទុរបស់ខ្ញុំ</string>
+    <string name="quiz_score">អ្នកឆ្លើយត្រូវ %1$d នៃ %2$d</string>
+    <string name="quiz_best">ពិន្ទុល្អបំផុតរបស់អ្នក៖ %1$d</string>
+    <string name="quiz_play_again">លេងម្ដងទៀត</string>
+
+    <!-- Map -->
+    <string name="map_title">ផែនទី</string>
+    <string name="map_subtitle">%1$d ទីកន្លែង · Map</string>
+    <string name="map_teaser">ប្រាសាទ ភូមិ និងទីកន្លែងនានា លើផែនទីកម្ពុជា</string>
+
+    <!-- Phrasebook -->
+    <string name="phrasebook_title">ឃ្លាភាសាខ្មែរ</string>
+    <string name="phrasebook_subtitle">Khmer phrases</string>
+    <string name="phrasebook_teaser">និយាយសួស្ដី អរគុណ និងច្រើនទៀត ព្រមទាំងការបញ្ចេញសំឡេង</string>
+    <string name="phrasebook_no_voice">ដើម្បីស្ដាប់ឃ្លាទាំងនេះ សូមបន្ថែមសំឡេងខ្មែរ ក្នុងការកំណត់អានអក្សរជាសំឡេងនៃទូរស័ព្ទរបស់អ្នក។</string>
+    <string name="phrasebook_listen">ស្ដាប់៖ %1$s</string>
+    <string name="phrases_greetings">ការស្វាគមន៍</string>
+    <string name="phrases_polite">ពាក្យគួរសម</string>
+    <string name="phrases_food_shopping">ម្ហូប និងការទិញឥវ៉ាន់</string>
+    <string name="phrases_getting_around">ការធ្វើដំណើរ</string>
+
+    <!-- Audio -->
+    <string name="audio_listen">ស្ដាប់</string>
+    <string name="audio_hint">ចុចលេង ដើម្បីស្ដាប់ការថត</string>
+    <string name="audio_loading">កំពុងផ្ទុក…</string>
+    <string name="audio_playing">កំពុងលេង</string>
+    <string name="audio_error">មិនអាចលេងការថតបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។</string>
+    <string name="audio_play">លេង</string>
+    <string name="audio_pause">ផ្អាក</string>
+    <string name="audio_credit">ការថត៖ %1$s · %2$s</string>
 </resources>

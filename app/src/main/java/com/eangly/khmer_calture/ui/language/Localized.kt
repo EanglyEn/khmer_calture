@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalConfiguration
 import com.eangly.khmer_calture.R
+import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.HistoricalPeriod
@@ -13,7 +14,7 @@ import com.eangly.khmer_calture.data.model.HistoricalPeriod
  * Helpers for showing bilingual content in the current language. Item and category names exist in
  * both English and Khmer, so the current language goes first and the other one underneath.
  * Descriptions, significance and fun facts show in Khmer where translated ([CulturalItem.khmer]),
- * falling back to English. Detail-section values (builder, ingredients...) are English for now.
+ * falling back to English, and so do the era and the detail section ([localEra], [localDetails]).
  */
 @Composable
 @ReadOnlyComposable
@@ -43,6 +44,19 @@ fun CulturalItem.localDescription(): String =
 @ReadOnlyComposable
 fun CulturalItem.localSignificance(): String =
     if (isKhmer()) khmer?.significance ?: significance else significance
+
+@Composable
+@ReadOnlyComposable
+fun CulturalItem.localEra(): String =
+    if (isKhmer()) khmer?.historicalEra ?: historicalEra else historicalEra
+
+/** The detail section in the current language; English unless a Khmer one of the same kind exists. */
+@Composable
+@ReadOnlyComposable
+fun CulturalItem.localDetails(): CategoryDetails {
+    val translated = khmer?.details
+    return if (isKhmer() && translated != null && translated::class == details::class) translated else details
+}
 
 /** Fun facts in the current language; English unless every fact has a Khmer translation. */
 @Composable

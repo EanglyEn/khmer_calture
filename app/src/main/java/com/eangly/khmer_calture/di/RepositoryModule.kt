@@ -1,6 +1,8 @@
 package com.eangly.khmer_calture.di
 
 import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.DataStoreProgressRepository
+import com.eangly.khmer_calture.data.repository.ProgressRepository
 import com.eangly.khmer_calture.data.repository.DataStoreRecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.DataStoreSettingsRepository
@@ -44,4 +46,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindRecentlyViewedRepository(impl: DataStoreRecentlyViewedRepository): RecentlyViewedRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProgressRepository(impl: DataStoreProgressRepository): ProgressRepository
 }

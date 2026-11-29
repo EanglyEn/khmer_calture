@@ -77,6 +77,11 @@ import com.eangly.khmer_calture.ui.festivals.FestivalsScreen
 import com.eangly.khmer_calture.ui.festivals.FestivalsViewModel
 import com.eangly.khmer_calture.ui.home.HomeScreen
 import com.eangly.khmer_calture.ui.home.HomeViewModel
+import com.eangly.khmer_calture.ui.about.AboutScreen
+import com.eangly.khmer_calture.ui.map.MapScreen
+import com.eangly.khmer_calture.ui.phrasebook.PhrasebookScreen
+import com.eangly.khmer_calture.ui.quiz.QuizScreen
+import com.eangly.khmer_calture.ui.quiz.QuizViewModel
 import com.eangly.khmer_calture.ui.navigation.AppNavigator
 import com.eangly.khmer_calture.ui.navigation.Route
 import com.eangly.khmer_calture.ui.navigation.TopLevelTab
@@ -163,6 +168,7 @@ fun KhmerCultureApp(
                                     onCategoryClick = { navigator.openExplore(category = it) },
                                     onItemClick = { navigator.openDetail(it.id, fromList = false) },
                                     onSeeAllFestivals = { navigator.selectTab(TopLevelTab.FESTIVALS) },
+                                    onOpenScreen = { navigator.open(it) },
                                 )
                             }
 
@@ -224,7 +230,40 @@ fun KhmerCultureApp(
                                     onRelatedClick = { navigator.openDetail(it.id, fromList = false) },
                                     onTagClick = { tag -> navigator.showSearchResults(tag) },
                                     isFullScreen = !isWide,
+                                    onLearnedToggle = viewModel::toggleLearned,
                                 )
+                            }
+
+                            entry<Route.About> {
+                                val viewModel = hiltViewModel<ItemsViewModel>()
+                                val items by viewModel.items.collectAsStateWithLifecycle()
+                                AboutScreen(items = items, onBack = { navigator.goBack() })
+                            }
+
+                            entry<Route.Quiz> {
+                                val viewModel = hiltViewModel<QuizViewModel>()
+                                val state by viewModel.uiState.collectAsStateWithLifecycle()
+                                QuizScreen(
+                                    uiState = state,
+                                    onAnswer = viewModel::answer,
+                                    onNext = viewModel::next,
+                                    onRestart = viewModel::restart,
+                                    onBack = { navigator.goBack() },
+                                )
+                            }
+
+                            entry<Route.Map> {
+                                val viewModel = hiltViewModel<ItemsViewModel>()
+                                val items by viewModel.items.collectAsStateWithLifecycle()
+                                MapScreen(
+                                    items = items,
+                                    onItemClick = { navigator.openDetail(it.id, fromList = false) },
+                                    onBack = { navigator.goBack() },
+                                )
+                            }
+
+                            entry<Route.Phrasebook> {
+                                PhrasebookScreen(onBack = { navigator.goBack() })
                             }
                         },
                     )
