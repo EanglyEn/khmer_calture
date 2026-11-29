@@ -51,7 +51,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 ## Features
 
 - **Modern look:** an Angkor Wat photo header on Home, soft gold gradients with a faint Khmer flower-lattice pattern behind every screen, one calm gold-and-bronze palette (categories differ by icon, not colour), and a solid tab bar that stays smooth on mid-range phones.
-- **Home:** featured highlights, photo category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
+- **Home:** a "Recently viewed" row to pick up where you left off, featured highlights, photo category tiles, the next upcoming festival, and a "Did you know?" fact that changes daily.
 - **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
 - **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
 - **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".
@@ -61,6 +61,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
 - **Color themes:** pick Khmer Gold, Silk Red, Mekong Blue or Emerald Green in Settings (⚙️ on Home). The whole app follows one calm accent color, in light and dark mode, and the choice is remembered.
 - **Styles:** pick Angkor Classic, Royal Silk, Temple Stone, Modern Minimal or Liquid Glass in Settings. A style changes the whole look, not just colours: the background art (flower lattice, silk weave, carved stone or plain), corner shapes, cards (glassy, raised, outlined or flat), the Home header (photo, patterned banner or plain), the tab bar, title fonts and icons. Any style works with any colour theme. Liquid Glass has see-through cards and a floating frosted tab bar: real blur on Android 12+ phones with at least 4 GB of memory, nearly solid glass without blur on older or low-memory phones, so it stays smooth everywhere.
+- **Light or dark, and text size:** choose Auto (follow the phone), Light or Dark, and Normal, Large or Larger text in Settings. Larger text helps with Khmer script; it adds to the phone's own font size.
 - **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Descriptions, "why it matters" and fun facts are in Khmer too (first draft in `KhmerTranslations.kt`, to be reviewed by a native speaker); detail values such as ingredients are still English.
 
 ## Tech stack
@@ -113,7 +114,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew testDebugUnitTest
 ```
 
-There are 82 unit tests covering the data layer, all ViewModels, the navigation rules, festival reminder dates, the styles, and that every English text and every item has a Khmer translation.
+There are 89 unit tests covering the data layer, all ViewModels, the navigation rules, festival reminder dates, the styles, and that every English text and every item has a Khmer translation.
 
 ## Translations
 

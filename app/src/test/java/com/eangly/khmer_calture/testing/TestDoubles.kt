@@ -2,7 +2,10 @@ package com.eangly.khmer_calture.testing
 
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.data.model.TextSize
+import com.eangly.khmer_calture.data.model.ThemeMode
 import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
 import com.eangly.khmer_calture.reminders.FestivalReminders
@@ -46,6 +49,19 @@ class FakeSettingsRepository(
     private val reminders = MutableStateFlow(false)
     override val festivalReminders: StateFlow<Boolean> = reminders
 
+    private val mode = MutableStateFlow(ThemeMode.Default)
+    private val size = MutableStateFlow(TextSize.Default)
+    override val themeMode: StateFlow<ThemeMode> = mode
+    override val textSize: StateFlow<TextSize> = size
+
+    override suspend fun setThemeMode(mode: ThemeMode) {
+        this.mode.value = mode
+    }
+
+    override suspend fun setTextSize(size: TextSize) {
+        this.size.value = size
+    }
+
     override suspend fun setFestivalReminders(enabled: Boolean) {
         reminders.value = enabled
     }
@@ -62,5 +78,15 @@ class FakeFestivalReminders : FestivalReminders {
 
     override fun cancelAll() {
         scheduled = false
+    }
+}
+
+/** In-memory "recently viewed" list. */
+class FakeRecentlyViewedRepository(initial: List<String> = emptyList()) : RecentlyViewedRepository {
+    private val ids = MutableStateFlow(initial)
+    override val recentIds: StateFlow<List<String>> = ids
+
+    override suspend fun markViewed(itemId: String) {
+        ids.value = RecentlyViewedRepository.updated(ids.value, itemId)
     }
 }

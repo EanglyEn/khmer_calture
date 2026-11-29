@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.data.model.TextSize
+import com.eangly.khmer_calture.data.model.ThemeMode
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.reminders.FestivalReminders
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,8 +30,22 @@ class SettingsViewModel @Inject constructor(
     val festivalRemindersOn: StateFlow<Boolean> = settingsRepository.festivalReminders
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    val themeMode: StateFlow<ThemeMode> = settingsRepository.themeMode
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.Default)
+
+    val textSize: StateFlow<TextSize> = settingsRepository.textSize
+        .stateIn(viewModelScope, SharingStarted.Eagerly, TextSize.Default)
+
     fun setColorTheme(theme: ColorTheme) {
         viewModelScope.launch { settingsRepository.setColorTheme(theme) }
+    }
+
+    fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch { settingsRepository.setThemeMode(mode) }
+    }
+
+    fun setTextSize(size: TextSize) {
+        viewModelScope.launch { settingsRepository.setTextSize(size) }
     }
 
     fun setAppStyle(style: AppStyle) {

@@ -59,6 +59,7 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.FestivalCalendar
 import com.eangly.khmer_calture.ui.components.AppLogo
+import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.CategoryArtwork
 import com.eangly.khmer_calture.ui.components.FeaturedCard
 import com.eangly.khmer_calture.ui.components.ItemPhoto
@@ -108,6 +109,27 @@ fun HomeScreen(
                     totalItems = uiState.totalItems,
                     onSearchClick = onSearchClick,
                 )
+            }
+
+            // Pick up where you left off: the pages opened most recently.
+            if (uiState.recent.isNotEmpty()) {
+                item {
+                    SectionHeader(
+                        title = stringResource(R.string.recently_viewed),
+                        subtitle = stringResource(R.string.recently_viewed_subtitle),
+                        modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                    )
+                }
+                item {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 20.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(uiState.recent, key = { "recent_${it.id}" }) { item ->
+                            CompactItemCard(item, onClick = { onItemClick(item) })
+                        }
+                    }
+                }
             }
 
             if (uiState.featured.isNotEmpty()) {
@@ -299,6 +321,8 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                             stringResource(R.string.home_search_hint),
                             style = MaterialTheme.typography.bodyLarge,
                             color = contentColor.copy(alpha = if (onDark) 0.9f else 0.7f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

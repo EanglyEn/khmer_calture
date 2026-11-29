@@ -6,6 +6,9 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
@@ -60,6 +63,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.shadow
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.data.model.TextSize
+import com.eangly.khmer_calture.data.model.ThemeMode
 import com.eangly.khmer_calture.ui.components.KhmerBackground
 import com.eangly.khmer_calture.ui.components.glassHighlight
 import com.eangly.khmer_calture.ui.language.AppLanguage
@@ -77,7 +82,7 @@ fun SettingsButton(modifier: Modifier = Modifier) {
     if (open) SettingsSheet(onDismiss = { open = false })
 }
 
-/** Bottom sheet with the style, colour theme, festival reminders and language. Changes apply right away. */
+/** Bottom sheet with style, colour theme, light/dark, text size, festival reminders and language. Changes apply right away. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
@@ -124,6 +129,28 @@ fun SettingsSheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = hiltView
                     )
                 }
             }
+
+            Spacer(Modifier.height(28.dp))
+            val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            Text(stringResource(R.string.appearance), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(12.dp))
+            ChoiceRow(
+                options = ThemeMode.entries,
+                selected = themeMode,
+                label = { stringResource(it.labelRes) },
+                onSelect = viewModel::setThemeMode,
+            )
+
+            Spacer(Modifier.height(24.dp))
+            val textSize by viewModel.textSize.collectAsStateWithLifecycle()
+            Text(stringResource(R.string.text_size), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(12.dp))
+            ChoiceRow(
+                options = TextSize.entries,
+                selected = textSize,
+                label = { stringResource(it.labelRes) },
+                onSelect = viewModel::setTextSize,
+            )
 
             Spacer(Modifier.height(20.dp))
             val remindersOn by viewModel.festivalRemindersOn.collectAsStateWithLifecycle()
@@ -205,6 +232,41 @@ private fun ThemeSwatch(theme: ColorTheme, selected: Boolean, onClick: () -> Uni
         )
     }
 }
+
+/** A row of joined buttons where exactly one option is picked (Material segmented buttons). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> ChoiceRow(
+    options: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, option ->
+            SegmentedButton(
+                selected = option == selected,
+                onClick = { onSelect(option) },
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                label = { Text(label(option), maxLines = 1) },
+            )
+        }
+    }
+}
+
+private val ThemeMode.labelRes: Int
+    get() = when (this) {
+        ThemeMode.SYSTEM -> R.string.theme_mode_system
+        ThemeMode.LIGHT -> R.string.theme_mode_light
+        ThemeMode.DARK -> R.string.theme_mode_dark
+    }
+
+private val TextSize.labelRes: Int
+    get() = when (this) {
+        TextSize.NORMAL -> R.string.text_size_normal
+        TextSize.LARGE -> R.string.text_size_large
+        TextSize.LARGEST -> R.string.text_size_largest
+    }
 
 /**
  * Festival reminders on/off. On Android 13+ turning them on first asks for permission to show

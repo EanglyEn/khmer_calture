@@ -3,6 +3,8 @@ package com.eangly.khmer_calture.data.repository
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.data.model.TextSize
+import com.eangly.khmer_calture.data.model.ThemeMode
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -61,5 +63,13 @@ class SettingsRepositoryTest {
         assertEquals(ColorTheme.KHMER_GOLD, ColorTheme.fromStored("RAINBOW"))
         assertEquals(ColorTheme.KHMER_GOLD, ColorTheme.fromStored(null))
         assertEquals(ColorTheme.MEKONG_BLUE, ColorTheme.fromStored("MEKONG_BLUE"))
+    }
+
+    @Test
+    fun unknownThemeModeAndTextSize_fallBackToDefaults() {
+        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromStored("SEPIA"))
+        assertEquals(ThemeMode.DARK, ThemeMode.fromStored("DARK"))
+        assertEquals(TextSize.NORMAL, TextSize.fromStored(null))
+        assertEquals(TextSize.LARGE, TextSize.fromStored("LARGE"))
     }
 }

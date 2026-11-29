@@ -1,6 +1,8 @@
 package com.eangly.khmer_calture.di
 
 import com.eangly.khmer_calture.data.repository.CurrentDate
+import com.eangly.khmer_calture.data.repository.DataStoreRecentlyViewedRepository
+import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.DataStoreSettingsRepository
 import com.eangly.khmer_calture.data.repository.DataStoreWishlistRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
@@ -38,4 +40,8 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindFestivalReminders(impl: WorkManagerFestivalReminders): FestivalReminders
+
+    @Binds
+    @Singleton
+    abstract fun bindRecentlyViewedRepository(impl: DataStoreRecentlyViewedRepository): RecentlyViewedRepository
 }

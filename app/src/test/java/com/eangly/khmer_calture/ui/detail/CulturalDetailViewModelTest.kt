@@ -1,6 +1,7 @@
 package com.eangly.khmer_calture.ui.detail
 
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
+import com.eangly.khmer_calture.testing.FakeRecentlyViewedRepository
 import com.eangly.khmer_calture.testing.FakeWishlistRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,6 +23,7 @@ class CulturalDetailViewModelTest {
     private val testDispatcher = StandardTestDispatcher()
     private val repository = OfflineKhmerCultureRepository()
     private lateinit var wishlist: FakeWishlistRepository
+    private val recent = FakeRecentlyViewedRepository()
 
     @Before
     fun setUp() {
@@ -34,7 +36,7 @@ class CulturalDetailViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModelFor(itemId: String) = CulturalDetailViewModel(itemId, repository, wishlist)
+    private fun viewModelFor(itemId: String) = CulturalDetailViewModel(itemId, repository, wishlist, recent)
 
     @Test
     fun validId_loadsItemAndRelatedItemsFromSameCategory() = runTest {
@@ -84,5 +86,22 @@ class CulturalDetailViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value.isInWishlist)
+    }
+
+    @Test
+    fun openingAnItem_putsItFirstInRecentlyViewed() = runTest {
+        viewModelFor("bayon_temple")
+        viewModelFor("angkor_wat")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(listOf("angkor_wat", "bayon_temple"), recent.recentIds.value)
+    }
+
+    @Test
+    fun unknownItem_isNotRemembered() = runTest {
+        viewModelFor("no_such_item")
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertTrue(recent.recentIds.value.isEmpty())
     }
 }

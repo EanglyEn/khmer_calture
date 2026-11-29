@@ -25,6 +25,14 @@
     <string name="festival_reminders">ការរំលឹកពិធីបុណ្យ</string>
     <string name="festival_reminders_description">ការជូនដំណឹង ៣ ថ្ងៃមុនបុណ្យចូលឆ្នាំខ្មែរ ព្រះរាជពិធីច្រត់ព្រះនង្គ័ល បុណ្យភ្ជុំបិណ្ឌ និងបុណ្យអុំទូក</string>
     <string name="festival_reminder_title">%1$s នឹងចាប់ផ្ដើមក្នុងរយៈពេល %2$d ថ្ងៃទៀត</string>
+    <string name="appearance">ភ្លឺ ឬងងឹត</string>
+    <string name="theme_mode_system">ស្វ័យប្រវត្តិ</string>
+    <string name="theme_mode_light">ភ្លឺ</string>
+    <string name="theme_mode_dark">ងងឹត</string>
+    <string name="text_size">ទំហំអក្សរ</string>
+    <string name="text_size_normal">ធម្មតា</string>
+    <string name="text_size_large">ធំ</string>
+    <string name="text_size_largest">ធំជាង</string>
     <string name="language">ភាសា</string>
     <string name="language_system">តាមប្រព័ន្ធ</string>
 
@@ -34,6 +42,8 @@
     <string name="home_search_hint">ស្វែងរកប្រាសាទ របាំ ម្ហូប…</string>
     <string name="featured">លេចធ្លោ</string>
     <string name="featured_subtitle">Featured</string>
+    <string name="recently_viewed">ទើបមើលថ្មីៗ</string>
+    <string name="recently_viewed_subtitle">Recently viewed</string>
     <string name="explore_by_category">ស្វែងរកតាមប្រភេទ</string>
     <string name="explore_by_category_subtitle">Explore by category</string>
     <string name="next_festival">ពិធីបុណ្យខាងមុខ</string>

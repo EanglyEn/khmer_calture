@@ -1,7 +1,14 @@
 package com.eangly.khmer_calture
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import com.eangly.khmer_calture.data.model.ThemeMode
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -35,11 +42,27 @@ class MainActivity : AppCompatActivity() {
             // Wait the few milliseconds it takes to read the saved theme, so the app never
             // flashes the default colours or style first.
             look?.let { look ->
-                KhmerCultureTheme(colorTheme = look.colorTheme, style = look.style) {
-                    KhmerCultureApp(
-                        itemToOpen = itemToOpen,
-                        onItemOpened = { itemToOpen = null },
-                    )
+                val dark = when (look.themeMode) {
+                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                    ThemeMode.LIGHT -> false
+                    ThemeMode.DARK -> true
+                }
+                // Status and navigation bar icons follow the app's light/dark choice, not the phone's.
+                LaunchedEffect(dark) {
+                    val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
+                    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                }
+                // The app's text size multiplies the phone's own font size setting.
+                val density = LocalDensity.current
+                CompositionLocalProvider(
+                    LocalDensity provides Density(density.density, density.fontScale * look.textSize.scale),
+                ) {
+                    KhmerCultureTheme(colorTheme = look.colorTheme, style = look.style, darkTheme = dark) {
+                        KhmerCultureApp(
+                            itemToOpen = itemToOpen,
+                            onItemOpened = { itemToOpen = null },
+                        )
+                    }
                 }
                 // The app paints its own full-screen background from here on, so the window's
                 // background underneath would only cost the graphics chip a hidden extra layer.

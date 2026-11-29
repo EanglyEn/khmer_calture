@@ -2,6 +2,8 @@ package com.eangly.khmer_calture.ui.settings
 
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
+import com.eangly.khmer_calture.data.model.TextSize
+import com.eangly.khmer_calture.data.model.ThemeMode
 import com.eangly.khmer_calture.testing.FakeFestivalReminders
 import com.eangly.khmer_calture.testing.FakeSettingsRepository
 import kotlinx.coroutines.Dispatchers
@@ -72,5 +74,21 @@ class SettingsViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
         assertEquals(false, repository.festivalReminders.value)
         assertEquals(false, reminders.scheduled)
+    }
+
+    @Test
+    fun lightDarkAndTextSize_areSaved() = runTest {
+        val repository = FakeSettingsRepository()
+        val viewModel = SettingsViewModel(repository, FakeFestivalReminders())
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals(ThemeMode.SYSTEM, viewModel.themeMode.value)
+        assertEquals(TextSize.NORMAL, viewModel.textSize.value)
+
+        viewModel.setThemeMode(ThemeMode.DARK)
+        viewModel.setTextSize(TextSize.LARGEST)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(ThemeMode.DARK, repository.themeMode.value)
+        assertEquals(TextSize.LARGEST, viewModel.textSize.value)
     }
 }

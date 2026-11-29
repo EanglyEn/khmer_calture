@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.repository.WishlistRepository
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -28,8 +29,9 @@ data class DetailUiState(
 @HiltViewModel(assistedFactory = CulturalDetailViewModel.Factory::class)
 class CulturalDetailViewModel @AssistedInject constructor(
     @Assisted private val itemId: String,
-    repository: KhmerCultureRepository,
+    private val repository: KhmerCultureRepository,
     private val wishlistRepository: WishlistRepository,
+    private val recentlyViewed: RecentlyViewedRepository,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -53,6 +55,13 @@ class CulturalDetailViewModel @AssistedInject constructor(
                 .take(MAX_RELATED),
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, DetailUiState())
+
+    init {
+        // Remember this page for Home's "Recently viewed" row (only real items, by their exact id).
+        viewModelScope.launch {
+            repository.getItemById(itemId)?.let { recentlyViewed.markViewed(it.id) }
+        }
+    }
 
     fun toggleWishlist() {
         val id = uiState.value.item?.id ?: return

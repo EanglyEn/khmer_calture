@@ -2,6 +2,7 @@ package com.eangly.khmer_calture.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -109,7 +110,10 @@ fun KhmerCultureTheme(
             colorScheme = colorScheme,
             typography = remember(spec) { typographyFor(spec) },
             shapes = remember(spec) { shapesFor(spec) },
-            content = content
-        )
+        ) {
+            // Text and icons drawn straight on the background (section titles, card names) take
+            // this colour. Without it they default to black, which is unreadable in dark mode.
+            CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground, content = content)
+        }
     }
 }

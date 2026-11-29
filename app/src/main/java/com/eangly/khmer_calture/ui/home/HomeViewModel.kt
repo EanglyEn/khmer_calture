@@ -7,10 +7,12 @@ import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.FestivalCalendar
 import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
@@ -33,16 +35,19 @@ data class HomeUiState(
     val nextFestival: CulturalItem? = null,
     val factOfTheDay: FactOfTheDay? = null,
     val totalItems: Int = 0,
+    /** Items the user opened lately, newest first (empty until they open one). */
+    val recent: List<CulturalItem> = emptyList(),
 )
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     repository: KhmerCultureRepository,
     currentDate: CurrentDate,
+    recentlyViewed: RecentlyViewedRepository,
 ) : ViewModel() {
 
-    val uiState: StateFlow<HomeUiState> = repository.getAllItems()
-        .map { items ->
+    val uiState: StateFlow<HomeUiState> = combine(repository.getAllItems(), recentlyViewed.recentIds) { items, recentIds -> items to recentIds }
+        .map { (items, recentIds) ->
             val festivals = items.filter { it.category == CultureCategory.FESTIVALS }
             val withFacts = items.filter { it.funFacts.isNotEmpty() }
             val day = currentDate.dayOfYear()
@@ -64,6 +69,7 @@ class HomeViewModel @Inject constructor(
                     FactOfTheDay(item, item.funFacts[index], index)
                 },
                 totalItems = items.size,
+                recent = recentIds.mapNotNull { id -> items.firstOrNull { it.id == id } },
             )
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState())

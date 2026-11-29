@@ -26,6 +26,14 @@
     <string name="festival_reminders">Festival reminders</string>
     <string name="festival_reminders_description">A notification 3 days before Khmer New Year, the Royal Ploughing Ceremony, Pchum Ben and the Water Festival</string>
     <string name="festival_reminder_title">%1$s starts in %2$d days</string>
+    <string name="appearance">Light or dark</string>
+    <string name="theme_mode_system">Auto</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
+    <string name="text_size">Text size</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Large</string>
+    <string name="text_size_largest">Larger</string>
     <string name="language">Language</string>
     <string name="language_system">System default</string>
 
@@ -36,6 +44,8 @@
     <string name="home_search_hint">Search temples, dances, food…</string>
     <string name="featured">Featured</string>
     <string name="featured_subtitle">លេចធ្លោ</string>
+    <string name="recently_viewed">Recently viewed</string>
+    <string name="recently_viewed_subtitle">ទើបមើលថ្មីៗ</string>
     <string name="explore_by_category">Explore by category</string>
     <string name="explore_by_category_subtitle">ស្វែងរកតាមប្រភេទ</string>
     <string name="next_festival">Next festival</string>
