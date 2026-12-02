@@ -12,6 +12,7 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android%207.0%2B-3DDC84" />
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.2-7F52FF" />
+  <a href="https://github.com/EanglyEn/khmer_calture/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/EanglyEn/khmer_calture/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4" />
 </p>
 
@@ -70,7 +71,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Optional Google sign-in:** sign in with Google in Settings to back up your wishlist, learned items and best quiz score and keep them the same on all your phones. Everything works without signing in. You can sign out or delete the account (and its cloud copy) at any time.
 - **Forgiving search:** finds Khmer words however they are spelled in English (Pchum or Phchum Ben, krama or kroma, Bokator).
 - **About & privacy:** version, credits for every photo, libraries used, and the [privacy policy](PRIVACY.md) (no personal data is collected unless you choose to sign in).
-- **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Descriptions, "why it matters" and fun facts are in Khmer too (first draft in `KhmerTranslations.kt`, to be reviewed by a native speaker); detail values such as ingredients are still English.
+- **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Descriptions, "why it matters" and fun facts are in Khmer too (first draft in `KhmerTranslations.kt`, to be reviewed by a native speaker); detail values such as ingredients and recipe steps are translated too.
 
 ## Tech stack
 
@@ -158,6 +159,8 @@ The privacy policy for the store listing is in [PRIVACY.md](PRIVACY.md).
 ```
 
 There are 122 unit tests covering the data layer, all ViewModels, the navigation rules, the Khmer lunar calendar and festival reminder dates, sign-in and sync, the styles, and that every English text and every item has a Khmer translation.
+
+They also run automatically on GitHub for every push and pull request ([CI workflow](.github/workflows/ci.yml)); each run attaches the built debug APK, which you can download from the run's page under **Artifacts**.
 
 ## Translations
 
