@@ -53,6 +53,8 @@ private val Libraries = listOf(
     "osmdroid",
     "Firebase Authentication and Cloud Firestore",
     "AndroidX Credential Manager",
+    "android-youtube-player (YouTube IFrame player)",
+    "YouTube Data API (song search)",
     "Kotlin Coroutines & Serialization",
 )
 

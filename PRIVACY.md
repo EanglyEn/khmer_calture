@@ -37,6 +37,16 @@ You can use every part of the app without an account. If you choose **Sign in wi
 - **Signing out** stops syncing; the data on your phone stays.
 - **Deleting your account:** in Settings, choose **Delete account**. This permanently deletes your account and its cloud copy straight away. The data on your phone stays until you clear the app's data or uninstall it. You can also ask for deletion by opening an issue at https://github.com/EanglyEn/khmer_calture/issues.
 
+## Khmer songs (YouTube)
+
+The Songs screen finds and plays songs from YouTube:
+
+- When you search, the words you type (for example a song title or singer) are sent to the YouTube Data API to find matching videos. Nothing else about you is sent.
+- Songs play in YouTube's own embedded player. While a song plays, YouTube receives what it needs to play the video, as when you watch an embedded YouTube video on a website, and may show ads.
+- This uses YouTube API Services and is covered by the [YouTube Terms of Service](https://www.youtube.com/t/terms) and the [Google Privacy Policy](https://policies.google.com/privacy).
+
+The app does not keep a history of your song searches.
+
 ## Notifications
 
 If you turn on festival reminders, the app schedules notifications on your phone. Android asks your permission first. You can turn reminders off in the app's Settings at any time.

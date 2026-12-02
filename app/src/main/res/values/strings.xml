@@ -214,7 +214,7 @@
     <string name="about_text">A pocket guide to Cambodian heritage: %1$d cultural treasures with real photos, in English and Khmer. Free, with no ads, accounts or tracking.</string>
     <string name="about_made_by">Made by EanglyEn · Project on GitHub</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_summary">The app collects no personal information unless you choose to sign in. Without signing in, your wishlist, progress and settings stay on your phone. If you sign in with Google, your name, email address, wishlist, learned items and best quiz score are stored in your account (Google Firebase) so they can sync; you can delete the account at any time in Settings. The internet is also used to load photos from Wikimedia Commons and map tiles from OpenStreetMap.</string>
+    <string name="privacy_summary">The app collects no personal information unless you choose to sign in. Without signing in, your wishlist, progress and settings stay on your phone. If you sign in with Google, your name, email address, wishlist, learned items and best quiz score are stored in your account (Google Firebase) so they can sync; you can delete the account at any time in Settings. The internet is also used to load photos from Wikimedia Commons and map tiles from OpenStreetMap. Song search sends your search words to YouTube, and songs play in YouTube\'s own player (YouTube Terms of Service and Google Privacy Policy apply).</string>
     <string name="privacy_read_full">Read the full privacy policy</string>
     <string name="photo_credits_title">Photo credits</string>
     <string name="photo_credits_note">Photos from Wikimedia Commons, used under their licences. Tap one to see its source.</string>
@@ -276,4 +276,18 @@
     <string name="audio_play">Play</string>
     <string name="audio_pause">Pause</string>
     <string name="audio_credit">Recording: %1$s · %2$s</string>
+    <!-- Songs (YouTube search and player) -->
+    <string name="songs_title">Khmer songs</string>
+    <string name="songs_subtitle">ចម្រៀងខ្មែរ</string>
+    <string name="songs_teaser">Search and listen to Khmer songs</string>
+    <string name="songs_search_hint">Search a song title or singer</string>
+    <string name="songs_intro">Search by song title or singer, or tap a suggestion above. Songs play from YouTube.</string>
+    <string name="songs_no_results">No songs found. Try other words.</string>
+    <string name="songs_not_set_up">Song search isn\'t set up in this version of the app.</string>
+    <string name="songs_quota_exceeded">Today\'s song searches are used up. Please try again tomorrow; searches you already made still work.</string>
+    <string name="songs_search_failed">Couldn\'t search. Check your internet connection and try again.</string>
+    <string name="songs_from_youtube">Results from YouTube</string>
+    <string name="songs_open_in_youtube">YouTube</string>
+    <string name="songs_close_player">Close player</string>
+    <string name="listen_on_youtube">Listen on YouTube</string>
 </resources>

@@ -4,16 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.School
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
-import com.eangly.khmer_calture.ui.share.ShareCard
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,31 +32,40 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -76,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
+import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.PhotoCredit
 import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.EmptyState
@@ -89,15 +89,17 @@ import com.eangly.khmer_calture.ui.components.cardColor
 import com.eangly.khmer_calture.ui.components.cardElevation
 import com.eangly.khmer_calture.ui.components.style
 import com.eangly.khmer_calture.ui.language.isKhmer
-import com.eangly.khmer_calture.ui.language.localName
-import com.eangly.khmer_calture.ui.language.localTitle
-import com.eangly.khmer_calture.ui.language.localFunFacts
-import com.eangly.khmer_calture.ui.language.localSignificance
 import com.eangly.khmer_calture.ui.language.localDescription
 import com.eangly.khmer_calture.ui.language.localDetails
 import com.eangly.khmer_calture.ui.language.localEra
+import com.eangly.khmer_calture.ui.language.localFunFacts
+import com.eangly.khmer_calture.ui.language.localName
+import com.eangly.khmer_calture.ui.language.localSignificance
+import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherName
 import com.eangly.khmer_calture.ui.language.otherTitle
+import com.eangly.khmer_calture.ui.share.ShareCard
+import kotlinx.coroutines.launch
 
 @Composable
 fun CulturalDetailScreen(
@@ -110,6 +112,8 @@ fun CulturalDetailScreen(
     /** True when the detail fills the screen (phones): status-bar icons turn light over the dark hero. */
     isFullScreen: Boolean = true,
     onLearnedToggle: () -> Unit = {},
+    /** Opens Songs searching for this item; shown for instruments and dances. */
+    onFindSongs: ((CulturalItem) -> Unit)? = null,
 ) {
     val listState = rememberLazyListState()
     // Once the dark hero scrolls off, show a solid status bar with normal (dark) icons.
@@ -164,6 +168,18 @@ fun CulturalDetailScreen(
                         onClick = onLearnedToggle,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
                     )
+                }
+                if (onFindSongs != null && item.category in SongCategories) {
+                    item {
+                        OutlinedButton(
+                            onClick = { onFindSongs(item) },
+                            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                        ) {
+                            Icon(Icons.Rounded.LibraryMusic, contentDescription = null, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.listen_on_youtube))
+                        }
+                    }
                 }
                 item {
                     TextSection(stringResource(R.string.overview), item.localDescription(), Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp))
@@ -622,3 +638,6 @@ private fun Tags(tags: List<String>, onTagClick: (String) -> Unit, modifier: Mod
         }
     }
 }
+
+/** Categories where hearing the music or a performance helps: instruments and dances. */
+private val SongCategories = setOf(CultureCategory.INSTRUMENTS, CultureCategory.DANCE)

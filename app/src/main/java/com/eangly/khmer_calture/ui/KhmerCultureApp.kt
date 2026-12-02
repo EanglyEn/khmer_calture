@@ -87,6 +87,8 @@ import com.eangly.khmer_calture.ui.navigation.TopLevelTab
 import com.eangly.khmer_calture.ui.phrasebook.PhrasebookScreen
 import com.eangly.khmer_calture.ui.quiz.QuizScreen
 import com.eangly.khmer_calture.ui.quiz.QuizViewModel
+import com.eangly.khmer_calture.ui.songs.SongsScreen
+import com.eangly.khmer_calture.ui.songs.SongsViewModel
 import com.eangly.khmer_calture.ui.theme.KhmerTheme
 import com.eangly.khmer_calture.ui.theme.style
 import com.eangly.khmer_calture.ui.wishlist.WishlistScreen
@@ -240,6 +242,7 @@ fun KhmerCultureApp(
                                     onTagClick = { tag -> navigator.showSearchResults(tag) },
                                     isFullScreen = !isWide,
                                     onLearnedToggle = viewModel::toggleLearned,
+                                    onFindSongs = { item -> navigator.open(Route.Songs(query = "${item.title} Khmer")) },
                                 )
                             }
 
@@ -273,6 +276,22 @@ fun KhmerCultureApp(
 
                             entry<Route.Phrasebook> {
                                 PhrasebookScreen(onBack = { navigator.goBack() })
+                            }
+
+                            entry<Route.Songs> { route ->
+                                val viewModel = hiltViewModel<SongsViewModel, SongsViewModel.Factory>(
+                                    creationCallback = { factory -> factory.create(route.query) }
+                                )
+                                val state by viewModel.uiState.collectAsStateWithLifecycle()
+                                SongsScreen(
+                                    uiState = state,
+                                    onQueryChange = viewModel::setQuery,
+                                    onSearch = viewModel::search,
+                                    onSuggestion = viewModel::searchFor,
+                                    onPlay = viewModel::play,
+                                    onClosePlayer = viewModel::closePlayer,
+                                    onBack = { navigator.goBack() },
+                                )
                             }
                         },
                     )

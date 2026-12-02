@@ -202,7 +202,7 @@
     <string name="about_text">មគ្គុទ្ទេសក៍ហោប៉ៅអំពីបេតិកភណ្ឌកម្ពុជា៖ កំណប់ទ្រព្យវប្បធម៌ចំនួន %1$d ជាមួយរូបថតពិតៗ ជាភាសាអង់គ្លេស និងខ្មែរ។ ឥតគិតថ្លៃ គ្មានការផ្សាយពាណិជ្ជកម្ម គណនី ឬការតាមដាន។</string>
     <string name="about_made_by">បង្កើតដោយ EanglyEn · គម្រោងនៅលើ GitHub</string>
     <string name="privacy_title">ឯកជនភាព</string>
-    <string name="privacy_summary">កម្មវិធីនេះមិនប្រមូលព័ត៌មានផ្ទាល់ខ្លួនទេ លុះត្រាតែអ្នកជ្រើសរើសចូលគណនី។ បើមិនចូលគណនី បញ្ជីប្រាថ្នា វឌ្ឍនភាព និងការកំណត់របស់អ្នក ស្ថិតនៅលើទូរស័ព្ទរបស់អ្នកប៉ុណ្ណោះ។ បើអ្នកចូលដោយប្រើ Google ឈ្មោះ អាសយដ្ឋានអ៊ីមែល បញ្ជីប្រាថ្នា ធាតុដែលបានរៀន និងពិន្ទុតេស្តខ្ពស់បំផុតរបស់អ្នក ត្រូវបានរក្សាទុកក្នុងគណនីរបស់អ្នក (Google Firebase) ដើម្បីធ្វើសមកាលកម្ម។ អ្នកអាចលុបគណនីបានគ្រប់ពេលនៅក្នុងការកំណត់។ អ៊ីនធឺណិតក៏ត្រូវបានប្រើដើម្បីទាញយករូបថតពី Wikimedia Commons និងផែនទីពី OpenStreetMap ផងដែរ។</string>
+    <string name="privacy_summary">កម្មវិធីនេះមិនប្រមូលព័ត៌មានផ្ទាល់ខ្លួនទេ លុះត្រាតែអ្នកជ្រើសរើសចូលគណនី។ បើមិនចូលគណនី បញ្ជីប្រាថ្នា វឌ្ឍនភាព និងការកំណត់របស់អ្នក ស្ថិតនៅលើទូរស័ព្ទរបស់អ្នកប៉ុណ្ណោះ។ បើអ្នកចូលដោយប្រើ Google ឈ្មោះ អាសយដ្ឋានអ៊ីមែល បញ្ជីប្រាថ្នា ធាតុដែលបានរៀន និងពិន្ទុតេស្តខ្ពស់បំផុតរបស់អ្នក ត្រូវបានរក្សាទុកក្នុងគណនីរបស់អ្នក (Google Firebase) ដើម្បីធ្វើសមកាលកម្ម។ អ្នកអាចលុបគណនីបានគ្រប់ពេលនៅក្នុងការកំណត់។ អ៊ីនធឺណិតក៏ត្រូវបានប្រើដើម្បីទាញយករូបថតពី Wikimedia Commons និងផែនទីពី OpenStreetMap ផងដែរ។ ការស្វែងរកចម្រៀងផ្ញើពាក្យដែលអ្នកស្វែងរកទៅ YouTube ហើយចម្រៀងចាក់នៅក្នុងកម្មវិធីចាក់របស់ YouTube ផ្ទាល់ (លក្ខខណ្ឌប្រើប្រាស់ YouTube និងគោលការណ៍ឯកជនភាព Google អនុវត្ត)។</string>
     <string name="privacy_read_full">អានគោលការណ៍ឯកជនភាពពេញលេញ</string>
     <string name="photo_credits_title">ឥណទានរូបថត</string>
     <string name="photo_credits_note">រូបថតពី Wikimedia Commons ប្រើតាមអាជ្ញាប័ណ្ណរបស់វា។ ចុចលើរូបណាមួយ ដើម្បីមើលប្រភព។</string>
@@ -264,4 +264,18 @@
     <string name="audio_play">លេង</string>
     <string name="audio_pause">ផ្អាក</string>
     <string name="audio_credit">ការថត៖ %1$s · %2$s</string>
+    <!-- Songs (YouTube search and player) -->
+    <string name="songs_title">ចម្រៀងខ្មែរ</string>
+    <string name="songs_subtitle">Khmer songs</string>
+    <string name="songs_teaser">ស្វែងរក និងស្តាប់ចម្រៀងខ្មែរ</string>
+    <string name="songs_search_hint">ស្វែងរកចំណងជើងចម្រៀង ឬអ្នកចម្រៀង</string>
+    <string name="songs_intro">ស្វែងរកតាមចំណងជើងចម្រៀង ឬអ្នកចម្រៀង ឬចុចលើការណែនាំខាងលើ។ ចម្រៀងចាក់ពី YouTube។</string>
+    <string name="songs_no_results">រកមិនឃើញចម្រៀងទេ។ សូមសាកល្បងពាក្យផ្សេង។</string>
+    <string name="songs_not_set_up">ការស្វែងរកចម្រៀងមិនទាន់បានរៀបចំនៅក្នុងកំណែកម្មវិធីនេះទេ។</string>
+    <string name="songs_quota_exceeded">ការស្វែងរកចម្រៀងសម្រាប់ថ្ងៃនេះអស់ហើយ។ សូមព្យាយាមម្តងទៀតនៅថ្ងៃស្អែក។ ការស្វែងរកដែលអ្នកបានធ្វើរួច នៅតែប្រើបាន។</string>
+    <string name="songs_search_failed">មិនអាចស្វែងរកបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="songs_from_youtube">លទ្ធផលពី YouTube</string>
+    <string name="songs_open_in_youtube">YouTube</string>
+    <string name="songs_close_player">បិទកម្មវិធីចាក់</string>
+    <string name="listen_on_youtube">ស្តាប់នៅលើ YouTube</string>
 </resources>

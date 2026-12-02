@@ -18,6 +18,16 @@ if (file("google-services.json").exists()) {
 // Release signing: the key and its passwords live in keystore.properties next to this project's
 // settings.gradle.kts, which is never committed (see keystore.properties.example and the README).
 // Without that file, release builds are left unsigned (Android Studio can still sign them).
+// YouTube Data API key for song search. Kept in local.properties (never committed) as
+//     youtube.api.key=YOUR_KEY
+// or in the YOUTUBE_API_KEY environment variable (e.g. a CI secret). Without it the app still
+// builds; the Songs screen then says search isn't set up.
+val youTubeApiKey: String = Properties().run {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+    getProperty("youtube.api.key") ?: System.getenv("YOUTUBE_API_KEY") ?: ""
+}
+
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -37,6 +47,8 @@ android {
         versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "YOUTUBE_API_KEY", "\"$youTubeApiKey\"")
     }
 
     signingConfigs {
@@ -110,6 +122,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.android.youtube.player)
     implementation(libs.okhttp)
     testImplementation(libs.androidx.core)
     testImplementation(libs.androidx.junit)

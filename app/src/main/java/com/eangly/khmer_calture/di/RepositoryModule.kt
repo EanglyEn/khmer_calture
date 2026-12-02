@@ -1,5 +1,7 @@
 package com.eangly.khmer_calture.di
 
+import com.eangly.khmer_calture.data.music.MusicRepository
+import com.eangly.khmer_calture.data.music.YouTubeMusicRepository
 import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.DataStoreProgressRepository
 import com.eangly.khmer_calture.data.repository.ProgressRepository
@@ -36,6 +38,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSettingsRepository(impl: DataStoreSettingsRepository): SettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindMusicRepository(impl: YouTubeMusicRepository): MusicRepository
 
     @Binds
     abstract fun bindCurrentDate(impl: SystemCurrentDate): CurrentDate

@@ -1,10 +1,5 @@
 package com.eangly.khmer_calture.ui.home
 
-import com.eangly.khmer_calture.ui.navigation.Route
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Map
-import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -34,8 +29,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -54,6 +53,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -64,25 +64,26 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.FestivalCalendar
 import com.eangly.khmer_calture.ui.components.AppLogo
-import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.CategoryArtwork
+import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.FeaturedCard
 import com.eangly.khmer_calture.ui.components.ItemPhoto
 import com.eangly.khmer_calture.ui.components.LightStatusBarIcons
 import com.eangly.khmer_calture.ui.components.SectionHeader
 import com.eangly.khmer_calture.ui.components.StatusBarScrim
 import com.eangly.khmer_calture.ui.components.backgroundTopColor
-import com.eangly.khmer_calture.ui.components.patternBrush
 import com.eangly.khmer_calture.ui.components.bottomListPadding
 import com.eangly.khmer_calture.ui.components.cardBorder
 import com.eangly.khmer_calture.ui.components.cardColor
 import com.eangly.khmer_calture.ui.components.cardElevation
+import com.eangly.khmer_calture.ui.components.patternBrush
 import com.eangly.khmer_calture.ui.components.style
-import com.eangly.khmer_calture.ui.language.localName
-import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.localFunFacts
+import com.eangly.khmer_calture.ui.language.localName
 import com.eangly.khmer_calture.ui.language.localShortDescription
+import com.eangly.khmer_calture.ui.language.localTitle
 import com.eangly.khmer_calture.ui.language.otherTitle
+import com.eangly.khmer_calture.ui.navigation.Route
 import com.eangly.khmer_calture.ui.settings.SettingsButton
 import com.eangly.khmer_calture.ui.theme.HomeHeaderLook
 import com.eangly.khmer_calture.ui.theme.KhmerTheme
@@ -95,7 +96,7 @@ fun HomeScreen(
     onCategoryClick: (CultureCategory) -> Unit,
     onItemClick: (CulturalItem) -> Unit,
     onSeeAllFestivals: () -> Unit,
-    /** Opens a full screen: About, Quiz, Map or Phrasebook. */
+    /** Opens a full screen: About, Quiz, Map, Phrasebook or Songs. */
     onOpenScreen: (Route) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -214,6 +215,9 @@ fun HomeScreen(
                     }
                     ShortcutCard(Icons.Rounded.Translate, stringResource(R.string.phrasebook_title), stringResource(R.string.phrasebook_teaser)) {
                         onOpenScreen(Route.Phrasebook)
+                    }
+                    ShortcutCard(Icons.Rounded.LibraryMusic, stringResource(R.string.songs_title), stringResource(R.string.songs_teaser)) {
+                        onOpenScreen(Route.Songs())
                     }
                 }
             }

@@ -43,4 +43,8 @@ sealed interface Route : NavKey {
     /** Everyday Khmer phrases with pronunciation. */
     @Serializable
     data object Phrasebook : Route
+
+    /** Khmer songs from YouTube, optionally opened with a search already run. */
+    @Serializable
+    data class Songs(val query: String = "") : Route
 }

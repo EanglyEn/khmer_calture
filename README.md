@@ -68,6 +68,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Khmer phrases:** everyday phrases in Khmer script, with pronunciation and meaning; a speaker button reads them aloud if the phone has a Khmer voice.
 - **Share as a picture:** share any item as a picture card (photo, both names, short description) to Telegram, Facebook and other apps.
 - **Learning progress:** mark items as learned; Home shows how many you have learned in each category.
+- **Khmer songs:** search any Khmer song by title or singer (or tap a suggestion like Pinpeat, Chapei Dang Veng or Sinn Sisamouth) and play it inside the app in YouTube's official player. Instrument and dance pages have a "Listen on YouTube" button.
 - **Optional Google sign-in:** sign in with Google in Settings to back up your wishlist, learned items and best quiz score and keep them the same on all your phones. Everything works without signing in. You can sign out or delete the account (and its cloud copy) at any time.
 - **Forgiving search:** finds Khmer words however they are spelled in English (Pchum or Phchum Ben, krama or kroma, Bokator).
 - **About & privacy:** version, credits for every photo, libraries used, and the [privacy policy](PRIVACY.md) (no personal data is collected unless you choose to sign in).
@@ -87,6 +88,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 | Map | osmdroid with OpenStreetMap tiles (no API key needed) |
 | Storage | DataStore Preferences (wishlist and settings) |
 | Reminders | WorkManager (festival reminder notifications) |
+| Songs | YouTube Data API v3 (search) and android-youtube-player (YouTube's official IFrame player) |
 | Sign-in & sync | Firebase Authentication (Google, via Android Credential Manager) and Cloud Firestore |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
 
@@ -137,6 +139,23 @@ The app builds and runs without this; the Account section in Settings then says 
 6. Rebuild the app. Settings now shows **Sign in with Google**.
 
 Each signed-in user's data is one Firestore document, `users/{uid}`, with their wishlist, learned items and best quiz score.
+
+### Set up song search (YouTube)
+
+Without this the app builds and runs; the Songs screen says search isn't set up. Playing songs needs no key, only searching does.
+
+1. In [Google Cloud console](https://console.cloud.google.com/), create (or pick) a project and enable **YouTube Data API v3**.
+2. Under **APIs & Services → Credentials**, create an **API key**. Restrict it: *Application restrictions* → **Android apps**, adding `com.eangly.khmer_calture` and `com.eangly.khmer_calture.debug` with their SHA-1 fingerprints (see the Firebase steps for how to get them); *API restrictions* → **YouTube Data API v3**. The app sends its package name and fingerprint with each search, so a key copied out of the APK is useless elsewhere.
+3. Add the key to `local.properties` in the project folder (git ignores this file):
+   ```properties
+   youtube.api.key=YOUR_KEY
+   ```
+   For CI, add it as a repository secret named `YOUTUBE_API_KEY` instead (optional; CI builds fine without it).
+4. Rebuild the app.
+
+**Quota:** the free quota is 10,000 units a day, and each search costs 100, so about **100 searches a day across all users**. The app saves quota by only searching when you press search or tap a suggestion, and by remembering results for the session. If the app becomes popular, ask Google for more quota (Google Cloud console → YouTube Data API v3 → Quotas); this requires a short compliance review of the app.
+
+YouTube's terms apply: songs play only in YouTube's player, not in the background, and YouTube may show ads.
 
 ### Build a signed release (for Google Play)
 
