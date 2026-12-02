@@ -21,3 +21,6 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+
+# Firebase config for your own project (download from the Firebase console)
+app/google-services.json

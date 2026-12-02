@@ -51,6 +51,8 @@ private val Libraries = listOf(
     "WorkManager",
     "Haze",
     "osmdroid",
+    "Firebase Authentication and Cloud Firestore",
+    "AndroidX Credential Manager",
     "Kotlin Coroutines & Serialization",
 )
 

@@ -8,6 +8,13 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Firebase (Google sign-in and cloud sync) is configured by app/google-services.json, downloaded
+// from your Firebase project and never committed. Without it the app still builds and runs;
+// the account section in Settings explains that sign-in isn't set up.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 // Release signing: the key and its passwords live in keystore.properties next to this project's
 // settings.gradle.kts, which is never committed (see keystore.properties.example and the README).
 // Without that file, release builds are left unsigned (Android Studio can still sign them).
@@ -86,6 +93,12 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.coil.compose)
     implementation(libs.haze)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)

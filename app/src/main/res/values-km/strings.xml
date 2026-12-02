@@ -33,6 +33,21 @@
     <string name="text_size_normal">ធម្មតា</string>
     <string name="text_size_large">ធំ</string>
     <string name="text_size_largest">ធំជាង</string>
+    <!-- Account (optional Google sign-in and sync) -->
+    <string name="account">គណនី</string>
+    <string name="sign_in_with_google">ចូលដោយប្រើ Google</string>
+    <string name="sign_in_benefit">ចូលគណនី ដើម្បីបម្រុងទុកបញ្ជីប្រាថ្នា ធាតុដែលបានរៀន និងពិន្ទុតេស្ត ហើយទទួលបានវាវិញនៅលើទូរសព្ទថ្មី។ កម្មវិធីដំណើរការដូចគ្នា ទោះមិនចូលគណនីក៏ដោយ។</string>
+    <string name="sign_in_not_set_up">ការចូលគណនីមិនទាន់បានរៀបចំនៅក្នុងកំណែកម្មវិធីនេះទេ។</string>
+    <string name="sync_on">បញ្ជីប្រាថ្នា និងការរៀនសូត្រ ត្រូវបានធ្វើសមកាលកម្មជាមួយគណនីរបស់អ្នក</string>
+    <string name="sign_out">ចាកចេញ</string>
+    <string name="delete_account">លុបគណនី</string>
+    <string name="delete_account_title">លុបគណនីរបស់អ្នក?</string>
+    <string name="delete_account_message">វានឹងលុបគណនីរបស់អ្នក និងច្បាប់ចម្លងនៃបញ្ជីប្រាថ្នា និងការរៀនសូត្រដែលរក្សាទុកក្នុងគណនីជាអចិន្ត្រៃយ៍។ ទិន្នន័យនៅលើទូរសព្ទនេះនៅដដែល។ អ្នកនឹងត្រូវជ្រើសរើសគណនី Google ម្តងទៀត ដើម្បីបញ្ជាក់។</string>
+    <string name="account_deleted">គណនីរបស់អ្នកត្រូវបានលុប។</string>
+    <string name="account_delete_failed">គណនីមិនត្រូវបានលុបទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="sign_in_failed">មិនអាចចូលដោយប្រើ Google បានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="account_error">មានបញ្ហាកើតឡើង។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="cancel">បោះបង់</string>
     <string name="language">ភាសា</string>
     <string name="language_system">តាមប្រព័ន្ធ</string>
 
@@ -187,7 +202,7 @@
     <string name="about_text">មគ្គុទ្ទេសក៍ហោប៉ៅអំពីបេតិកភណ្ឌកម្ពុជា៖ កំណប់ទ្រព្យវប្បធម៌ចំនួន %1$d ជាមួយរូបថតពិតៗ ជាភាសាអង់គ្លេស និងខ្មែរ។ ឥតគិតថ្លៃ គ្មានការផ្សាយពាណិជ្ជកម្ម គណនី ឬការតាមដាន។</string>
     <string name="about_made_by">បង្កើតដោយ EanglyEn · គម្រោងនៅលើ GitHub</string>
     <string name="privacy_title">ឯកជនភាព</string>
-    <string name="privacy_summary">កម្មវិធីនេះមិនប្រមូលព័ត៌មានផ្ទាល់ខ្លួនទេ។ បញ្ជីប្រាថ្នា វឌ្ឍនភាព និងការកំណត់របស់អ្នក ស្ថិតនៅលើទូរស័ព្ទរបស់អ្នកប៉ុណ្ណោះ។ អ៊ីនធឺណិតត្រូវបានប្រើតែដើម្បីទាញយករូបថតពី Wikimedia Commons និងផែនទីពី OpenStreetMap ប៉ុណ្ណោះ។</string>
+    <string name="privacy_summary">កម្មវិធីនេះមិនប្រមូលព័ត៌មានផ្ទាល់ខ្លួនទេ លុះត្រាតែអ្នកជ្រើសរើសចូលគណនី។ បើមិនចូលគណនី បញ្ជីប្រាថ្នា វឌ្ឍនភាព និងការកំណត់របស់អ្នក ស្ថិតនៅលើទូរស័ព្ទរបស់អ្នកប៉ុណ្ណោះ។ បើអ្នកចូលដោយប្រើ Google ឈ្មោះ អាសយដ្ឋានអ៊ីមែល បញ្ជីប្រាថ្នា ធាតុដែលបានរៀន និងពិន្ទុតេស្តខ្ពស់បំផុតរបស់អ្នក ត្រូវបានរក្សាទុកក្នុងគណនីរបស់អ្នក (Google Firebase) ដើម្បីធ្វើសមកាលកម្ម។ អ្នកអាចលុបគណនីបានគ្រប់ពេលនៅក្នុងការកំណត់។ អ៊ីនធឺណិតក៏ត្រូវបានប្រើដើម្បីទាញយករូបថតពី Wikimedia Commons និងផែនទីពី OpenStreetMap ផងដែរ។</string>
     <string name="privacy_read_full">អានគោលការណ៍ឯកជនភាពពេញលេញ</string>
     <string name="photo_credits_title">ឥណទានរូបថត</string>
     <string name="photo_credits_note">រូបថតពី Wikimedia Commons ប្រើតាមអាជ្ញាប័ណ្ណរបស់វា។ ចុចលើរូបណាមួយ ដើម្បីមើលប្រភព។</string>

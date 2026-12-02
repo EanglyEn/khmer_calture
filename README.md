@@ -55,7 +55,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Explore:** search by name, Khmer title, place, province, era or tag. Filter by category and by historical period: Pre-Angkorian, Angkorian, Post-Angkorian or Modern.
 - **Real photos:** every temple, dance, dish, festival and instrument has a photo of the real thing, credited on its page.
 - **Detail pages:** an overview, why it matters, quick facts (era, place, UNESCO status), details for its type (a temple's builders and style, a dish's ingredients and recipe steps, an instrument's materials and playing method), numbered fun facts, related topics to search, and "More like this".
-- **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar. Turn on **festival reminders** in Settings for a notification 3 days before Khmer New Year, the Royal Ploughing Ceremony, Pchum Ben and the Water Festival (exact dates for each year are listed in `FestivalDates.kt`; add new years as they are announced).
+- **Festival guide:** celebrations sorted by which comes next, with calendar badges. Filter by dry season, monsoon season or the lunar calendar. Turn on **festival reminders** in Settings for a notification 3 days before Khmer New Year, the Royal Ploughing Ceremony, Pchum Ben and the Water Festival (dates are calculated for any year with the Khmer lunar calendar, checked against the published holidays for 2022–2027; officially announced dates in `FestivalDates.kt` take priority, so add each year's official dates when the government publishes them).
 - **Wishlist:** tap the heart on any item to add it to your wishlist. It stays after the app is closed.
 - **Back always works:** every screen is on a back stack, so Back returns to where you came from, and to Home before leaving the app.
 - **Built for every screen:** a bottom tab bar on phones; a side navigation rail with the list and details side by side on tablets and foldables.
@@ -67,8 +67,9 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 - **Khmer phrases:** everyday phrases in Khmer script, with pronunciation and meaning; a speaker button reads them aloud if the phone has a Khmer voice.
 - **Share as a picture:** share any item as a picture card (photo, both names, short description) to Telegram, Facebook and other apps.
 - **Learning progress:** mark items as learned; Home shows how many you have learned in each category.
+- **Optional Google sign-in:** sign in with Google in Settings to back up your wishlist, learned items and best quiz score and keep them the same on all your phones. Everything works without signing in. You can sign out or delete the account (and its cloud copy) at any time.
 - **Forgiving search:** finds Khmer words however they are spelled in English (Pchum or Phchum Ben, krama or kroma, Bokator).
-- **About & privacy:** version, credits for every photo, libraries used, and the [privacy policy](PRIVACY.md) (no personal data is collected).
+- **About & privacy:** version, credits for every photo, libraries used, and the [privacy policy](PRIVACY.md) (no personal data is collected unless you choose to sign in).
 - **English or Khmer (ខ្មែរ):** switch the whole interface in Settings (⚙️ on Home) (or, on Android 13+, in Settings → Apps → Khmer Culture → Language). Item and category names appear in both languages, the chosen one first. Descriptions, "why it matters" and fun facts are in Khmer too (first draft in `KhmerTranslations.kt`, to be reviewed by a native speaker); detail values such as ingredients are still English.
 
 ## Tech stack
@@ -85,6 +86,7 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 | Map | osmdroid with OpenStreetMap tiles (no API key needed) |
 | Storage | DataStore Preferences (wishlist and settings) |
 | Reminders | WorkManager (festival reminder notifications) |
+| Sign-in & sync | Firebase Authentication (Google, via Android Credential Manager) and Cloud Firestore |
 | Testing | JUnit 4, `kotlinx-coroutines-test`, hand-written fakes |
 
 - **Min SDK:** 24 (Android 7.0)
@@ -116,6 +118,23 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+### Set up Google sign-in (Firebase)
+
+The app builds and runs without this; the Account section in Settings then says sign-in isn't set up. To turn it on:
+
+1. Create a project at the [Firebase console](https://console.firebase.google.com/) and add an **Android app** with the package name `com.eangly.khmer_calture`.
+2. Add your app's **SHA-1 fingerprints** to that Android app in Firebase (Project settings → Your apps). Get the debug one with:
+   ```bash
+   ./gradlew signingReport
+   ```
+   Also add the SHA-1 of your release key, and, once the app is on Google Play, the one from Play Console → App integrity → App signing.
+3. Download **google-services.json** and put it in the `app/` folder (git ignores it).
+4. In Firebase: **Authentication** → Sign-in method → enable **Google**.
+5. In Firebase: **Firestore Database** → create a database, then open **Rules**, paste the contents of [`firestore.rules`](firestore.rules) and publish. They let each user read and write only their own data.
+6. Rebuild the app. Settings now shows **Sign in with Google**.
+
+Each signed-in user's data is one Firestore document, `users/{uid}`, with their wishlist, learned items and best quiz score.
+
 ### Build a signed release (for Google Play)
 
 1. Create your own release key once, from the project folder (keep the file and passwords safe: Google Play needs the same key for every update):
@@ -138,7 +157,7 @@ The privacy policy for the store listing is in [PRIVACY.md](PRIVACY.md).
 ./gradlew testDebugUnitTest
 ```
 
-There are 99 unit tests covering the data layer, all ViewModels, the navigation rules, festival reminder dates, the styles, and that every English text and every item has a Khmer translation.
+There are 122 unit tests covering the data layer, all ViewModels, the navigation rules, the Khmer lunar calendar and festival reminder dates, sign-in and sync, the styles, and that every English text and every item has a Khmer translation.
 
 ## Translations
 
@@ -157,6 +176,7 @@ app/src/main/java/com/eangly/khmer_calture/
 └── ui/
     ├── KhmerCultureApp.kt         # App shell: tab bar / rail, NavDisplay, list-detail on tablets
     ├── navigation/                # Routes, tabs and AppNavigator (back-stack rules)
+    ├── account/                   # Account section: Google sign-in, sign out, delete account
     ├── settings/                  # Settings sheet: color theme and language
     ├── language/                  # In-app language switch and bilingual helpers
     ├── components/                # Shared cards, category artwork, empty states

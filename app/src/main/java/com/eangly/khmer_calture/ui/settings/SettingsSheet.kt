@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eangly.khmer_calture.R
+import com.eangly.khmer_calture.ui.account.AccountSection
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.verticalScroll
@@ -101,6 +102,9 @@ fun SettingsSheet(
                 .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
         ) {
             Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineSmall)
+
+            Spacer(Modifier.height(20.dp))
+            AccountSection()
 
             Spacer(Modifier.height(24.dp))
             Text(stringResource(R.string.app_style), style = MaterialTheme.typography.titleMedium)

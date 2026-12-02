@@ -22,6 +22,9 @@ interface ProgressRepository {
 
     /** Saves [score] if it beats the best so far. */
     suspend fun recordQuizScore(score: Int)
+
+    /** Replaces learned items and the best score, e.g. with the copy saved to the user's account. */
+    suspend fun replaceAll(learnedIds: Set<String>, bestQuizScore: Int)
 }
 
 /** Keeps progress in the app's Preferences DataStore, on the phone only. */
@@ -47,6 +50,13 @@ class DataStoreProgressRepository @Inject constructor(
     override suspend fun recordQuizScore(score: Int) {
         dataStore.edit { prefs ->
             if (score > (prefs[BEST_QUIZ_SCORE] ?: 0)) prefs[BEST_QUIZ_SCORE] = score
+        }
+    }
+
+    override suspend fun replaceAll(learnedIds: Set<String>, bestQuizScore: Int) {
+        dataStore.edit { prefs ->
+            prefs[LEARNED_IDS] = learnedIds
+            prefs[BEST_QUIZ_SCORE] = bestQuizScore
         }
     }
 

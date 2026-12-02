@@ -5,6 +5,7 @@ import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.reminders.FestivalReminders
+import com.eangly.khmer_calture.data.sync.SyncManager
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +30,9 @@ class KhmerCultureApplication : Application(), ImageLoaderFactory {
     @Inject
     lateinit var festivalReminders: FestivalReminders
 
+    @Inject
+    lateinit var syncManager: SyncManager
+
     override fun onCreate() {
         super.onCreate()
         // OpenStreetMap asks apps to identify themselves; keep downloaded map tiles in the app's cache.
@@ -39,9 +43,12 @@ class KhmerCultureApplication : Application(), ImageLoaderFactory {
         }
         // If reminders are on, make sure every known festival date is scheduled. This picks up the
         // next year's dates after an app update; already-scheduled reminders are left as they are.
-        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+        val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        appScope.launch {
             if (settingsRepository.festivalReminders.first()) festivalReminders.scheduleAll()
         }
+        // When signed in, keep the wishlist and progress in step with the user's account.
+        syncManager.start(appScope)
     }
 
     override fun newImageLoader(): ImageLoader = imageLoader.get()

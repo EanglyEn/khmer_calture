@@ -1,5 +1,7 @@
 package com.eangly.khmer_calture.testing
 
+import com.eangly.khmer_calture.data.account.AppUser
+import com.eangly.khmer_calture.data.account.AuthRepository
 import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.model.TextSize
@@ -9,9 +11,14 @@ import com.eangly.khmer_calture.data.repository.ProgressRepository
 import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.SettingsRepository
 import com.eangly.khmer_calture.data.repository.WishlistRepository
+import com.eangly.khmer_calture.data.sync.CloudCopy
+import com.eangly.khmer_calture.data.sync.CloudStore
+import com.eangly.khmer_calture.data.sync.SyncState
+import com.eangly.khmer_calture.data.sync.UserData
 import com.eangly.khmer_calture.reminders.FestivalReminders
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 
 /** In-memory wishlist, standing in for the DataStore-backed singleton. */
 class FakeWishlistRepository(initial: Set<String> = emptySet()) : WishlistRepository {
@@ -20,6 +27,10 @@ class FakeWishlistRepository(initial: Set<String> = emptySet()) : WishlistReposi
 
     override suspend fun toggleWishlist(itemId: String) {
         ids.value = if (itemId in ids.value) ids.value - itemId else ids.value + itemId
+    }
+
+    override suspend fun replaceAll(itemIds: Set<String>) {
+        ids.value = itemIds
     }
 }
 
@@ -106,4 +117,61 @@ class FakeProgressRepository(initialLearned: Set<String> = emptySet()) : Progres
     override suspend fun recordQuizScore(score: Int) {
         if (score > best.value) best.value = score
     }
+
+    override suspend fun replaceAll(learnedIds: Set<String>, bestQuizScore: Int) {
+        learned.value = learnedIds
+        best.value = bestQuizScore
+    }
+}
+
+/** Sign-in without Firebase: tests decide who is signed in. */
+class FakeAuthRepository(
+    override val isAvailable: Boolean = true,
+    signedIn: AppUser? = null,
+) : AuthRepository {
+    val user = MutableStateFlow(signedIn)
+    override val currentUser: StateFlow<AppUser?> = user
+    var deleted = false
+
+    override suspend fun signInWithGoogle(idToken: String): AppUser {
+        if (idToken == "bad") error("rejected")
+        return AppUser("uid-$idToken", "Dara", "dara@example.com", null).also { user.value = it }
+    }
+
+    override suspend fun signOut() {
+        user.value = null
+    }
+
+    override suspend fun deleteAccount(idToken: String) {
+        deleted = true
+        user.value = null
+    }
+}
+
+/** An in-memory "Firestore" that can also pretend another phone wrote to it. */
+class FakeCloudStore : CloudStore {
+    val docs = MutableStateFlow<Map<String, CloudCopy>>(emptyMap())
+    var writes = 0
+
+    override suspend fun read(uid: String) = docs.value[uid]
+
+    override fun observe(uid: String) = docs.map { it[uid] }
+
+    override suspend fun write(uid: String, data: UserData, deviceId: String) {
+        writes++
+        docs.value = docs.value + (uid to CloudCopy(data, deviceId))
+    }
+
+    override suspend fun delete(uid: String) {
+        docs.value = docs.value - uid
+    }
+}
+
+class FakeSyncState(private var lastUid: String? = null) : SyncState {
+    private var dirty = false
+    override suspend fun deviceId() = "this-phone"
+    override suspend fun lastSyncedUid() = lastUid
+    override suspend fun setLastSyncedUid(uid: String?) { lastUid = uid }
+    override suspend fun hasUnsyncedChanges() = dirty
+    override suspend fun setHasUnsyncedChanges(value: Boolean) { dirty = value }
 }

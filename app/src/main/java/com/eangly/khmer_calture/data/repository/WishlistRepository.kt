@@ -17,6 +17,9 @@ interface WishlistRepository {
     val wishlistIds: Flow<Set<String>>
 
     suspend fun toggleWishlist(itemId: String)
+
+    /** Replaces the whole wishlist, e.g. with the copy saved to the user's account. */
+    suspend fun replaceAll(itemIds: Set<String>)
 }
 
 /** Stores the wishlist in Preferences DataStore so it survives app restarts. */
@@ -34,6 +37,10 @@ class DataStoreWishlistRepository @Inject constructor(
             val current = prefs[WISHLIST_IDS] ?: emptySet()
             prefs[WISHLIST_IDS] = if (itemId in current) current - itemId else current + itemId
         }
+    }
+
+    override suspend fun replaceAll(itemIds: Set<String>) {
+        dataStore.edit { prefs -> prefs[WISHLIST_IDS] = itemIds }
     }
 
     private companion object {

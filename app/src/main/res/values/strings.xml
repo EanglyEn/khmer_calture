@@ -34,6 +34,21 @@
     <string name="text_size_normal">Normal</string>
     <string name="text_size_large">Large</string>
     <string name="text_size_largest">Larger</string>
+    <!-- Account (optional Google sign-in and sync) -->
+    <string name="account">Account</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_benefit">Sign in to back up your wishlist, learned items and quiz score, and get them back on a new phone. The app works the same without signing in.</string>
+    <string name="sign_in_not_set_up">Sign-in isn\'t set up in this version of the app.</string>
+    <string name="sync_on">Wishlist and progress are synced with your account</string>
+    <string name="sign_out">Sign out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_title">Delete your account?</string>
+    <string name="delete_account_message">This permanently deletes your account and the copy of your wishlist and progress saved to it. The data on this phone stays. You\'ll be asked to choose your Google account again to confirm.</string>
+    <string name="account_deleted">Your account was deleted.</string>
+    <string name="account_delete_failed">The account was not deleted. Please try again.</string>
+    <string name="sign_in_failed">Couldn\'t sign in with Google. Please try again.</string>
+    <string name="account_error">Something went wrong. Check your internet connection and try again.</string>
+    <string name="cancel">Cancel</string>
     <string name="language">Language</string>
     <string name="language_system">System default</string>
 
@@ -199,7 +214,7 @@
     <string name="about_text">A pocket guide to Cambodian heritage: %1$d cultural treasures with real photos, in English and Khmer. Free, with no ads, accounts or tracking.</string>
     <string name="about_made_by">Made by EanglyEn · Project on GitHub</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_summary">The app collects no personal information. Your wishlist, progress and settings stay on your phone. The internet is used only to load photos from Wikimedia Commons and map tiles from OpenStreetMap.</string>
+    <string name="privacy_summary">The app collects no personal information unless you choose to sign in. Without signing in, your wishlist, progress and settings stay on your phone. If you sign in with Google, your name, email address, wishlist, learned items and best quiz score are stored in your account (Google Firebase) so they can sync; you can delete the account at any time in Settings. The internet is also used to load photos from Wikimedia Commons and map tiles from OpenStreetMap.</string>
     <string name="privacy_read_full">Read the full privacy policy</string>
     <string name="photo_credits_title">Photo credits</string>
     <string name="photo_credits_note">Photos from Wikimedia Commons, used under their licences. Tap one to see its source.</string>
