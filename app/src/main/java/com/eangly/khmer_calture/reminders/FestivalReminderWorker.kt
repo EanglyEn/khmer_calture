@@ -71,6 +71,9 @@ class FestivalReminderWorker(
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
         NotificationManagerCompat.from(context).notify(item.id.hashCode(), notification)
+        // Keep the chain going: schedule the festivals of the coming year, even if the app
+        // isn't opened again for a long time.
+        WorkManagerFestivalReminders(applicationContext).scheduleAll()
         return Result.success()
     }
 

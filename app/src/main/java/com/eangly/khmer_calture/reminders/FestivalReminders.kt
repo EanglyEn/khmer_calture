@@ -13,7 +13,7 @@ import javax.inject.Singleton
 
 /** Turns festival reminder notifications on and off. */
 interface FestivalReminders {
-    /** Schedules a reminder for every upcoming festival in [FestivalDates]. Safe to call again. */
+    /** Schedules a reminder for every festival in the coming year ([FestivalDates]). Safe to call again. */
     fun scheduleAll()
 
     fun cancelAll()
@@ -21,7 +21,8 @@ interface FestivalReminders {
 
 /**
  * Schedules reminders with WorkManager, which keeps them across app restarts and phone reboots.
- * Each festival date gets its own uniquely named job, so scheduling twice never doubles up.
+ * Each festival and year gets its own uniquely named job, so scheduling twice never doubles up;
+ * a rescheduled job replaces the old one, so a corrected official date takes effect.
  */
 @Singleton
 class WorkManagerFestivalReminders @Inject constructor(
@@ -37,7 +38,7 @@ class WorkManagerFestivalReminders @Inject constructor(
                 .setInputData(workDataOf(FestivalReminderWorker.KEY_ITEM_ID to date.itemId))
                 .addTag(TAG)
                 .build()
-            workManager.enqueueUniqueWork("festival_${date.itemId}_${date.year}", ExistingWorkPolicy.KEEP, request)
+            workManager.enqueueUniqueWork("festival_${date.itemId}_${date.year}", ExistingWorkPolicy.REPLACE, request)
         }
     }
 
