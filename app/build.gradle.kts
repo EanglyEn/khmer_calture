@@ -50,6 +50,12 @@ android {
         }
     }
     buildTypes {
+        // Debug builds install beside the Google Play / release version (own app ID and name),
+        // so testing a new build never needs the release key or wipes the installed app's data.
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             optimization {

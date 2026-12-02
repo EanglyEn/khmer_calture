@@ -111,6 +111,8 @@ Every item has a **real photo** from Wikimedia Commons. The text is built into t
 2. Open the `khmer_calture` folder in Android Studio and wait for Gradle sync to finish.
 3. Choose a phone or tablet emulator (or a connected device) and press **Run ▶**.
 
+Debug builds are called **Khmer Culture Dev** and use the app ID `com.eangly.khmer_calture.debug`, so they install beside the release (Google Play) version without replacing it or its data.
+
 ### Build from the command line
 
 ```bash
@@ -123,7 +125,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 The app builds and runs without this; the Account section in Settings then says sign-in isn't set up. To turn it on:
 
-1. Create a project at the [Firebase console](https://console.firebase.google.com/) and add an **Android app** with the package name `com.eangly.khmer_calture`.
+1. Create a project at the [Firebase console](https://console.firebase.google.com/) and add an **Android app** with the package name `com.eangly.khmer_calture`. Add a second Android app with `com.eangly.khmer_calture.debug` too: debug builds use that ID so they can be installed beside the release version, and the build needs both in `google-services.json`.
 2. Add your app's **SHA-1 fingerprints** to that Android app in Firebase (Project settings → Your apps). Get the debug one with:
    ```bash
    ./gradlew signingReport

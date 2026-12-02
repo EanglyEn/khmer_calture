@@ -1,6 +1,12 @@
 package com.eangly.khmer_calture.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -37,8 +44,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -59,6 +64,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.eangly.khmer_calture.R
+import com.eangly.khmer_calture.ui.about.AboutScreen
 import com.eangly.khmer_calture.ui.components.AppLogo
 import com.eangly.khmer_calture.ui.components.KhmerBackground
 import com.eangly.khmer_calture.ui.components.LocalBottomBarPadding
@@ -66,9 +72,6 @@ import com.eangly.khmer_calture.ui.components.barColor
 import com.eangly.khmer_calture.ui.components.deviceCanBlur
 import com.eangly.khmer_calture.ui.components.glassHighlight
 import com.eangly.khmer_calture.ui.components.glassStyle
-import dev.chrisbanes.haze.hazeEffect
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import com.eangly.khmer_calture.ui.detail.CulturalDetailScreen
 import com.eangly.khmer_calture.ui.detail.CulturalDetailViewModel
 import com.eangly.khmer_calture.ui.explorer.CultureExplorerScreen
@@ -77,18 +80,20 @@ import com.eangly.khmer_calture.ui.festivals.FestivalsScreen
 import com.eangly.khmer_calture.ui.festivals.FestivalsViewModel
 import com.eangly.khmer_calture.ui.home.HomeScreen
 import com.eangly.khmer_calture.ui.home.HomeViewModel
-import com.eangly.khmer_calture.ui.about.AboutScreen
 import com.eangly.khmer_calture.ui.map.MapScreen
-import com.eangly.khmer_calture.ui.phrasebook.PhrasebookScreen
-import com.eangly.khmer_calture.ui.quiz.QuizScreen
-import com.eangly.khmer_calture.ui.quiz.QuizViewModel
 import com.eangly.khmer_calture.ui.navigation.AppNavigator
 import com.eangly.khmer_calture.ui.navigation.Route
 import com.eangly.khmer_calture.ui.navigation.TopLevelTab
+import com.eangly.khmer_calture.ui.phrasebook.PhrasebookScreen
+import com.eangly.khmer_calture.ui.quiz.QuizScreen
+import com.eangly.khmer_calture.ui.quiz.QuizViewModel
 import com.eangly.khmer_calture.ui.theme.KhmerTheme
 import com.eangly.khmer_calture.ui.theme.style
 import com.eangly.khmer_calture.ui.wishlist.WishlistScreen
 import com.eangly.khmer_calture.ui.wishlist.WishlistViewModel
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 
 /** Width from which the app uses a navigation rail and shows list and detail side by side. */
 private val WideLayoutMinWidth = 600.dp
@@ -124,10 +129,14 @@ fun KhmerCultureApp(
     // Measured sizes of the tab bar and rail, so screens can keep clear of them.
     var bottomBarHeight by remember { mutableStateOf(0.dp) }
     var railWidth by remember { mutableStateOf(0.dp) }
-    val bottomPadding = if (isWide) {
-        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    } else {
+    // On phones the tab bar is only for moving between the four tabs. Inner pages (an item, the
+    // quiz, map, phrasebook, about) get the whole screen and use Back instead. Tablets keep the rail.
+    val topRoute = backStack.lastOrNull() as? Route
+    val showBottomBar = !isWide && topRoute != null && TopLevelTab.owning(topRoute) != null
+    val bottomPadding = if (showBottomBar) {
         bottomBarHeight
+    } else {
+        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     }
 
     val style = KhmerTheme.style
@@ -301,51 +310,57 @@ fun KhmerCultureApp(
                 val floating = style.floatingTabBar
                 val capsule = RoundedCornerShape(style.cornerLarge)
                 val highlight = glassHighlight()
-                NavigationBar(
-                    containerColor = barContainer,
-                    // A floating bar keeps clear of the gesture area itself (see the padding below).
-                    windowInsets = if (floating) WindowInsets(0) else NavigationBarDefaults.windowInsets,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        // Measured outside the margins, so screens keep clear of a floating bar too.
-                        .onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
-                        .then(
-                            if (floating) {
-                                Modifier
-                                    .padding(start = FloatingBarMargin, end = FloatingBarMargin, bottom = bottomInset + FloatingBarMargin)
-                                    .clip(capsule)
-                                    .border(highlight, capsule)
-                            } else {
-                                Modifier
-                            }
-                        )
-                        .then(barGlass)
-                        .then(
-                            if (floating) Modifier else Modifier.drawWithContent {
-                                drawContent()
-                                drawLine(hairline, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
-                            }
-                        ),
+                AnimatedVisibility(
+                    visible = showBottomBar,
+                    enter = slideInVertically { it } + fadeIn(),
+                    exit = slideOutVertically { it } + fadeOut(),
+                    modifier = Modifier.align(Alignment.BottomCenter),
                 ) {
-                    TopLevelTab.entries.forEach { tab ->
-                        val selected = tab == currentTab
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { navigator.selectTab(tab) },
-                            icon = { Icon(tab.icon(selected, style.outlinedIcons), contentDescription = null) },
-                            label = {
-                                Text(
-                                    stringResource(tab.labelRes),
-                                    // Without a pill, the selected tab also gets a bolder label.
-                                    fontWeight = if (selected && !style.tabPill) FontWeight.Bold else null,
-                                )
-                            },
-                            colors = if (style.tabPill) NavigationBarItemDefaults.colors() else NavigationBarItemDefaults.colors(
-                                indicatorColor = Color.Transparent,
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                    NavigationBar(
+                        containerColor = barContainer,
+                        // A floating bar keeps clear of the gesture area itself (see the padding below).
+                        windowInsets = if (floating) WindowInsets(0) else NavigationBarDefaults.windowInsets,
+                        modifier = Modifier
+                            // Measured outside the margins, so screens keep clear of a floating bar too.
+                            .onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
+                            .then(
+                                if (floating) {
+                                    Modifier
+                                        .padding(start = FloatingBarMargin, end = FloatingBarMargin, bottom = bottomInset + FloatingBarMargin)
+                                        .clip(capsule)
+                                        .border(highlight, capsule)
+                                } else {
+                                    Modifier
+                                }
+                            )
+                            .then(barGlass)
+                            .then(
+                                if (floating) Modifier else Modifier.drawWithContent {
+                                    drawContent()
+                                    drawLine(hairline, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
+                                }
                             ),
-                        )
+                    ) {
+                        TopLevelTab.entries.forEach { tab ->
+                            val selected = tab == currentTab
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { navigator.selectTab(tab) },
+                                icon = { Icon(tab.icon(selected, style.outlinedIcons), contentDescription = null) },
+                                label = {
+                                    Text(
+                                        stringResource(tab.labelRes),
+                                        // Without a pill, the selected tab also gets a bolder label.
+                                        fontWeight = if (selected && !style.tabPill) FontWeight.Bold else null,
+                                    )
+                                },
+                                colors = if (style.tabPill) NavigationBarItemDefaults.colors() else NavigationBarItemDefaults.colors(
+                                    indicatorColor = Color.Transparent,
+                                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                                ),
+                            )
+                        }
                     }
                 }
             }

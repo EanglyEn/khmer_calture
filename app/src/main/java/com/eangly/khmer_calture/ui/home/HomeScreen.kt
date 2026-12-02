@@ -102,7 +102,12 @@ fun HomeScreen(
     val listState = rememberLazyListState()
     // The photo and banner headers are dark at the top: light status-bar icons until they scroll away.
     val headerScrolledAway by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
-    if (!headerScrolledAway && KhmerTheme.style.homeHeader != HomeHeaderLook.PLAIN) LightStatusBarIcons()
+    // The header is scrolled a little: its text would slide under the clock and status icons.
+    val headerPartlyScrolled by remember {
+        derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset > 0 }
+    }
+    val darkHeader = KhmerTheme.style.homeHeader != HomeHeaderLook.PLAIN
+    if (!headerScrolledAway && darkHeader) LightStatusBarIcons()
 
     Box(modifier.fillMaxSize()) {
         LazyColumn(
@@ -242,8 +247,13 @@ fun HomeScreen(
                 }
             }
         }
-        // Once the photo header has scrolled off, a translucent bar keeps the status bar readable.
-        StatusBarScrim(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), visible = headerScrolledAway)
+        // Over the dark photo or banner, a dark strip keeps the white status icons readable while
+        // the header text scrolls underneath; once the header is gone, a light bar takes over.
+        StatusBarScrim(Color.Black.copy(alpha = 0.75f), visible = darkHeader && headerPartlyScrolled)
+        StatusBarScrim(
+            MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+            visible = headerScrolledAway || (!darkHeader && headerPartlyScrolled),
+        )
     }
 }
 
