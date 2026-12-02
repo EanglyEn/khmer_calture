@@ -16,14 +16,13 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object ImageModule {
 
-    /**
-     * Wikimedia asks apps to identify themselves; requests with a generic User-Agent can be refused.
-     */
+    /** Identifies the app to image servers (YouTube thumbnails, Google profile photos). */
     private const val USER_AGENT = "KhmerCultureApp/1.0 (Android; educational app)"
 
     /**
      * One image loader for the whole app (Coil works best with a single instance: shared memory
-     * and disk caches). Photos are cached on disk, so ones already seen still show offline.
+     * and disk caches). Item photos are built into the app (file:///android_asset/photos/); the
+     * disk cache holds online images such as YouTube thumbnails.
      */
     @Provides
     @Singleton

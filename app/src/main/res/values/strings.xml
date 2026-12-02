@@ -214,10 +214,10 @@
     <string name="about_text">A pocket guide to Cambodian heritage: %1$d cultural treasures with real photos, in English and Khmer. Free, with no ads, accounts or tracking.</string>
     <string name="about_made_by">Made by EanglyEn · Project on GitHub</string>
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_summary">The app collects no personal information unless you choose to sign in. Without signing in, your wishlist, progress and settings stay on your phone. If you sign in with Google, your name, email address, wishlist, learned items and best quiz score are stored in your account (Google Firebase) so they can sync; you can delete the account at any time in Settings. The internet is also used to load photos from Wikimedia Commons and map tiles from OpenStreetMap. Song search sends your search words to YouTube, and songs play in YouTube\'s own player (YouTube Terms of Service and Google Privacy Policy apply).</string>
+    <string name="privacy_summary">The app collects no personal information unless you choose to sign in. Without signing in, your wishlist, progress and settings stay on your phone. If you sign in with Google, your name, email address, wishlist, learned items and best quiz score are stored in your account (Google Firebase) so they can sync; you can delete the account at any time in Settings. Photos are built into the app; the internet is used for map tiles from OpenStreetMap. Song search sends your search words to YouTube, and songs play in YouTube\'s own player (YouTube Terms of Service and Google Privacy Policy apply).</string>
     <string name="privacy_read_full">Read the full privacy policy</string>
     <string name="photo_credits_title">Photo credits</string>
-    <string name="photo_credits_note">Photos from Wikimedia Commons, used under their licences. Tap one to see its source.</string>
+    <string name="photo_credits_note">Photos from Wikimedia Commons, built into the app and used under their licences. Tap one to see its source.</string>
     <string name="libraries_title">Open-source libraries</string>
     <string name="libraries_license">All under the Apache License 2.0.</string>
     <string name="map_data_credit">Map data © OpenStreetMap contributors</string>

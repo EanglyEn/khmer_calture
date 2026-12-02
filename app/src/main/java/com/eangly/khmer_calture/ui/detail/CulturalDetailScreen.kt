@@ -149,15 +149,11 @@ fun CulturalDetailScreen(
                         onWishlistToggle = onWishlistToggle,
                     )
                 }
-                item.imageCredit?.let { credit ->
-                item { PhotoCreditLine(credit, Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) }
-            }
             item { QuickFacts(item, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) }
                 item.audioUrl?.let { audio ->
                     item {
                         AudioCard(
                             url = audio,
-                            credit = item.audioCredit,
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
                         )
                     }
@@ -296,34 +292,6 @@ private fun Hero(
                 color = Color.White.copy(alpha = 0.9f),
             )
         }
-    }
-}
-
-/** "Photo: name · licence", linking to the photo's Wikimedia Commons page (required by CC licences). */
-@Composable
-private fun PhotoCreditLine(credit: PhotoCredit, modifier: Modifier = Modifier) {
-    val uriHandler = LocalUriHandler.current
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(onClickLabel = stringResource(R.string.open_photo_source)) { uriHandler.openUri(credit.sourceUrl) }
-            .padding(vertical = 4.dp),
-    ) {
-        Icon(
-            Icons.Rounded.PhotoCamera,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(14.dp),
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(
-            stringResource(R.string.photo_credit, credit.author, credit.license),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
     }
 }
 

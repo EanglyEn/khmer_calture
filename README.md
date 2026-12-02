@@ -22,7 +22,7 @@
 
 Khmer Culture Explorer is an Android app that works as a pocket guide to the heritage of Cambodia. It brings together **43 hand-picked cultural treasures** in **10 categories**, from the stone towers of Angkor Wat to the sound of the Chapei Dang Veng. Every item has both an English and a Khmer name.
 
-Every item has a **real photo** from Wikimedia Commons. The text is built into the app and works offline; photos load from the internet and are cached, so ones you've already seen still show offline.
+Every item has a **real photo**. Photos, text and audio are all built into the app, so it works fully **offline** (only the map, song search and sign-in use the internet).
 
 ## Screenshots
 
@@ -243,8 +243,7 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 ## Roadmap
 
 - [x] Wishlist kept between app launches
-- [x] Real photos for every item (Wikimedia Commons, loaded with Coil)
-- [ ] Bundle photos for fully offline use
+- [x] Real photos for every item, built into the app for offline use
 - [x] Audio player (Kun Khmer fight music so far)
 - [ ] More free recordings for instruments, Smot and narration
 - [x] Khmer-language interface (menus, buttons, labels)
@@ -256,7 +255,9 @@ python3 tools/generate_launcher_icon.py app/src/main/res /tmp/icon-preview
 
 ## Photo credits
 
-All photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and are used under their licences. Each item's page in the app shows its photo credit and links to the source.
+All photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and are built into the app (resized to at most 960 px, WebP, in `app/src/main/assets/photos/`). They are used under their licences: the app credits every photographer, licence and source in **About & credits**, and pictures shared from the app carry the credit when the licence requires it. Resized CC BY-SA photos stay under CC BY-SA.
+
+To replace a photo, put a new `<item id>.webp` in `app/src/main/assets/photos/` and update that item's `imageCredit` in `KhmerCultureSampleData.kt`.
 
 <details>
 <summary>Show all 43 photo credits</summary>

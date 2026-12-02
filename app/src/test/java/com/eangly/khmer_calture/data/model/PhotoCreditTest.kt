@@ -4,17 +4,33 @@ import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class PhotoCreditTest {
 
     private val items = KhmerCultureSampleData.items
 
     @Test
-    fun everyItemHasAWikimediaPhoto() {
+    fun everyPhotoIsBuiltIntoTheApp() {
         items.forEach { item ->
-            assertTrue("${item.id}: ${item.imageUrl}", item.imageUrl.startsWith("https://"))
-            assertTrue("${item.id}: ${item.imageUrl}", "wikimedia.org" in item.imageUrl)
+            assertEquals(item.id, "file:///android_asset/photos/${item.id}.webp", item.imageUrl)
+            // Unit tests run from the app module folder.
+            assertTrue("missing ${item.imageUrl}", File("src/main/assets/photos/${item.id}.webp").isFile)
         }
+    }
+
+    @Test
+    fun everyBuiltInAudioFileExists() {
+        items.mapNotNull { it.audioUrl }.forEach { url ->
+            assertTrue(url, url.startsWith("file:///android_asset/"))
+            assertTrue("missing $url", File("src/main/assets/" + url.removePrefix("file:///android_asset/")).isFile)
+        }
+    }
+
+    @Test
+    fun noPhotoIsLeftWithoutAnItem() {
+        val photos = File("src/main/assets/photos").list().orEmpty().map { it.removeSuffix(".webp") }.toSet()
+        assertEquals(items.map { it.id }.toSet(), photos)
     }
 
     @Test

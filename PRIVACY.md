@@ -17,12 +17,11 @@ If you are not signed in, this information never leaves your phone. It is delete
 
 ## Internet use
 
-The app uses the internet only to download:
+The photos and the audio recording of cultural items are built into the app, so viewing them needs no internet and contacts no one.
 
-- photos of cultural items from Wikimedia Commons (`upload.wikimedia.org`), and
-- map tiles from OpenStreetMap (`tile.openstreetmap.org`) when you open the map.
+The app uses the internet only to download map tiles from OpenStreetMap (`tile.openstreetmap.org`) when you open the map, and for the optional features described below (sign-in and song search).
 
-These requests are made the same way a web browser loads a picture. As with any website, those services can see your device's IP address and the app's name; see the [Wikimedia privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy) and the [OpenStreetMap Foundation privacy policy](https://osmfoundation.org/wiki/Privacy_Policy). The app sends no other information to them.
+Map tiles are requested the same way a web browser loads a picture. As with any website, OpenStreetMap can see your device's IP address and the app's name; see the [OpenStreetMap Foundation privacy policy](https://osmfoundation.org/wiki/Privacy_Policy). The app sends no other information to it.
 
 The app has no advertising, no analytics and no tracking.
 

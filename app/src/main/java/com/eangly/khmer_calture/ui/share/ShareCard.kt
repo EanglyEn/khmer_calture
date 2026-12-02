@@ -113,6 +113,19 @@ object ShareCard {
         y += 28f
         drawText(canvas, description, textPaint(40f, 0xFFE8DED2.toInt()), textWidth, y, maxLines = 5)
 
+        // A shared picture leaves the app, so photos whose licence asks for credit (CC BY and
+        // CC BY-SA) carry it on the picture itself. Public-domain and CC0 photos need none.
+        item.imageCredit?.takeIf { it.license.startsWith("CC BY") }?.let { credit ->
+            val creditPaint = textPaint(24f, 0x99E8DED2.toInt())
+            val text = context.getString(R.string.photo_credit, credit.author, credit.license)
+            canvas.drawText(
+                android.text.TextUtils.ellipsize(text, creditPaint, WIDTH - 2 * MARGIN, android.text.TextUtils.TruncateAt.END).toString(),
+                MARGIN,
+                HEIGHT - MARGIN - 56f,
+                creditPaint,
+            )
+        }
+
         // Footer: the app's name in both languages.
         val footer = textPaint(32f, accent, bold = true)
         canvas.drawText(context.getString(R.string.share_footer), MARGIN, HEIGHT - MARGIN, footer)

@@ -34,7 +34,7 @@ object KhmerCultureSampleData {
                 longitude = 103.8670,
                 addressDetail = "Angkor Archaeological Park, Krong Siem Reap, Cambodia"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/960px-Angkor_Wat.jpg",
+            imageUrl = "file:///android_asset/photos/angkor_wat.webp",
             imageCredit = PhotoCredit(
                 author = "Bjørn Christian Tørrissen",
                 license = "CC BY-SA 4.0",
@@ -77,7 +77,7 @@ object KhmerCultureSampleData {
                 longitude = 103.8587,
                 addressDetail = "Center of Angkor Thom, Siem Reap"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG/960px-Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG",
+            imageUrl = "file:///android_asset/photos/bayon_temple.webp",
             imageCredit = PhotoCredit(
                 author = "Diego Delso",
                 license = "CC BY-SA 3.0",
@@ -118,7 +118,7 @@ object KhmerCultureSampleData {
                 longitude = 103.9631,
                 addressDetail = "25 km northeast of main Angkor group, Siem Reap"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Banteay_Srei_full2.jpg/960px-Banteay_Srei_full2.jpg",
+            imageUrl = "file:///android_asset/photos/banteay_srei.webp",
             imageCredit = PhotoCredit(
                 author = "Tsui",
                 license = "CC BY-SA 3.0",
@@ -159,7 +159,7 @@ object KhmerCultureSampleData {
                 longitude = 104.6800,
                 addressDetail = "Choam Khsant District, Preah Vihear Province"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/03_Prasat_Preah_Vihear-nX-06478.jpg/960px-03_Prasat_Preah_Vihear-nX-06478.jpg",
+            imageUrl = "file:///android_asset/photos/preah_vihear.webp",
             imageCredit = PhotoCredit(
                 author = "PsamatheM",
                 license = "CC BY-SA 4.0",
@@ -200,7 +200,7 @@ object KhmerCultureSampleData {
                 longitude = 105.0425,
                 addressDetail = "Prasat Sambour District, Kampong Thom Province"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sambor_Prei_Kuk_N16_%282%29_en_2014.jpg/960px-Sambor_Prei_Kuk_N16_%282%29_en_2014.jpg",
+            imageUrl = "file:///android_asset/photos/sambor_prei_kuk.webp",
             imageCredit = PhotoCredit(
                 author = "Pierre André",
                 license = "CC BY-SA 4.0",
@@ -242,11 +242,11 @@ object KhmerCultureSampleData {
                 latitude = 11.5625,
                 longitude = 104.9315
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/e/e8/Apsara_Cambodia12.jpg",
+            imageUrl = "file:///android_asset/photos/apsara_dance.webp",
             imageCredit = PhotoCredit(
-                author = "Apsara dancer",
-                license = "CC0",
-                sourceUrl = "https://commons.wikimedia.org/wiki/File:Apsara_Cambodia12.jpg",
+                author = "MoonsMoon",
+                license = "CC BY 4.0",
+                sourceUrl = "https://commons.wikimedia.org/wiki/File:Rabam_Apsara_Khmer_Cambodia_II.jpg",
             ),
             funFacts = listOf(
                 "Princess Norodom Buppha Devi was the most celebrated Apsara prima ballerina of Cambodia.",
@@ -280,7 +280,7 @@ object KhmerCultureSampleData {
                 longitude = 105.0211,
                 addressDetail = "Kien Svay District, Kandal Province"
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/f/f4/Cambodian_Lakhon_Khol_C.20th_Century.jpg",
+            imageUrl = "file:///android_asset/photos/lakhon_khol.webp",
             imageCredit = PhotoCredit(
                 author = "Nara1989",
                 license = "Public domain",
@@ -316,7 +316,7 @@ object KhmerCultureSampleData {
                 latitude = 13.3671,
                 longitude = 103.8448
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/7/7d/Trot_Dances.jpg",
+            imageUrl = "file:///android_asset/photos/robam_trot.webp",
             imageCredit = PhotoCredit(
                 author = "Thyreach01",
                 license = "CC BY-SA 4.0",
@@ -352,7 +352,7 @@ object KhmerCultureSampleData {
                 latitude = 12.8489,
                 longitude = 102.6093
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/2016_Phnom_Penh%2C_Tradycyjny_Kambod%C5%BCa%C5%84ski_Pokaz_Ta%C5%84ca_%28076%29.jpg/960px-2016_Phnom_Penh%2C_Tradycyjny_Kambod%C5%BCa%C5%84ski_Pokaz_Ta%C5%84ca_%28076%29.jpg",
+            imageUrl = "file:///android_asset/photos/pailin_peacock_dance.webp",
             imageCredit = PhotoCredit(
                 author = "Marcin Konsek",
                 license = "CC BY-SA 4.0",
@@ -390,7 +390,7 @@ object KhmerCultureSampleData {
                 latitude = 13.3592,
                 longitude = 103.8583
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Rama_removes_the_arrow_that_wounded_Laksmana%2C_Nang_Sbek%2C_Cambodia_-_Museu_do_Oriente_-_Lisbon%2C_Portugal_-_DSC06803.JPG/960px-Rama_removes_the_arrow_that_wounded_Laksmana%2C_Nang_Sbek%2C_Cambodia_-_Museu_do_Oriente_-_Lisbon%2C_Portugal_-_DSC06803.JPG",
+            imageUrl = "file:///android_asset/photos/sbek_thom.webp",
             imageCredit = PhotoCredit(
                 author = "Daderot",
                 license = "CC0",
@@ -430,7 +430,7 @@ object KhmerCultureSampleData {
                 latitude = 11.6667,
                 longitude = 104.9500
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Khmer_silk_weaving_golden.jpg/960px-Khmer_silk_weaving_golden.jpg",
+            imageUrl = "file:///android_asset/photos/khmer_silk_weaving.webp",
             imageCredit = PhotoCredit(
                 author = "MoonsMoon",
                 license = "CC BY 4.0",
@@ -471,7 +471,7 @@ object KhmerCultureSampleData {
                 latitude = 11.8211,
                 longitude = 104.7533
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/5/57/Download~2_Apsara_motif_silver_Khmer_Cambodian_kbach.jpg",
+            imageUrl = "file:///android_asset/photos/khmer_silverware.webp",
             imageCredit = PhotoCredit(
                 author = "MoonsMoon",
                 license = "CC BY 4.0",
@@ -512,7 +512,7 @@ object KhmerCultureSampleData {
                 latitude = 12.2500,
                 longitude = 104.6667
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Cambodian_pottery_on_cow_cart.JPG/960px-Cambodian_pottery_on_cow_cart.JPG",
+            imageUrl = "file:///android_asset/photos/terracotta_pottery.webp",
             imageCredit = PhotoCredit(
                 author = "Kiensvay",
                 license = "CC BY-SA 3.0",
@@ -555,7 +555,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5658,
                 longitude = 104.9288
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/4/44/Emile-gsell-femme-cambodgienne-1_6de777ed4c5f4948fc8924edc23620f8.webp",
+            imageUrl = "file:///android_asset/photos/sampot_chang_kben.webp",
             imageCredit = PhotoCredit(
                 author = "Emile Gsell",
                 license = "Public domain",
@@ -590,7 +590,7 @@ object KhmerCultureSampleData {
                 latitude = 10.9833,
                 longitude = 104.7833
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Krama_-_%E3%81%8A%E5%9C%9F%E7%94%A3%E3%81%AB%E8%B2%B7%E3%81%A3%E3%81%9F%E3%82%AF%E3%83%AD%E3%83%9E%E3%83%BC%EF%BC%88%E3%83%9E%E3%83%95%E3%83%A9%E3%83%BC%EF%BC%89.jpg/960px-Krama_-_%E3%81%8A%E5%9C%9F%E7%94%A3%E3%81%AB%E8%B2%B7%E3%81%A3%E3%81%9F%E3%82%AF%E3%83%AD%E3%83%9E%E3%83%BC%EF%BC%88%E3%83%9E%E3%83%95%E3%83%A9%E3%83%BC%EF%BC%89.jpg",
+            imageUrl = "file:///android_asset/photos/khmer_krama.webp",
             imageCredit = PhotoCredit(
                 author = "Ik T",
                 license = "CC BY 2.0",
@@ -625,7 +625,7 @@ object KhmerCultureSampleData {
                 latitude = 12.0000,
                 longitude = 105.4500
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Woman%27s_hip_wrapper_from_Cambodia%2C_Honolulu_Museum_of_Art_11104.1.JPG/960px-Woman%27s_hip_wrapper_from_Cambodia%2C_Honolulu_Museum_of_Art_11104.1.JPG",
+            imageUrl = "file:///android_asset/photos/sampot_hol.webp",
             imageCredit = PhotoCredit(
                 author = "Hiart",
                 license = "CC0",
@@ -659,7 +659,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5625,
                 longitude = 104.9315
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/6/66/Traditional_clothes_Cambodian_queen_Phnom_Penh.jpg",
+            imageUrl = "file:///android_asset/photos/royal_ceremonial_attire.webp",
             imageCredit = PhotoCredit(
                 author = "dalbera",
                 license = "CC BY 2.0",
@@ -695,7 +695,7 @@ object KhmerCultureSampleData {
                 latitude = 13.4125,
                 longitude = 103.8670
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/d/d2/Khmer_New_Year_Sand_Hill_Ceremony.jpg",
+            imageUrl = "file:///android_asset/photos/khmer_new_year.webp",
             imageCredit = PhotoCredit(
                 author = "Dethsovann002",
                 license = "CC BY-SA 4.0",
@@ -735,7 +735,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5583,
                 longitude = 104.9311
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Pchum_Ben_Day_-_Bay_Ben.jpg/960px-Pchum_Ben_Day_-_Bay_Ben.jpg",
+            imageUrl = "file:///android_asset/photos/pchum_ben.webp",
             imageCredit = PhotoCredit(
                 author = "Wikikh1",
                 license = "Public domain",
@@ -775,7 +775,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5683,
                 longitude = 104.9350
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Water_festival_in_Phnom_Penh_16.jpg/960px-Water_festival_in_Phnom_Penh_16.jpg",
+            imageUrl = "file:///android_asset/photos/water_festival.webp",
             imageCredit = PhotoCredit(
                 author = "Codas",
                 license = "CC BY-SA 4.0",
@@ -815,7 +815,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5647,
                 longitude = 104.9292
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/26630682203_86a6494b44_o_-_Copy.jpg/960px-26630682203_86a6494b44_o_-_Copy.jpg",
+            imageUrl = "file:///android_asset/photos/royal_ploughing_ceremony.webp",
             imageCredit = PhotoCredit(
                 author = "United States Embassy Phnom Penh, Cambodia photo by Un Yarat",
                 license = "Public domain",
@@ -856,7 +856,7 @@ object KhmerCultureSampleData {
                 latitude = 13.3611,
                 longitude = 103.8597
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fish_Amok_with_Rice.jpg/960px-Fish_Amok_with_Rice.jpg",
+            imageUrl = "file:///android_asset/photos/fish_amok.webp",
             imageCredit = PhotoCredit(
                 author = "sharonang",
                 license = "CC0",
@@ -903,7 +903,7 @@ object KhmerCultureSampleData {
                 latitude = 12.7111,
                 longitude = 104.8889
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Samlor_Korko_Khmer_at_Peace_Cafe.jpg/960px-Samlor_Korko_Khmer_at_Peace_Cafe.jpg",
+            imageUrl = "file:///android_asset/photos/samlor_korko.webp",
             imageCredit = PhotoCredit(
                 author = "Mx. Granger",
                 license = "CC0",
@@ -949,7 +949,7 @@ object KhmerCultureSampleData {
                 latitude = 13.4333,
                 longitude = 103.9500
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Num_Banh_Chok.jpg/960px-Num_Banh_Chok.jpg",
+            imageUrl = "file:///android_asset/photos/nom_banh_chok.webp",
             imageCredit = PhotoCredit(
                 author = "Thomas Wanhoff from Siem Reap, Cambodia",
                 license = "CC BY-SA 2.0",
@@ -995,7 +995,7 @@ object KhmerCultureSampleData {
                 latitude = 10.6167,
                 longitude = 104.1833
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/d/dd/Cambodian_Lok_Lak.jpg",
+            imageUrl = "file:///android_asset/photos/beef_lok_lak.webp",
             imageCredit = PhotoCredit(
                 author = "Stefan Fussan",
                 license = "CC BY-SA 3.0",
@@ -1041,7 +1041,7 @@ object KhmerCultureSampleData {
                 latitude = 12.4833,
                 longitude = 106.0167
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Roadside_kralan_vendor%2C_Siem_Reap_Province%2C_2018_%2801%29.jpg/960px-Roadside_kralan_vendor%2C_Siem_Reap_Province%2C_2018_%2801%29.jpg",
+            imageUrl = "file:///android_asset/photos/kralan.webp",
             imageCredit = PhotoCredit(
                 author = "Bahnfrend",
                 license = "CC BY-SA 4.0",
@@ -1090,7 +1090,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5667,
                 longitude = 104.9283
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/4/49/Roneat_Ek.jpg",
+            imageUrl = "file:///android_asset/photos/roneat_ek.webp",
             imageCredit = PhotoCredit(
                 author = "Emile Gsell",
                 license = "Public domain",
@@ -1125,7 +1125,7 @@ object KhmerCultureSampleData {
                 latitude = 11.4500,
                 longitude = 104.5167
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Cambodian_musician_playing_Chapey%2C_1880.jpg/960px-Cambodian_musician_playing_Chapey%2C_1880.jpg",
+            imageUrl = "file:///android_asset/photos/chapei_dang_veng.webp",
             imageCredit = PhotoCredit(
                 author = "Émile Gsell (1838-1879)",
                 license = "Public domain",
@@ -1160,7 +1160,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5600,
                 longitude = 104.9250
             ),
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/6/6e/Emile_gsell_cambodian_woman.jpg",
+            imageUrl = "file:///android_asset/photos/tro_khmer.webp",
             imageCredit = PhotoCredit(
                 author = "Emile Gsell",
                 license = "Public domain",
@@ -1195,7 +1195,7 @@ object KhmerCultureSampleData {
                 latitude = 13.3622,
                 longitude = 103.8590
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Krapeu_%28Sounds_of_Angkor%29.jpg/960px-Krapeu_%28Sounds_of_Angkor%29.jpg",
+            imageUrl = "file:///android_asset/photos/kraapeu.webp",
             imageCredit = PhotoCredit(
                 author = "Turaids",
                 license = "CC BY-SA 4.0",
@@ -1230,7 +1230,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5658,
                 longitude = 104.9288
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Ching_%28musical_instrument%29.jpg/960px-Ching_%28musical_instrument%29.jpg",
+            imageUrl = "file:///android_asset/photos/chhing.webp",
             imageCredit = PhotoCredit(
                 author = "Paul_012",
                 license = "CC BY-SA 3.0",
@@ -1265,7 +1265,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5625,
                 longitude = 104.9315
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Skor_thom_%28Sounds_of_Angkor%29.jpg/960px-Skor_thom_%28Sounds_of_Angkor%29.jpg",
+            imageUrl = "file:///android_asset/photos/skor_thom.webp",
             imageCredit = PhotoCredit(
                 author = "Turaids",
                 license = "CC BY-SA 4.0",
@@ -1303,7 +1303,7 @@ object KhmerCultureSampleData {
                 longitude = 104.5388,
                 addressDetail = "Koh Ker archaeological site, Preah Vihear province"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Koh_Ker%2C_Prasat_Thom_%286225843693%29.jpg/960px-Koh_Ker%2C_Prasat_Thom_%286225843693%29.jpg",
+            imageUrl = "file:///android_asset/photos/koh_ker.webp",
             imageCredit = PhotoCredit(
                 author = "Arian Zwegers",
                 license = "CC BY 2.0",
@@ -1345,7 +1345,7 @@ object KhmerCultureSampleData {
                 longitude = 103.8890,
                 addressDetail = "East of Angkor Thom, Angkor Archaeological Park"
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Tree_roots_and_temple%2C_Ta_Prohm%2C_Angkor%2C_Cambodia.jpg/960px-Tree_roots_and_temple%2C_Ta_Prohm%2C_Angkor%2C_Cambodia.jpg",
+            imageUrl = "file:///android_asset/photos/ta_prohm.webp",
             imageCredit = PhotoCredit(
                 author = "David Sim",
                 license = "CC BY 2.0",
@@ -1382,7 +1382,7 @@ object KhmerCultureSampleData {
             shortDescription = "Cambodia's ancient battlefield martial art, using elbows, knees, staffs and the krama.",
             description = "Kun Lbokator is a complete Khmer martial art: strikes with the hands, elbows, knees and feet, throws and locks, and weapons such as staffs, short sticks and the krama scarf. Fighters similar to its practitioners appear on the bas-reliefs of Angkor's temples. The art almost disappeared during the Khmer Rouge years, when many masters were killed, and was revived from the 2000s by surviving teachers. Students wear a krama around the waist whose colour shows their level.",
             historicalEra = "Angkorian roots, revived in the 21st Century",
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Bokator_1920_%28MMA%29.jpg/960px-Bokator_1920_%28MMA%29.jpg",
+            imageUrl = "file:///android_asset/photos/kun_lbokator.webp",
             imageCredit = PhotoCredit(
                 author = "Labokatorkh",
                 license = "Public domain",
@@ -1423,14 +1423,14 @@ object KhmerCultureSampleData {
                 latitude = 11.5564,
                 longitude = 104.9282
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg/960px-Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg",
+            imageUrl = "file:///android_asset/photos/kun_khmer.webp",
             imageCredit = PhotoCredit(
                 author = "Ian Taylor",
                 license = "CC BY 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg",
             ),
             // The band music that accompanies a fight: sralai, drums and chhing.
-            audioUrl = "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f5/Kun_Khmer_fight_music.wav/Kun_Khmer_fight_music.wav.mp3",
+            audioUrl = "file:///android_asset/audio/kun_khmer_fight_music.mp3",
             audioCredit = PhotoCredit(
                 author = "Kke802",
                 license = "CC0",
@@ -1463,7 +1463,7 @@ object KhmerCultureSampleData {
             shortDescription = "The Khmer New Year tug of war, an old rice-farming ritual for rain and a good harvest.",
             description = "Teanh Prot is a tug of war played in villages and pagodas, especially at Khmer New Year. Two teams, often men against women, pull a thick rope while the crowd sings and drums. More than a game, it began as a ritual in rice-farming communities to call for rain and bring a good harvest, and it brings neighbours together. The same image of a cosmic tug appears in stone at Angkor, where gods and demons pull the serpent Vasuki to churn the Ocean of Milk, as in this photo from Preah Khan.",
             historicalEra = "Ancient rice-farming ritual, still played every Khmer New Year",
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/7/7a/Asura_West_Causeway_Preah_Khan_Angkor1012.jpg",
+            imageUrl = "file:///android_asset/photos/teanh_prot.webp",
             imageCredit = PhotoCredit(
                 author = "Michael Gunther",
                 license = "CC BY-SA 4.0",
@@ -1504,7 +1504,7 @@ object KhmerCultureSampleData {
                 latitude = 10.9963,
                 longitude = 104.9897
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Ancient_Khmer_script.jpg/960px-Ancient_Khmer_script.jpg",
+            imageUrl = "file:///android_asset/photos/khmer_script.webp",
             imageCredit = PhotoCredit(
                 author = "Petr Ruzicka",
                 license = "CC BY 2.0",
@@ -1542,7 +1542,7 @@ object KhmerCultureSampleData {
                 latitude = 11.5617,
                 longitude = 104.9310
             ),
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Silver_pagoda%2C_Phnom_Penh_Fresques_du_Ramayana.jpg/960px-Silver_pagoda%2C_Phnom_Penh_Fresques_du_Ramayana.jpg",
+            imageUrl = "file:///android_asset/photos/reamker.webp",
             imageCredit = PhotoCredit(
                 author = "Pierre André",
                 license = "CC BY-SA 4.0",
@@ -1576,7 +1576,7 @@ object KhmerCultureSampleData {
             shortDescription = "The Khmer greeting: palms pressed together like a lotus bud, held higher to show more respect.",
             description = "Instead of shaking hands, Cambodians greet each other with the sampeah: palms pressed together, fingers pointing up like a lotus bud, with a slight bow. The higher the hands are held, the more respect is shown. It is also used to say thank you, sorry and goodbye. Returning a sampeah is polite, and children learn early which level to use for friends, elders, parents and teachers, and monks.",
             historicalEra = "Ancient Khmer custom, used every day",
-            imageUrl = "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sampeah.jpg",
+            imageUrl = "file:///android_asset/photos/sampeah.webp",
             imageCredit = PhotoCredit(
                 author = "n ole",
                 license = "CC BY 2.0",
@@ -1610,7 +1610,7 @@ object KhmerCultureSampleData {
             shortDescription = "A day of processions, blessings and outfit changes, ending with family tying red threads on the couple's wrists.",
             description = "A traditional Khmer wedding is a series of ceremonies, once spread over three days and now often held in one or two. It begins with the groom's procession bringing trays of fruit and gifts to the bride's home. Monks give blessings, and in a symbolic hair-cutting ceremony the couple are prepared for their new life. Candles are passed around them seven times, and in the knot-tying ceremony relatives tie red threads around their wrists with wishes for happiness. The bride and groom change into many silk outfits during the day, each one tied to a ceremony.",
             historicalEra = "Ancient Khmer tradition, still followed today",
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Traditional_Khmer_wedding_dress.jpg/960px-Traditional_Khmer_wedding_dress.jpg",
+            imageUrl = "file:///android_asset/photos/khmer_wedding.webp",
             imageCredit = PhotoCredit(
                 author = "Ttee9898",
                 license = "CC0",
@@ -1645,7 +1645,7 @@ object KhmerCultureSampleData {
             shortDescription = "Small shrines where Cambodians offer incense, fruit and water to the guardian spirits of the land.",
             description = "Long before Hinduism and Buddhism arrived, Khmer villagers honoured Neak Ta, the guardian spirits of a place: a village, a field, a mountain or a great tree. Their shrines, often small houses on a pillar, stand outside homes, shops, pagodas and offices. People bring incense, fruit, rice and water, ask for protection and luck, and tell the spirit about big family events. These beliefs live comfortably side by side with Buddhism.",
             historicalEra = "Pre-Angkorian animist beliefs, still alive today",
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/The_spirit_house.jpg/960px-The_spirit_house.jpg",
+            imageUrl = "file:///android_asset/photos/neak_ta.webp",
             imageCredit = PhotoCredit(
                 author = "SOPHEAP92",
                 license = "CC BY-SA 4.0",
@@ -1679,7 +1679,7 @@ object KhmerCultureSampleData {
             shortDescription = "Saffron robes, morning alms rounds and the village pagoda at the centre of Khmer life.",
             description = "Theravada Buddhism has been the main religion of Cambodia since the end of the Angkor period, and it is the state religion today. Every village has its pagoda (wat), which is a place of worship, a school, a community hall and a home for monks. Each morning monks walk barefoot through the streets to receive food from families. Many young men become monks or novices for a time, to learn, to make merit for their parents and to gain a good education.",
             historicalEra = "Theravada Buddhism since the 13th–14th Century",
-            imageUrl = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Monks_in_Cambodia.jpg/960px-Monks_in_Cambodia.jpg",
+            imageUrl = "file:///android_asset/photos/monks_pagoda.webp",
             imageCredit = PhotoCredit(
                 author = "Mark J. Sebastian",
                 license = "CC BY-SA 2.0",

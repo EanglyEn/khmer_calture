@@ -20,7 +20,7 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.language.localTitle
 
 /**
- * The item's real photo. While it loads, or if it can't (e.g. offline and not cached yet), the
+ * The item's real photo (built into the app). While it loads, or if it can't, the
  * category's colour artwork shows instead, so there's never an empty grey box.
  * [content] draws on top of the photo (titles, scrims, buttons).
  */

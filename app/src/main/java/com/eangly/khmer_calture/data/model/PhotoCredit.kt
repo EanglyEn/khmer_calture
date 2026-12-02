@@ -10,6 +10,6 @@ import kotlinx.serialization.Serializable
 data class PhotoCredit(
     val author: String,
     val license: String,
-    /** The photo's Wikimedia Commons page, with full licence details. */
+    /** The photo's Wikimedia Commons page (where it came from), with full licence details. */
     val sourceUrl: String,
 )

@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -43,11 +44,12 @@ import com.eangly.khmer_calture.ui.components.cardColor
 private enum class PlayerState { IDLE, LOADING, PLAYING, PAUSED, ERROR }
 
 /**
- * Plays an item's recording, streamed from Wikimedia Commons, with its credit (required by the
- * licence, and a courtesy for public-domain and CC0 recordings). Stops when the page closes.
+ * Plays an item's recording. Recordings are packaged inside the app (file:///android_asset/...),
+ * so they play without internet; other URLs are streamed. Stops when the page closes.
  */
 @Composable
-fun AudioCard(url: String, credit: PhotoCredit?, modifier: Modifier = Modifier) {
+fun AudioCard(url: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
     var state by remember(url) { mutableStateOf(PlayerState.IDLE) }
     val player = remember(url) { MediaPlayer() }
     DisposableEffect(player) {
@@ -75,7 +77,13 @@ fun AudioCard(url: String, credit: PhotoCredit?, modifier: Modifier = Modifier) 
                 state = PlayerState.LOADING
                 try {
                     player.reset()
-                    player.setDataSource(url)
+                    if (url.startsWith(ASSET_PREFIX)) {
+                        context.assets.openFd(url.removePrefix(ASSET_PREFIX)).use { file ->
+                            player.setDataSource(file.fileDescriptor, file.startOffset, file.length)
+                        }
+                    } else {
+                        player.setDataSource(url)
+                    }
                     player.prepareAsync()
                 } catch (_: Exception) {
                     state = PlayerState.ERROR
@@ -139,17 +147,9 @@ fun AudioCard(url: String, credit: PhotoCredit?, modifier: Modifier = Modifier) 
                     style = MaterialTheme.typography.bodySmall,
                     color = if (state == PlayerState.ERROR) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (credit != null) {
-                    Text(
-                        stringResource(R.string.audio_credit, credit.author, credit.license),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.clickable(onClickLabel = stringResource(R.string.open_photo_source)) {
-                            uriHandler.openUri(credit.sourceUrl)
-                        },
-                    )
-                }
             }
         }
     }
 }
+
+private const val ASSET_PREFIX = "file:///android_asset/"

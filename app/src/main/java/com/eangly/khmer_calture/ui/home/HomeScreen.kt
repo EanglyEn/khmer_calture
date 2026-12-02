@@ -373,18 +373,7 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                         )
                     }
                 }
-                // Photo credit, only when the photo is shown (required by its licence).
-                hero?.imageCredit?.takeIf { look == HomeHeaderLook.PHOTO }?.let { credit ->
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        stringResource(R.string.photo_credit, credit.author, credit.license),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.7f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = 4.dp, end = 12.dp),
-                    )
-                }
+                // Photo credits are listed in About & credits, not on the photo itself.
             }
         }
     }
