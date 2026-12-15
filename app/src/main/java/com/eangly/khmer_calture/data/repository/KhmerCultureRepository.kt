@@ -6,6 +6,12 @@ import kotlinx.coroutines.flow.Flow
 
 interface KhmerCultureRepository {
     /**
+     * Loads the items if they aren't loaded yet. Returns false when they couldn't be loaded
+     * (e.g. the API can't be reached); call again to retry.
+     */
+    suspend fun load(): Boolean
+
+    /**
      * Retrieves all Khmer cultural items.
      */
     fun getAllItems(): Flow<List<CulturalItem>>

@@ -67,8 +67,13 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // The Khmer Culture API (khmer_calture_backend) on this computer, as the emulator sees
+            // it. On a real phone, use the computer's Wi-Fi address, e.g. http://192.168.1.20:8080.
+            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080\"")
         }
         release {
+            // No API yet: release builds use only the built-in items.
+            buildConfigField("String", "API_BASE_URL", "\"\"")
             signingConfig = signingConfigs.findByName("release")
             optimization {
                 enable = true

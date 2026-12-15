@@ -59,7 +59,7 @@ class QuizGeneratorTest {
     @Test
     fun playingThroughCountsRightAnswers_andSavesTheBestScore() = runTest {
         val progress: ProgressRepository = FakeProgressRepository()
-        val viewModel = QuizViewModel(OfflineKhmerCultureRepository(), progress)
+        val viewModel = QuizViewModel(OfflineKhmerCultureRepository(KhmerCultureSampleData.items), progress)
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Answer every question correctly except the first.
@@ -78,7 +78,7 @@ class QuizGeneratorTest {
 
     @Test
     fun answeringTwice_onlyCountsTheFirstAnswer() = runTest {
-        val viewModel = QuizViewModel(OfflineKhmerCultureRepository(), FakeProgressRepository())
+        val viewModel = QuizViewModel(OfflineKhmerCultureRepository(KhmerCultureSampleData.items), FakeProgressRepository())
         testDispatcher.scheduler.advanceUntilIdle()
         val q = viewModel.uiState.value.questions.first()
 

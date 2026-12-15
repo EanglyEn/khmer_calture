@@ -19,7 +19,18 @@ import androidx.work.WorkerParameters
 import com.eangly.khmer_calture.MainActivity
 import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.repository.FestivalDates
-import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
+import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
+
+/** Lets the worker, which WorkManager creates, reach the app's item repository. */
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface ReminderEntryPoint {
+    fun cultureRepository(): KhmerCultureRepository
+}
 
 /** Shows one festival reminder: "Pchum Ben starts in 3 days". Tapping it opens that festival's page. */
 class FestivalReminderWorker(
@@ -29,7 +40,12 @@ class FestivalReminderWorker(
 
     override suspend fun doWork(): Result {
         val itemId = inputData.getString(KEY_ITEM_ID) ?: return Result.failure()
-        val item = KhmerCultureSampleData.items.firstOrNull { it.id == itemId } ?: return Result.failure()
+        // Items come from the API: if it can't be reached now, WorkManager tries again later.
+        val repository = EntryPointAccessors
+            .fromApplication(applicationContext, ReminderEntryPoint::class.java)
+            .cultureRepository()
+        if (!repository.load()) return Result.retry()
+        val item = repository.getItemById(itemId) ?: return Result.failure()
 
         // Notifications may have been turned off for the app since the reminder was scheduled.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

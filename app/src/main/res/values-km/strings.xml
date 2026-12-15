@@ -47,6 +47,8 @@
     <string name="account_delete_failed">គណនីមិនត្រូវបានលុបទេ។ សូមព្យាយាមម្តងទៀត។</string>
     <string name="sign_in_failed">មិនអាចចូលដោយប្រើ Google បានទេ។ សូមព្យាយាមម្តងទៀត។</string>
     <string name="account_error">មានបញ្ហាកើតឡើង។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="items_load_error">មិនអាចផ្ទុកមាតិកាបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="items_retry">ព្យាយាមម្តងទៀត</string>
     <string name="cancel">បោះបង់</string>
     <string name="language">ភាសា</string>
     <string name="language_system">តាមប្រព័ន្ធ</string>

@@ -4,20 +4,16 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
- * Serves the built-in sample data. Hilt keeps a single instance for the whole app
- * (see [com.eangly.khmer_calture.di.RepositoryModule]).
+ * Serves a fixed list of items from memory: the items [ApiKhmerCultureRepository] loaded, or
+ * test data in unit tests.
  */
-@Singleton
 class OfflineKhmerCultureRepository(
     private val initialItems: List<CulturalItem>,
 ) : KhmerCultureRepository {
 
-    @Inject
-    constructor() : this(KhmerCultureSampleData.items)
+    override suspend fun load(): Boolean = true
 
     override fun getAllItems(): Flow<List<CulturalItem>> = flow {
         emit(initialItems)

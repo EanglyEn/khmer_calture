@@ -1,6 +1,7 @@
 package com.eangly.khmer_calture.ui.explorer
 
 import com.eangly.khmer_calture.data.model.CultureCategory
+import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,7 +28,7 @@ class CultureExplorerViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        repository = OfflineKhmerCultureRepository()
+        repository = OfflineKhmerCultureRepository(KhmerCultureSampleData.items)
         viewModel = CultureExplorerViewModel(repository, initialCategory = null, initialQuery = "")
     }
 

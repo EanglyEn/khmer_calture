@@ -17,7 +17,7 @@ class KhmerCultureRepositoryTest {
 
     @Before
     fun setUp() {
-        repository = OfflineKhmerCultureRepository()
+        repository = OfflineKhmerCultureRepository(KhmerCultureSampleData.items)
     }
 
     @Test

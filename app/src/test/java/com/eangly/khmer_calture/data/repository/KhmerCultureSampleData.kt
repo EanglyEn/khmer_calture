@@ -6,6 +6,10 @@ import com.eangly.khmer_calture.data.model.CulturalLocation
 import com.eangly.khmer_calture.data.model.PhotoCredit
 import com.eangly.khmer_calture.data.model.CultureCategory
 
+/**
+ * Test data only: the app itself loads its items from the Khmer Culture API. This is the content
+ * the API started with (its culture-items.json), kept here so unit tests have real items.
+ */
 object KhmerCultureSampleData {
 
     /** Every item, with its Khmer texts ([KhmerTranslations]) and details ([KhmerDetailTranslations]) attached. */

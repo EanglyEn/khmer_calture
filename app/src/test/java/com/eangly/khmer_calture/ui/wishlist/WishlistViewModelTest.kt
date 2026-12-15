@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.wishlist
 
+import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
 import com.eangly.khmer_calture.testing.FakeWishlistRepository
 import kotlinx.coroutines.Dispatchers
@@ -28,7 +29,7 @@ class WishlistViewModelTest {
     @Test
     fun showsOnlyWishlistItems_sortedByTitle() = runTest {
         val wishlist = FakeWishlistRepository(initial = setOf("fish_amok", "angkor_wat"))
-        val viewModel = WishlistViewModel(OfflineKhmerCultureRepository(), wishlist)
+        val viewModel = WishlistViewModel(OfflineKhmerCultureRepository(KhmerCultureSampleData.items), wishlist)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(listOf("angkor_wat", "fish_amok"), viewModel.uiState.value.items.map { it.id })
@@ -37,7 +38,7 @@ class WishlistViewModelTest {
     @Test
     fun remove_takesItemOffTheList() = runTest {
         val wishlist = FakeWishlistRepository(initial = setOf("angkor_wat"))
-        val viewModel = WishlistViewModel(OfflineKhmerCultureRepository(), wishlist)
+        val viewModel = WishlistViewModel(OfflineKhmerCultureRepository(KhmerCultureSampleData.items), wishlist)
         testDispatcher.scheduler.advanceUntilIdle()
 
         viewModel.remove("angkor_wat")

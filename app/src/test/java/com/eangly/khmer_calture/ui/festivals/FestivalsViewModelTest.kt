@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.festivals
 
+import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
 import com.eangly.khmer_calture.testing.FixedCurrentDate
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +27,7 @@ class FestivalsViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        repository = OfflineKhmerCultureRepository()
+        repository = OfflineKhmerCultureRepository(KhmerCultureSampleData.items)
         // Pretend it is March, so April's Khmer New Year is the next festival.
         viewModel = FestivalsViewModel(repository, FixedCurrentDate(month = 3))
     }

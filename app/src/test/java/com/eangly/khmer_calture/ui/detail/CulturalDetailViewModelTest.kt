@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.detail
 
+import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import com.eangly.khmer_calture.data.repository.OfflineKhmerCultureRepository
 import com.eangly.khmer_calture.testing.FakeProgressRepository
 import com.eangly.khmer_calture.testing.FakeRecentlyViewedRepository
@@ -22,7 +23,7 @@ import org.junit.Test
 class CulturalDetailViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
-    private val repository = OfflineKhmerCultureRepository()
+    private val repository = OfflineKhmerCultureRepository(KhmerCultureSampleData.items)
     private lateinit var wishlist: FakeWishlistRepository
     private val recent = FakeRecentlyViewedRepository()
     private val progress = FakeProgressRepository()

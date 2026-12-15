@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eangly.khmer_calture.ui.AppThemeViewModel
+import com.eangly.khmer_calture.ui.ItemsGate
 import com.eangly.khmer_calture.ui.KhmerCultureApp
 import com.eangly.khmer_calture.ui.theme.KhmerCultureTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -58,10 +59,13 @@ class MainActivity : AppCompatActivity() {
                     LocalDensity provides Density(density.density, density.fontScale * look.textSize.scale),
                 ) {
                     KhmerCultureTheme(colorTheme = look.colorTheme, style = look.style, darkTheme = dark) {
-                        KhmerCultureApp(
-                            itemToOpen = itemToOpen,
-                            onItemOpened = { itemToOpen = null },
-                        )
+                        // The items come from the API: wait for them before showing any screen.
+                        ItemsGate {
+                            KhmerCultureApp(
+                                itemToOpen = itemToOpen,
+                                onItemOpened = { itemToOpen = null },
+                            )
+                        }
                     }
                 }
                 // The app paints its own full-screen background from here on, so the window's
