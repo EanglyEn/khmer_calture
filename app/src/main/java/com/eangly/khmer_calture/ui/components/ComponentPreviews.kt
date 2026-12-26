@@ -1,5 +1,6 @@
 package com.eangly.khmer_calture.ui.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,19 +14,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.ui.preview.PreviewData
 import com.eangly.khmer_calture.ui.preview.PreviewSurface
-import com.eangly.khmer_calture.ui.preview.ThemePreviews
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun AppLogoPreview() = PreviewSurface {
     Box(Modifier.padding(Spacing.XL)) { AppLogo(size = 96.dp) }
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun SectionHeaderPreview() = PreviewSurface {
     SectionHeader(
@@ -37,7 +40,8 @@ private fun SectionHeaderPreview() = PreviewSurface {
     )
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun EmptyStatePreview() = PreviewSurface {
     EmptyState(
@@ -49,7 +53,8 @@ private fun EmptyStatePreview() = PreviewSurface {
     )
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun CategoryArtworkPreview() = PreviewSurface {
     Row(Modifier.padding(Spacing.XL), horizontalArrangement = Arrangement.spacedBy(Spacing.L)) {
@@ -59,7 +64,8 @@ private fun CategoryArtworkPreview() = PreviewSurface {
     }
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun ItemRowPreview() = PreviewSurface {
     Column(Modifier.padding(Spacing.XL), verticalArrangement = Arrangement.spacedBy(Spacing.L)) {
@@ -68,7 +74,8 @@ private fun ItemRowPreview() = PreviewSurface {
     }
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun FeaturedCardPreview() = PreviewSurface {
     FeaturedCard(
@@ -78,7 +85,8 @@ private fun FeaturedCardPreview() = PreviewSurface {
     )
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun CompactItemCardPreview() = PreviewSurface {
     Row(Modifier.padding(Spacing.XL), horizontalArrangement = Arrangement.spacedBy(Spacing.L)) {
@@ -86,13 +94,15 @@ private fun CompactItemCardPreview() = PreviewSurface {
     }
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun ScreenTopBarPreview() = PreviewSurface {
     ScreenTopBar(title = "Phrasebook", subtitle = "សៀវភៅឃ្លា", onBack = {})
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun SkeletonPreview() = PreviewSurface {
     SkeletonPulse(Modifier.padding(Spacing.XL)) {
@@ -104,7 +114,8 @@ private fun SkeletonPreview() = PreviewSurface {
     }
 }
 
-@ThemePreviews
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun KhmerBackgroundPreview() = PreviewSurface {
     Box(Modifier.size(width = 320.dp, height = 480.dp)) { KhmerBackground() }

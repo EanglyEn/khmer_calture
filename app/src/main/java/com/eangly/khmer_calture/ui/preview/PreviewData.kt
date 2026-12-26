@@ -1,19 +1,13 @@
 package com.eangly.khmer_calture.ui.preview
 
-import android.content.res.Configuration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
 import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CulturalLocation
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.ui.theme.KhmerCultureTheme
-
-@Preview(name = "Light", showBackground = true)
-@Preview(name = "Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
-annotation class ThemePreviews
 
 @Composable
 fun PreviewSurface(content: @Composable () -> Unit) {
@@ -48,6 +42,21 @@ object PreviewData {
         ),
     )
 
+    val festival = item.copy(
+        id = "khmer_new_year",
+        title = "Khmer New Year",
+        khmerTitle = "ចូលឆ្នាំខ្មែរ",
+        category = CultureCategory.FESTIVALS,
+        shortDescription = "Three days of celebration in mid-April that mark the end of the harvest.",
+        imageUrl = "file:///android_asset/photos/khmer_new_year.webp",
+        location = null,
+        funFacts = listOf("People splash water and powder on each other for good luck."),
+        details = CategoryDetails.Festivals(
+            seasonOrDate = "April 13–16",
+            durationDays = 3,
+        ),
+    )
+
     val items = listOf(
         item,
         item.copy(
@@ -63,5 +72,6 @@ object PreviewData {
                 costumeDetails = "Silk and gold headdress",
             ),
         ),
+        festival,
     )
 }
