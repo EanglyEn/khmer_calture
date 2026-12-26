@@ -51,6 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.ui.components.startActivitySafely
 import coil.compose.AsyncImage
 import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.music.Song
@@ -60,10 +61,6 @@ import com.eangly.khmer_calture.ui.components.bottomListPadding
 import com.eangly.khmer_calture.ui.components.cardBorder
 import com.eangly.khmer_calture.ui.components.cardColor
 
-/**
- * Khmer songs: search YouTube by title or artist (or tap a suggestion), then play inside the app
- * in YouTube's own player, with the results underneath to pick the next song.
- */
 @Composable
 fun SongsScreen(
     uiState: SongsUiState,
@@ -163,7 +160,6 @@ fun SongsScreen(
                     )
                 }
                 item {
-                    // YouTube's terms ask apps to make clear where the content comes from.
                     Text(
                         stringResource(R.string.songs_from_youtube),
                         style = MaterialTheme.typography.labelSmall,
@@ -200,10 +196,10 @@ private fun NowPlaying(song: Song, onClose: () -> Unit) {
                 )
             }
             TextButton(onClick = {
-                context.startActivity(
+                context.startActivitySafely(
                     Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=${song.videoId}"))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
+                    )
             }) {
                 Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))

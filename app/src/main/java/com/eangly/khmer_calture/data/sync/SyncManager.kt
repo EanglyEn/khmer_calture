@@ -20,15 +20,6 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Keeps the wishlist, learned items and best quiz score in step between this phone and the
- * signed-in account. Nothing happens while signed out.
- *
- * - First sign-in on a phone: phone and account are combined, so nothing is lost on either side.
- * - Later starts: the account copy is used, unless this phone has changes that never reached it
- *   (e.g. made offline); then this phone's copy is sent up.
- * - While running: changes here are sent up; changes from another phone are applied here.
- */
 @Singleton
 class SyncManager @Inject constructor(
     private val auth: AuthRepository,
@@ -43,23 +34,18 @@ class SyncManager @Inject constructor(
         progress.bestQuizScore,
     ) { w, l, b -> UserData(w, l, b) }
 
-    /** Starts following the signed-in user for as long as [scope] lives. */
     fun start(scope: CoroutineScope) {
         if (!auth.isAvailable) return
         scope.launch {
             auth.currentUser.map { it?.uid }.distinctUntilChanged().collectLatest { uid ->
                 if (uid == null) {
-                    // Next sign-in (maybe another account) combines instead of replacing.
                     state.setLastSyncedUid(null)
                 } else {
                     try {
                         syncWhileSignedIn(uid)
                     } catch (e: CancellationException) {
-                        // Signed out, switched account or the app is closing: stop quietly.
                         throw e
                     } catch (e: Exception) {
-                        // E.g. offline at start, or Firestore rules not set up. Data on the phone is
-                        // untouched; sync resumes on the next start or sign-in.
                         Log.w(TAG, "Sync stopped", e)
                     }
                 }
@@ -82,7 +68,6 @@ class SyncManager @Inject constructor(
 
         val lastSynced = MutableStateFlow(start)
 
-        // Changes from another phone.
         launch {
             cloud.observe(uid).collect { copy ->
                 if (copy != null && copy.writtenByDevice != deviceId && copy.data != lastSynced.value) {
@@ -91,7 +76,6 @@ class SyncManager @Inject constructor(
                 }
             }
         }
-        // Changes on this phone.
         launch {
             local.distinctUntilChanged().debounce(DEBOUNCE_MS).collect { data ->
                 if (data != lastSynced.value) {
@@ -115,17 +99,13 @@ class SyncManager @Inject constructor(
     }
 }
 
-/** The decisions sync makes, kept free of Android and Firebase so they are easy to test. */
 object SyncRules {
-
-    /** Everything from both sides; the higher quiz score. */
     fun combine(a: UserData, b: UserData) = UserData(
         wishlist = a.wishlist + b.wishlist,
         learned = a.learned + b.learned,
         bestQuizScore = maxOf(a.bestQuizScore, b.bestQuizScore),
     )
 
-    /** Which data both sides should hold when sync starts. */
     fun startingData(here: UserData, account: UserData?, firstTimeHere: Boolean, unsyncedHere: Boolean): UserData = when {
         account == null -> here
         firstTimeHere -> combine(here, account)

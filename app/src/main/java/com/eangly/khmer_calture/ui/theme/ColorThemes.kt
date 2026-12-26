@@ -9,10 +9,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.eangly.khmer_calture.data.model.ColorTheme
 
-/**
- * Accent colours for one colour theme, in light and dark variants. Backgrounds and text stay the
- * warm Khmer neutrals for every theme; only the accent changes, so the app stays one calm colour.
- */
 @Immutable
 private data class Accent(
     val primary: Color,
@@ -74,7 +70,6 @@ private val accents = mapOf(
     ),
 )
 
-/** Applies [theme]'s accent to a base (warm neutral) colour scheme. */
 internal fun ColorScheme.withAccent(theme: ColorTheme, dark: Boolean): ColorScheme {
     val a = accents.getValue(theme).let { if (dark) it.dark else it.light }
     val other = accents.getValue(theme).let { if (dark) it.light else it.dark }
@@ -92,7 +87,6 @@ internal fun ColorScheme.withAccent(theme: ColorTheme, dark: Boolean): ColorSche
     )
 }
 
-/** Colours for category artwork, tiles and date badges (white text sits on them). */
 @Immutable
 data class ArtworkColors(val start: Color, val end: Color) {
     val brush: Brush get() = Brush.linearGradient(listOf(start, end))
@@ -100,12 +94,10 @@ data class ArtworkColors(val start: Color, val end: Color) {
 
 internal fun artworkColorsFor(theme: ColorTheme): ArtworkColors = accents.getValue(theme).artwork
 
-/** The swatch shown for [theme] in Settings. */
 fun swatchColor(theme: ColorTheme): Color = accents.getValue(theme).light.primary
 
 internal val LocalArtworkColors = staticCompositionLocalOf { artworkColorsFor(ColorTheme.Default) }
 
-/** Theme values beyond Material's colour scheme. */
 object KhmerTheme {
     val artwork: ArtworkColors
         @Composable @ReadOnlyComposable get() = LocalArtworkColors.current

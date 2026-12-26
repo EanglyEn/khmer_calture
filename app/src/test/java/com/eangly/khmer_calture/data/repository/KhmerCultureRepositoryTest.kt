@@ -12,7 +12,6 @@ import org.junit.Before
 import org.junit.Test
 
 class KhmerCultureRepositoryTest {
-
     private lateinit var repository: KhmerCultureRepository
 
     @Before
@@ -95,7 +94,6 @@ class KhmerCultureRepositoryTest {
         assertTrue(results.isNotEmpty())
         assertTrue(results.any { it.id == "angkor_wat" })
         assertTrue(results.any { it.id == "bayon_temple" })
-        // Check that every result contains "Siem Reap" in title, description, tags, or location
         assertTrue(results.all { item ->
             item.title.contains("Siem Reap", ignoreCase = true) ||
             item.description.contains("Siem Reap", ignoreCase = true) ||

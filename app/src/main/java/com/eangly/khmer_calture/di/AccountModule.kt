@@ -12,11 +12,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/** Sign-in and cloud sync: one instance of each for the whole app. */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class AccountModule {
-
     @Binds
     @Singleton
     abstract fun bindAuthRepository(impl: FirebaseAuthRepository): AuthRepository

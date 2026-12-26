@@ -18,43 +18,37 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.eangly.khmer_calture.MainActivity
 import com.eangly.khmer_calture.R
-import com.eangly.khmer_calture.data.repository.FestivalDates
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import com.eangly.khmer_calture.domain.FestivalDates
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 
-/** Lets the worker, which WorkManager creates, reach the app's item repository. */
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface ReminderEntryPoint {
     fun cultureRepository(): KhmerCultureRepository
 }
 
-/** Shows one festival reminder: "Pchum Ben starts in 3 days". Tapping it opens that festival's page. */
 class FestivalReminderWorker(
     context: Context,
     params: WorkerParameters,
 ) : CoroutineWorker(context, params) {
-
     override suspend fun doWork(): Result {
         val itemId = inputData.getString(KEY_ITEM_ID) ?: return Result.failure()
-        // Items come from the API: if it can't be reached now, WorkManager tries again later.
         val repository = EntryPointAccessors
             .fromApplication(applicationContext, ReminderEntryPoint::class.java)
             .cultureRepository()
         if (!repository.load()) return Result.retry()
         val item = repository.getItemById(itemId) ?: return Result.failure()
 
-        // Notifications may have been turned off for the app since the reminder was scheduled.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
             return Result.success()
         }
 
-        // Write the notification in the app's own language, which can differ from the phone's.
         val appLocales = AppCompatDelegate.getApplicationLocales()
         val localized = if (appLocales.isEmpty) applicationContext else applicationContext.createConfigurationContext(
             Configuration(applicationContext.resources.configuration).apply {
@@ -87,8 +81,6 @@ class FestivalReminderWorker(
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .build()
         NotificationManagerCompat.from(context).notify(item.id.hashCode(), notification)
-        // Keep the chain going: schedule the festivals of the coming year, even if the app
-        // isn't opened again for a long time.
         WorkManagerFestivalReminders(applicationContext).scheduleAll()
         return Result.success()
     }

@@ -1,24 +1,18 @@
-package com.eangly.khmer_calture.data.repository
+package com.eangly.khmer_calture.domain
 
-import com.eangly.khmer_calture.data.repository.KhmerLunarCalendar.KADEUK
-import com.eangly.khmer_calture.data.repository.KhmerLunarCalendar.PHATRABOT
-import com.eangly.khmer_calture.data.repository.KhmerLunarCalendar.PISAKH
-import com.eangly.khmer_calture.data.repository.KhmerLunarCalendar.waning
-import com.eangly.khmer_calture.data.repository.KhmerLunarCalendar.waxing
+import com.eangly.khmer_calture.domain.KhmerLunarCalendar.KADEUK
+import com.eangly.khmer_calture.domain.KhmerLunarCalendar.PHATRABOT
+import com.eangly.khmer_calture.domain.KhmerLunarCalendar.PISAKH
+import com.eangly.khmer_calture.domain.KhmerLunarCalendar.waning
+import com.eangly.khmer_calture.domain.KhmerLunarCalendar.waxing
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * Checks the lunar calendar against Cambodia's published public holidays
- * (timeanddate.com Cambodia holiday pages, 2022–2027).
- */
 class KhmerLunarCalendarTest {
-
     private fun date(s: String): Triple<Int, Int, Int> =
         s.split("-").map { it.toInt() }.let { (y, m, d) -> Triple(y, m, d) }
 
     private val published = listOf(
-        // year, Visak Bochea, Royal Ploughing, Pchum Ben (1st day), Water Festival (1st day)
         listOf("2022", "2022-05-15", "2022-05-19", "2022-09-24", "2022-11-07"),
         listOf("2023", "2023-05-04", "2023-05-08", "2023-10-13", "2023-11-26"),
         listOf("2024", "2024-05-22", "2024-05-26", "2024-10-01", "2024-11-14"),

@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The signed-in user, as the app shows them. */
 data class AppUser(
     val uid: String,
     val name: String?,
@@ -21,23 +20,15 @@ data class AppUser(
     val photoUrl: String?,
 )
 
-/** Optional sign-in. The app works fully without it; signing in backs up and syncs the user's data. */
 interface AuthRepository {
-    /** False when this build has no Firebase project configured (no google-services.json). */
     val isAvailable: Boolean
 
     val currentUser: StateFlow<AppUser?>
 
-    /** Signs in to Firebase with a Google ID token obtained on the phone. */
     suspend fun signInWithGoogle(idToken: String): AppUser
 
     suspend fun signOut()
 
-    /**
-     * Permanently deletes the account and its cloud copy. Firebase only allows this shortly after
-     * signing in, so it re-checks the user with a fresh Google ID token first.
-     * Data on this phone is kept.
-     */
     suspend fun deleteAccount(idToken: String)
 }
 
@@ -46,7 +37,6 @@ class FirebaseAuthRepository @Inject constructor(
     @ApplicationContext context: Context,
     private val cloudStore: CloudStore,
 ) : AuthRepository {
-
     override val isAvailable: Boolean = FirebaseApp.getApps(context).isNotEmpty()
 
     private val auth: FirebaseAuth? = if (isAvailable) FirebaseAuth.getInstance() else null

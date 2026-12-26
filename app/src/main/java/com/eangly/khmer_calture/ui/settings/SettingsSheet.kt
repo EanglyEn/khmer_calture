@@ -75,7 +75,6 @@ import com.eangly.khmer_calture.ui.theme.CardLook
 import com.eangly.khmer_calture.ui.theme.styleSpecFor
 import com.eangly.khmer_calture.ui.theme.swatchColor
 
-/** Gear button that opens the Settings sheet. */
 @Composable
 fun SettingsButton(modifier: Modifier = Modifier, onOpenAbout: () -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
@@ -85,7 +84,6 @@ fun SettingsButton(modifier: Modifier = Modifier, onOpenAbout: () -> Unit = {}) 
     if (open) SettingsSheet(onDismiss = { open = false }, onOpenAbout = onOpenAbout)
 }
 
-/** Bottom sheet with style, colour theme, light/dark, text size, festival reminders and language. Changes apply right away. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSheet(
@@ -110,7 +108,6 @@ fun SettingsSheet(
             Text(stringResource(R.string.app_style), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(12.dp))
             Row(
-                // The styles share the width equally, so all of them are always in view.
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.fillMaxWidth().selectableGroup(),
             ) {
@@ -187,7 +184,6 @@ fun SettingsSheet(
                                 onClick = {
                                     if (!selected) {
                                         onDismiss()
-                                        // Recreates the screen in the new language.
                                         AppLanguage.apply(language)
                                     }
                                 },
@@ -197,7 +193,6 @@ fun SettingsSheet(
                         RadioButton(selected = selected, onClick = null)
                         Spacer(Modifier.width(12.dp))
                         Text(
-                            // Each language is written in its own script so anyone can find theirs.
                             language.nativeName ?: stringResource(R.string.language_system),
                             style = MaterialTheme.typography.bodyLarge,
                         )
@@ -206,7 +201,6 @@ fun SettingsSheet(
             }
 
             Spacer(Modifier.height(20.dp))
-            // Version, privacy policy and credits for every photo.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -262,7 +256,6 @@ private fun ThemeSwatch(theme: ColorTheme, selected: Boolean, onClick: () -> Uni
     }
 }
 
-/** A row of joined buttons where exactly one option is picked (Material segmented buttons). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun <T> ChoiceRow(
@@ -297,10 +290,6 @@ private val TextSize.labelRes: Int
         TextSize.LARGEST -> R.string.text_size_largest
     }
 
-/**
- * Festival reminders on/off. On Android 13+ turning them on first asks for permission to show
- * notifications; if the person says no, the switch stays off.
- */
 @Composable
 private fun FestivalRemindersRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     val context = LocalContext.current
@@ -337,10 +326,6 @@ private fun FestivalRemindersRow(checked: Boolean, onCheckedChange: (Boolean) ->
     }
 }
 
-/**
- * A small preview of a style: its background art and corner shape, with a mini card drawn the
- * style's way (glass, raised, outlined or flat), and the name in the style's title font.
- */
 @Composable
 private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val spec = remember(style) { styleSpecFor(style) }
@@ -365,7 +350,6 @@ private fun StyleOption(style: AppStyle, selected: Boolean, onClick: () -> Unit,
                 .clip(previewShape),
         ) {
             KhmerBackground(art = spec.background)
-            // A mini card in the style's look.
             val cardShape = RoundedCornerShape(spec.cornerSmall / 2)
             val miniCard = Modifier
                 .fillMaxWidth(0.7f)

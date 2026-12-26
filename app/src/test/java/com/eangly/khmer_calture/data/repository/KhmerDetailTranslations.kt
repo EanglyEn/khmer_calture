@@ -2,20 +2,11 @@ package com.eangly.khmer_calture.data.repository
 
 import com.eangly.khmer_calture.data.model.CategoryDetails
 
-/** One item's era line and detail section in Khmer. */
 data class KhmerDetail(val era: String, val details: CategoryDetails)
 
-/**
- * Khmer versions of every item's era and detail section (builders, styles, features, ingredients,
- * recipe steps, materials...). Numbers such as hand gestures and festival days are copied as is.
- *
- * First draft: please have a native Khmer speaker review these before release.
- */
 object KhmerDetailTranslations {
-
     val details: Map<String, KhmerDetail> = mapOf(
 
-        // ស្ថាបត្យកម្ម
         "angkor_wat" to KhmerDetail(
             "ចក្រភពខ្មែរ (សតវត្សរ៍ទី១២ ប្រហែល ១១១៣–១១៥០ គ.ស.)",
             CategoryDetails.Architecture(
@@ -88,7 +79,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // របាំ
         "apsara_dance" to KhmerDetail(
             "មានប្រភពពីសម័យអង្គរ រៀបចំជាផ្លូវការនៅសតវត្សរ៍ទី២០ ដោយសម្ដេចព្រះមហាក្សត្រី កុសុមៈ",
             CategoryDetails.Dance(
@@ -130,7 +120,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // សិល្បៈ និងសិប្បកម្ម
         "sbek_thom" to KhmerDetail(
             "សម័យមុនអង្គរ (សតវត្សរ៍ទី៧ គ.ស.)",
             CategoryDetails.FineArts(
@@ -191,7 +180,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // សម្លៀកបំពាក់
         "sampot_chang_kben" to KhmerDetail(
             "សម័យហ្វូណន (សតវត្សរ៍ទី១–៦ គ.ស.) ទទួលឥទ្ធិពលពីសំពត់ឥណ្ឌា ហើយពេញនិយមនៅសម័យអង្គរ",
             CategoryDetails.Clothing(
@@ -229,7 +217,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ពិធីបុណ្យ
         "khmer_new_year" to KhmerDetail(
             "ប្រតិទិនសុរិយគតិបុរាណ (សម័យអង្គរ)",
             CategoryDetails.Festivals(
@@ -286,7 +273,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ម្ហូប
         "fish_amok" to KhmerDetail(
             "ប្រពៃណីម្ហូបរាជវាំងសម័យអង្គរ",
             CategoryDetails.Cuisine(
@@ -390,7 +376,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ឧបករណ៍តន្ត្រី
         "roneat_ek" to KhmerDetail(
             "សម័យអង្គរ (មានចម្លាក់លៀននៅប្រាសាទបាយ័ន និងអង្គរវត្ត)",
             CategoryDetails.Instruments(
@@ -446,7 +431,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ស្ថាបត្យកម្មបន្ថែម
         "koh_ker" to KhmerDetail(
             "សម័យអង្គរ (សតវត្សរ៍ទី១០ ប្រហែល ៩២១–៩៤៤ គ.ស. ព្រះបាទជ័យវរ្ម័នទី៤)",
             CategoryDetails.Architecture(
@@ -478,7 +462,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ក្បាច់គុន និងកីឡា
         "kun_lbokator" to KhmerDetail(
             "មានឫសគល់ពីសម័យអង្គរ ស្ដារឡើងវិញនៅសតវត្សរ៍ទី២១",
             CategoryDetails.MartialArts(
@@ -520,7 +503,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ភាសា និងអក្សរសិល្ប៍
         "khmer_script" to KhmerDetail(
             "សម័យមុនអង្គរ (សតវត្សរ៍ទី៧ គ.ស.) រហូតមកដល់សព្វថ្ងៃ",
             CategoryDetails.Literature(
@@ -546,7 +528,6 @@ object KhmerDetailTranslations {
             ),
         ),
 
-        // ជំនឿ និងទំនៀមទម្លាប់
         "sampeah" to KhmerDetail(
             "ទំនៀមទម្លាប់ខ្មែរបុរាណ ដែលប្រើរៀងរាល់ថ្ងៃ",
             CategoryDetails.Customs(

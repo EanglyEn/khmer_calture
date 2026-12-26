@@ -1,6 +1,5 @@
 package com.eangly.khmer_calture.ui.detail
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -77,6 +76,7 @@ import com.eangly.khmer_calture.data.model.CategoryDetails
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.PhotoCredit
+import com.eangly.khmer_calture.ui.components.startActivitySafely
 import com.eangly.khmer_calture.ui.components.CompactItemCard
 import com.eangly.khmer_calture.ui.components.EmptyState
 import com.eangly.khmer_calture.ui.components.ItemPhoto
@@ -109,14 +109,11 @@ fun CulturalDetailScreen(
     onRelatedClick: (CulturalItem) -> Unit,
     onTagClick: (String) -> Unit,
     modifier: Modifier = Modifier,
-    /** True when the detail fills the screen (phones): status-bar icons turn light over the dark hero. */
     isFullScreen: Boolean = true,
     onLearnedToggle: () -> Unit = {},
-    /** Opens Songs searching for this item; shown for instruments and dances. */
     onFindSongs: ((CulturalItem) -> Unit)? = null,
 ) {
     val listState = rememberLazyListState()
-    // Once the dark hero scrolls off, show a solid status bar with normal (dark) icons.
     val heroScrolledAway by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
     if (isFullScreen && !heroScrolledAway) LightStatusBarIcons()
 
@@ -227,7 +224,6 @@ private fun Hero(
             .fillMaxWidth()
             .height(360.dp),
     ) {
-        // Scrims: top for the buttons/status bar, bottom for the title.
         Box(
             Modifier
                 .fillMaxSize()
@@ -250,7 +246,6 @@ private fun Hero(
                 HeroButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), onBackClick)
             }
             Spacer(Modifier.weight(1f))
-            // Share the item as a picture card.
             val context = LocalContext.current
             val scope = rememberCoroutineScope()
             val khmer = isKhmer()
@@ -330,7 +325,6 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
         Column(Modifier.padding(vertical = 8.dp)) {
             FactRow(Icons.Rounded.History, stringResource(R.string.fact_era), item.localEra())
             item.location?.let { place ->
-                // Tapping the place opens it in the phone's maps app.
                 val context = LocalContext.current
                 FactRow(
                     icon = Icons.Rounded.LocationOn,
@@ -346,17 +340,11 @@ private fun QuickFacts(item: CulturalItem, modifier: Modifier = Modifier) {
     }
 }
 
-/** Opens a place in the phone's maps app; does nothing if no maps app is installed. */
 private fun openInMaps(context: Context, latitude: Double, longitude: Double, name: String) {
     val uri = Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude(${Uri.encode(name)})")
-    try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
-    } catch (_: ActivityNotFoundException) {
-        // No maps app: nothing to open.
-    }
+    context.startActivitySafely(Intent(Intent.ACTION_VIEW, uri))
 }
 
-/** "Mark as learned" / "Learned ✓": the user's own record of what they have studied. */
 @Composable
 private fun LearnedButton(learned: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val label = stringResource(if (learned) R.string.learned else R.string.mark_as_learned)
@@ -442,7 +430,6 @@ private fun WhyItMatters(significance: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** One labelled entry in the Details card: either a sentence or a list (numbered for steps). */
 private data class DetailEntry(
     val label: String,
     val text: String? = null,
@@ -607,5 +594,4 @@ private fun Tags(tags: List<String>, onTagClick: (String) -> Unit, modifier: Mod
     }
 }
 
-/** Categories where hearing the music or a performance helps: instruments and dances. */
 private val SongCategories = setOf(CultureCategory.INSTRUMENTS, CultureCategory.DANCE)

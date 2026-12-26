@@ -1,6 +1,8 @@
-package com.eangly.khmer_calture.data.repository
+package com.eangly.khmer_calture.domain
 
 import com.eangly.khmer_calture.data.model.CultureCategory
+import com.eangly.khmer_calture.data.model.FestivalDate
+import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -8,7 +10,6 @@ import java.util.Calendar
 import java.util.TimeZone
 
 class FestivalDatesTest {
-
     private val phnomPenh = TimeZone.getTimeZone("Asia/Phnom_Penh")
 
     private fun millis(year: Int, month: Int, day: Int, hour: Int = 0): Long =
@@ -38,7 +39,6 @@ class FestivalDatesTest {
 
     @Test
     fun onlyFutureRemindersAreScheduled_soonestFirst() {
-        // Late November 2026: the 2026 festivals are over, so the 2027 ones come next.
         val upcoming = FestivalDates.upcomingReminders(millis(2026, 11, 29), phnomPenh).map { it.first }
 
         assertTrue(upcoming.all { it.year == 2027 })
@@ -50,7 +50,6 @@ class FestivalDatesTest {
 
     @Test
     fun officialDates_matchTheCalculation() {
-        // The calendar calculation agrees with every officially announced date.
         FestivalDates.official
             .filter { it.itemId != "khmer_new_year" }
             .forEach { assertEquals(it, FestivalDates.calculated(it.itemId, it.year)) }
@@ -63,7 +62,6 @@ class FestivalDatesTest {
             assertEquals(FestivalDates.festivalIds, dates.map { it.itemId })
             assertTrue(dates.all { it.year == year })
             val byId = dates.associateBy { it.itemId }
-            // Each festival stays in its season.
             assertEquals(4, byId.getValue("khmer_new_year").month)
             assertTrue(year.toString(), byId.getValue("royal_ploughing_ceremony").month in 4..6)
             assertTrue(year.toString(), byId.getValue("pchum_ben").month in 9..10)
@@ -73,7 +71,6 @@ class FestivalDatesTest {
 
     @Test
     fun remindersKeepComingAfter2027() {
-        // Late November 2027: next up are the 2028 festivals, from the calculation.
         val upcoming = FestivalDates.upcomingReminders(millis(2027, 11, 29), phnomPenh).map { it.first }
 
         assertTrue(upcoming.isNotEmpty())

@@ -17,7 +17,6 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** App preferences the user changes in Settings. (Language is stored by Android itself.) */
 interface SettingsRepository {
     val colorTheme: Flow<ColorTheme>
     val appStyle: Flow<AppStyle>
@@ -32,12 +31,10 @@ interface SettingsRepository {
     suspend fun setTextSize(size: TextSize)
 }
 
-/** Saves settings in the same Preferences DataStore as the wishlist. */
 @Singleton
 class DataStoreSettingsRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) : SettingsRepository {
-
     private val prefs: Flow<Preferences> = dataStore.data
         .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
 
@@ -45,7 +42,6 @@ class DataStoreSettingsRepository @Inject constructor(
 
     override val appStyle: Flow<AppStyle> = prefs.map { AppStyle.fromStored(it[APP_STYLE]) }
 
-    /** Off until the user turns reminders on in Settings. */
     override val festivalReminders: Flow<Boolean> = prefs.map { it[FESTIVAL_REMINDERS] ?: false }
 
     override val themeMode: Flow<ThemeMode> = prefs.map { ThemeMode.fromStored(it[THEME_MODE]) }

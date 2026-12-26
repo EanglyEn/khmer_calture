@@ -15,15 +15,8 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object ImageModule {
-
-    /** Identifies the app to image servers (YouTube thumbnails, Google profile photos). */
     private const val USER_AGENT = "KhmerCultureApp/1.0 (Android; educational app)"
 
-    /**
-     * One image loader for the whole app (Coil works best with a single instance: shared memory
-     * and disk caches). Item photos are built into the app (file:///android_asset/photos/); the
-     * disk cache holds online images such as YouTube thumbnails.
-     */
     @Provides
     @Singleton
     fun provideImageLoader(@ApplicationContext context: Context): ImageLoader =

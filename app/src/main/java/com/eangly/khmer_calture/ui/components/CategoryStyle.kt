@@ -5,12 +5,6 @@ import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.ui.icons.KhmerIcons
 import com.eangly.khmer_calture.ui.theme.KhmerTheme
 
-/**
- * Icon for each category, from the app's own Khmer-themed set (temple prang, Apsara dancer, clay
- * jar, krama, lotus, rice bowl, roneat xylophone, Bokator fighter, palm-leaf manuscript, spirit
- * house). Colours come from the chosen colour theme
- * ([KhmerTheme.artwork]), the same for every category, so categories are told apart by icon.
- */
 data class CategoryStyle(val icon: ImageVector)
 
 val CultureCategory.style: CategoryStyle

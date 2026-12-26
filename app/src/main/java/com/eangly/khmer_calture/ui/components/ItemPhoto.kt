@@ -19,26 +19,18 @@ import coil.compose.AsyncImage
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.ui.language.localTitle
 
-/**
- * The item's real photo (built into the app). While it loads, or if it can't, the
- * category's colour artwork shows instead, so there's never an empty grey box.
- * [content] draws on top of the photo (titles, scrims, buttons).
- */
 @Composable
 fun ItemPhoto(
     item: CulturalItem,
     modifier: Modifier = Modifier,
-    fallbackIconSize: Dp = 120.dp,
+    fallbackIconSize: Dp = ComponentSizes.ITEM_PHOTO_FALLBACK_ICON,
     content: @Composable BoxScope.() -> Unit = {},
 ) {
-    // Once the photo is showing, stop drawing the artwork hidden underneath it: on mid-range
-    // phones every hidden layer costs graphics time on each frame while scrolling.
     var photoLoaded by remember(item.imageUrl) { mutableStateOf(false) }
     var artworkHidden by remember(item.imageUrl) { mutableStateOf(false) }
-    // Wait for the photo's fade-in to finish before removing the artwork, so nothing flashes.
     LaunchedEffect(photoLoaded) {
         if (photoLoaded) {
-            delay(PhotoFadeInMillis)
+            delay(Durations.PHOTO_FADE_IN_MILLIS)
             artworkHidden = true
         } else {
             artworkHidden = false
@@ -64,5 +56,3 @@ fun ItemPhoto(
     }
 }
 
-/** A little longer than Coil's default crossfade (200 ms), which the app's image loader turns on. */
-private const val PhotoFadeInMillis = 250L

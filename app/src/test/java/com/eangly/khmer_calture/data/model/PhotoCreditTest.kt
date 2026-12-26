@@ -7,14 +7,12 @@ import org.junit.Test
 import java.io.File
 
 class PhotoCreditTest {
-
     private val items = KhmerCultureSampleData.items
 
     @Test
     fun everyPhotoIsBuiltIntoTheApp() {
         items.forEach { item ->
             assertEquals(item.id, "file:///android_asset/photos/${item.id}.webp", item.imageUrl)
-            // Unit tests run from the app module folder.
             assertTrue("missing ${item.imageUrl}", File("src/main/assets/photos/${item.id}.webp").isFile)
         }
     }

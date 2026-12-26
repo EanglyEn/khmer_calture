@@ -33,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.R
@@ -43,10 +42,6 @@ import com.eangly.khmer_calture.ui.components.cardColor
 
 private enum class PlayerState { IDLE, LOADING, PLAYING, PAUSED, ERROR }
 
-/**
- * Plays an item's recording. Recordings are packaged inside the app (file:///android_asset/...),
- * so they play without internet; other URLs are streamed. Stops when the page closes.
- */
 @Composable
 fun AudioCard(url: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -100,8 +95,6 @@ fun AudioCard(url: String, modifier: Modifier = Modifier) {
             PlayerState.LOADING -> Unit
         }
     }
-
-    val uriHandler = LocalUriHandler.current
     Card(
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = cardColor()),

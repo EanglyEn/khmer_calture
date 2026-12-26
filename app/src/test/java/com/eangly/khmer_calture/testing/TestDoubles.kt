@@ -6,7 +6,6 @@ import com.eangly.khmer_calture.data.model.AppStyle
 import com.eangly.khmer_calture.data.model.ColorTheme
 import com.eangly.khmer_calture.data.model.TextSize
 import com.eangly.khmer_calture.data.model.ThemeMode
-import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.ProgressRepository
 import com.eangly.khmer_calture.data.repository.RecentlyViewedRepository
 import com.eangly.khmer_calture.data.repository.SettingsRepository
@@ -15,12 +14,12 @@ import com.eangly.khmer_calture.data.sync.CloudCopy
 import com.eangly.khmer_calture.data.sync.CloudStore
 import com.eangly.khmer_calture.data.sync.SyncState
 import com.eangly.khmer_calture.data.sync.UserData
+import com.eangly.khmer_calture.domain.CurrentDate
 import com.eangly.khmer_calture.reminders.FestivalReminders
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 
-/** In-memory wishlist, standing in for the DataStore-backed singleton. */
 class FakeWishlistRepository(initial: Set<String> = emptySet()) : WishlistRepository {
     private val ids = MutableStateFlow(initial)
     override val wishlistIds: StateFlow<Set<String>> = ids
@@ -34,13 +33,11 @@ class FakeWishlistRepository(initial: Set<String> = emptySet()) : WishlistReposi
     }
 }
 
-/** A fixed "today", so date-dependent results are predictable. */
 class FixedCurrentDate(private val month: Int, private val dayOfYear: Int = 1) : CurrentDate {
     override fun month(): Int = month
     override fun dayOfYear(): Int = dayOfYear
 }
 
-/** In-memory settings, standing in for the DataStore-backed singleton. */
 class FakeSettingsRepository(
     initial: ColorTheme = ColorTheme.Default,
     initialStyle: AppStyle = AppStyle.Default,
@@ -79,7 +76,6 @@ class FakeSettingsRepository(
     }
 }
 
-/** Records scheduling instead of talking to WorkManager. */
 class FakeFestivalReminders : FestivalReminders {
     var scheduled = false
         private set
@@ -93,7 +89,6 @@ class FakeFestivalReminders : FestivalReminders {
     }
 }
 
-/** In-memory "recently viewed" list. */
 class FakeRecentlyViewedRepository(initial: List<String> = emptyList()) : RecentlyViewedRepository {
     private val ids = MutableStateFlow(initial)
     override val recentIds: StateFlow<List<String>> = ids
@@ -103,7 +98,6 @@ class FakeRecentlyViewedRepository(initial: List<String> = emptyList()) : Recent
     }
 }
 
-/** In-memory learning progress. */
 class FakeProgressRepository(initialLearned: Set<String> = emptySet()) : ProgressRepository {
     private val learned = MutableStateFlow(initialLearned)
     private val best = MutableStateFlow(0)
@@ -124,7 +118,6 @@ class FakeProgressRepository(initialLearned: Set<String> = emptySet()) : Progres
     }
 }
 
-/** Sign-in without Firebase: tests decide who is signed in. */
 class FakeAuthRepository(
     override val isAvailable: Boolean = true,
     signedIn: AppUser? = null,
@@ -148,7 +141,6 @@ class FakeAuthRepository(
     }
 }
 
-/** An in-memory "Firestore" that can also pretend another phone wrote to it. */
 class FakeCloudStore : CloudStore {
     val docs = MutableStateFlow<Map<String, CloudCopy>>(emptyMap())
     var writes = 0

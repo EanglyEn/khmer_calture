@@ -6,7 +6,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StylesTest {
-
     @Test
     fun everyStyleLooksDifferent() {
         val specs = AppStyle.entries.map(::styleSpecFor)
@@ -15,7 +14,6 @@ class StylesTest {
 
     @Test
     fun onlyLiquidGlass_usesGlassBars_andAFloatingTabBar() {
-        // Live blur is costly on mid-range phones, so no other style may turn it on.
         val glass = AppStyle.entries.filter { styleSpecFor(it).glassBars }
         assertEquals(listOf(AppStyle.LIQUID_GLASS), glass)
         assertTrue(styleSpecFor(AppStyle.LIQUID_GLASS).floatingTabBar)

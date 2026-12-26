@@ -44,10 +44,6 @@ import coil.compose.AsyncImage
 import com.eangly.khmer_calture.R
 import kotlinx.coroutines.launch
 
-/**
- * Account part of Settings: sign in with Google to back up and sync the wishlist and progress,
- * or see who is signed in, sign out, or delete the account.
- */
 @Composable
 fun AccountSection(modifier: Modifier = Modifier, viewModel: AccountViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -158,7 +154,6 @@ fun AccountSection(modifier: Modifier = Modifier, viewModel: AccountViewModel = 
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
-                    // Firebase needs a fresh sign-in before deleting, so ask for the account again.
                     scope.launch {
                         viewModel.onDeleteConfirmed(requestGoogleIdToken(context))
                         clearGoogleCredentials(context)

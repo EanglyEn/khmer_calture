@@ -1,5 +1,6 @@
-package com.eangly.khmer_calture.data.repository
+package com.eangly.khmer_calture.domain
 
+import com.eangly.khmer_calture.data.repository.KhmerCultureSampleData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -20,7 +20,6 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class CultureExplorerViewModelTest {
-
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var repository: OfflineKhmerCultureRepository
     private lateinit var viewModel: CultureExplorerViewModel
@@ -88,7 +87,6 @@ class CultureExplorerViewModelTest {
         assertEquals(CultureCategory.DANCE, state.selectedCategory)
         assertTrue(state.filteredItems.all { it.category == CultureCategory.DANCE })
 
-        // Toggle category off
         viewModel.selectCategory(CultureCategory.DANCE)
         testDispatcher.scheduler.advanceUntilIdle()
         val resetState = viewModel.uiState.value
@@ -105,10 +103,8 @@ class CultureExplorerViewModelTest {
         val state = viewModel.uiState.value
         assertEquals("Angkorian Era", state.selectedEraFilter)
         val ids = state.filteredItems.map { it.id }
-        // Angkorian temples whose era text doesn't literally say "Angkorian" are included...
         assertTrue("angkor_wat" in ids)
         assertTrue("bayon_temple" in ids)
-        // ...and purely Pre-Angkorian items are not (a substring match on "Angkorian Era" used to include them).
         assertFalse("sbek_thom" in ids)
         assertFalse("sambor_prei_kuk" in ids)
     }

@@ -55,14 +55,9 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 
-/** Middle of Cambodia, and a zoom that shows the whole country on a phone. */
 private val CambodiaCenter = GeoPoint(12.7, 104.9)
 private const val COUNTRY_ZOOM = 7.0
 
-/**
- * Every item with a known place, as pins on an OpenStreetMap map of Cambodia. Tapping a pin shows
- * a small card for that item; tapping the card opens it.
- */
 @Composable
 fun MapScreen(items: List<CulturalItem>, onItemClick: (CulturalItem) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val placed = remember(items) { items.filter { it.location != null } }
@@ -78,7 +73,6 @@ fun MapScreen(items: List<CulturalItem>, onItemClick: (CulturalItem) -> Unit, on
         )
         Box(Modifier.fillMaxSize().clipToBounds()) {
             OsmMap(placed, pinColor, onPinClick = { selectedId = it.id }, onMapClick = { selectedId = null })
-            // Map data credit, required by OpenStreetMap's licence.
             Text(
                 stringResource(R.string.map_data_credit),
                 style = MaterialTheme.typography.labelSmall,
@@ -112,7 +106,6 @@ private fun OsmMap(
     val context = LocalContext.current
     val mapView = remember { createMap(context) }
 
-    // The map view needs to know when the screen is paused and resumed, and to be released at the end.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -150,7 +143,6 @@ private fun OsmMap(
                 )
             }
             map.overlays.add(0, TapCatcher(onMapClick))
-            // Fit all the pins on screen once the map knows its size.
             val points = items.mapNotNull { it.location }.map { GeoPoint(it.latitude, it.longitude) }
             if (points.isNotEmpty()) {
                 map.addOnFirstLayoutListener { _, _, _, _, _ ->
@@ -159,7 +151,6 @@ private fun OsmMap(
             }
             map.invalidate()
         },
-        // The map view draws its tiles outside its own area unless it is clipped.
         modifier = Modifier
             .fillMaxSize()
             .clipToBounds(),
@@ -175,7 +166,6 @@ private fun createMap(context: Context): MapView = MapView(context).apply {
     controller.setCenter(CambodiaCenter)
 }
 
-/** Closes the place card when the map itself (not a pin) is tapped. */
 private class TapCatcher(private val onTap: () -> Unit) : org.osmdroid.views.overlay.Overlay() {
     override fun onSingleTapConfirmed(e: android.view.MotionEvent?, mapView: MapView?): Boolean {
         onTap()

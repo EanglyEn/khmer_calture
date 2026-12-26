@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eangly.khmer_calture.ui.components.openUriSafely
 import com.eangly.khmer_calture.BuildConfig
 import com.eangly.khmer_calture.R
 import com.eangly.khmer_calture.data.model.CulturalItem
@@ -37,11 +38,9 @@ import com.eangly.khmer_calture.ui.components.cardBorder
 import com.eangly.khmer_calture.ui.components.cardColor
 import com.eangly.khmer_calture.ui.language.localTitle
 
-/** Where the full privacy policy is published (PRIVACY.md in the project's GitHub repository). */
 const val PRIVACY_POLICY_URL = "https://github.com/EanglyEn/khmer_calture/blob/main/PRIVACY.md"
 private const val PROJECT_URL = "https://github.com/EanglyEn/khmer_calture"
 
-/** Open-source libraries the app is built with, all under the Apache License 2.0. */
 private val Libraries = listOf(
     "Jetpack Compose & Material 3",
     "Navigation 3",
@@ -58,10 +57,6 @@ private val Libraries = listOf(
     "Kotlin Coroutines & Serialization",
 )
 
-/**
- * About the app: version and author, the privacy summary with a link to the full policy, credits
- * for every photo (their licences require it), and the open-source libraries used.
- */
 @Composable
 fun AboutScreen(items: List<CulturalItem>, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
@@ -92,7 +87,7 @@ fun AboutScreen(items: List<CulturalItem>, onBack: () -> Unit, modifier: Modifie
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.about_text, items.size), style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(8.dp))
-                    LinkRow(stringResource(R.string.about_made_by)) { uriHandler.openUri(PROJECT_URL) }
+                    LinkRow(stringResource(R.string.about_made_by)) { uriHandler.openUriSafely(PROJECT_URL) }
                 }
             }
 
@@ -102,7 +97,7 @@ fun AboutScreen(items: List<CulturalItem>, onBack: () -> Unit, modifier: Modifie
                     Spacer(Modifier.height(6.dp))
                     Text(stringResource(R.string.privacy_summary), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(4.dp))
-                    LinkRow(stringResource(R.string.privacy_read_full)) { uriHandler.openUri(PRIVACY_POLICY_URL) }
+                    LinkRow(stringResource(R.string.privacy_read_full)) { uriHandler.openUriSafely(PRIVACY_POLICY_URL) }
                 }
             }
 
@@ -128,7 +123,7 @@ fun AboutScreen(items: List<CulturalItem>, onBack: () -> Unit, modifier: Modifie
                             Modifier
                                 .fillMaxWidth()
                                 .clickable(onClickLabel = stringResource(R.string.open_photo_source)) {
-                                    uriHandler.openUri(credit.sourceUrl)
+                                    uriHandler.openUriSafely(credit.sourceUrl)
                                 }
                                 .padding(horizontal = 16.dp, vertical = 10.dp),
                         ) {

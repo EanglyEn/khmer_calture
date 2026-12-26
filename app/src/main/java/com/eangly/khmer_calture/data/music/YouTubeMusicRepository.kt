@@ -14,19 +14,10 @@ import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Searches YouTube (Data API v3, `search.list`) for embeddable videos. Each search costs 100 of
- * the free 10,000 daily quota units, so results are cached for the app session: searching the
- * same words again, or tapping a suggestion twice, costs nothing.
- *
- * Requests carry the app's package name and signing-certificate fingerprint, so the API key can
- * be restricted to this app in Google Cloud console (a key copied out of the APK is then useless).
- */
 @Singleton
 class YouTubeMusicRepository @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @param:ApplicationContext private val context: Context,
 ) : MusicRepository {
-
     private val apiKey: String = BuildConfig.YOUTUBE_API_KEY
 
     override val isAvailable: Boolean = apiKey.isNotBlank()
@@ -46,7 +37,6 @@ class YouTubeMusicRepository @Inject constructor(
             val url = "https://www.googleapis.com/youtube/v3/search".toHttpUrl().newBuilder()
                 .addQueryParameter("part", "snippet")
                 .addQueryParameter("type", "video")
-                // Only videos that may be played inside other apps.
                 .addQueryParameter("videoEmbeddable", "true")
                 .addQueryParameter("maxResults", "25")
                 .addQueryParameter("regionCode", "KH")
@@ -79,7 +69,6 @@ class YouTubeMusicRepository @Inject constructor(
         }
     }
 
-    /** SHA-1 of the app's signing certificate, as Google APIs expect for Android-restricted keys. */
     @Suppress("DEPRECATION")
     private fun signingCertSha1(): String? = runCatching {
         val pm = context.packageManager

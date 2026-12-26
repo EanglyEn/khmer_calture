@@ -6,13 +6,7 @@ import com.eangly.khmer_calture.data.model.CulturalLocation
 import com.eangly.khmer_calture.data.model.PhotoCredit
 import com.eangly.khmer_calture.data.model.CultureCategory
 
-/**
- * Test data only: the app itself loads its items from the Khmer Culture API. This is the content
- * the API started with (its culture-items.json), kept here so unit tests have real items.
- */
 object KhmerCultureSampleData {
-
-    /** Every item, with its Khmer texts ([KhmerTranslations]) and details ([KhmerDetailTranslations]) attached. */
     val items: List<CulturalItem> by lazy {
         englishItems.map { item ->
             val text = KhmerTranslations.texts[item.id]
@@ -22,7 +16,6 @@ object KhmerCultureSampleData {
     }
 
     private val englishItems: List<CulturalItem> = listOf(
-        // ARCHITECTURE
         CulturalItem(
             id = "angkor_wat",
             title = "Angkor Wat",
@@ -231,7 +224,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // DANCE
         CulturalItem(
             id = "apsara_dance",
             title = "Robam Tep Apsara",
@@ -379,7 +371,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // FINE ARTS & CRAFTS
         CulturalItem(
             id = "sbek_thom",
             title = "Sbek Thom Shadow Theater",
@@ -544,7 +535,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // CLOTHING
         CulturalItem(
             id = "sampot_chang_kben",
             title = "Sampot Chang Kben",
@@ -684,7 +674,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // FESTIVALS
         CulturalItem(
             id = "khmer_new_year",
             title = "Choul Chnam Thmey",
@@ -845,7 +834,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // CUISINE
         CulturalItem(
             id = "fish_amok",
             title = "Fish Amok",
@@ -1079,7 +1067,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // INSTRUMENTS
         CulturalItem(
             id = "roneat_ek",
             title = "Roneat Ek",
@@ -1291,7 +1278,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // MORE ARCHITECTURE
         CulturalItem(
             id = "koh_ker",
             title = "Koh Ker",
@@ -1377,7 +1363,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // MARTIAL ARTS & SPORTS
         CulturalItem(
             id = "kun_lbokator",
             title = "Kun Lbokator",
@@ -1433,7 +1418,6 @@ object KhmerCultureSampleData {
                 license = "CC BY 4.0",
                 sourceUrl = "https://commons.wikimedia.org/wiki/File:Cambodia_Kun_Khmer_Battambang_2006_Ian_Taylor_01.jpg",
             ),
-            // The band music that accompanies a fight: sralai, drums and chhing.
             audioUrl = "file:///android_asset/audio/kun_khmer_fight_music.mp3",
             audioCredit = PhotoCredit(
                 author = "Kke802",
@@ -1493,7 +1477,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // LANGUAGE & LITERATURE
         CulturalItem(
             id = "khmer_script",
             title = "Khmer Script",
@@ -1571,7 +1554,6 @@ object KhmerCultureSampleData {
             )
         ),
 
-        // BELIEFS & CUSTOMS
         CulturalItem(
             id = "sampeah",
             title = "Sampeah Greeting",

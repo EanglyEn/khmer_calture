@@ -31,7 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.R
-import com.eangly.khmer_calture.data.repository.Phrase
+import com.eangly.khmer_calture.data.model.Phrase
 import com.eangly.khmer_calture.data.repository.Phrases
 import com.eangly.khmer_calture.ui.components.ScreenTopBar
 import com.eangly.khmer_calture.ui.components.bottomListPadding
@@ -39,10 +39,6 @@ import com.eangly.khmer_calture.ui.components.cardBorder
 import com.eangly.khmer_calture.ui.components.cardColor
 import java.util.Locale
 
-/**
- * Everyday Khmer phrases, each in Khmer script, how it sounds, and its meaning. If the phone has
- * a Khmer text-to-speech voice, a speaker button reads the phrase aloud.
- */
 @Composable
 fun PhrasebookScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val speaker = rememberKhmerSpeaker()
@@ -108,7 +104,6 @@ private fun PhraseCard(phrase: Phrase, onSpeak: (() -> Unit)?) {
     }
 }
 
-/** Reads Khmer text aloud with the phone's text-to-speech, if it has a Khmer voice. */
 private class KhmerSpeaker(context: Context) {
     var available by mutableStateOf(false)
         private set

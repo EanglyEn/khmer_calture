@@ -9,21 +9,17 @@ import kotlinx.coroutines.flow.callbackFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** What is synced to the account. */
 data class UserData(
     val wishlist: Set<String> = emptySet(),
     val learned: Set<String> = emptySet(),
     val bestQuizScore: Int = 0,
 )
 
-/** The account copy, and which phone wrote it last. */
 data class CloudCopy(val data: UserData, val writtenByDevice: String?)
 
-/** The user's data in the cloud: one private document per user. */
 interface CloudStore {
     suspend fun read(uid: String): CloudCopy?
 
-    /** Emits the account copy now and whenever it changes (e.g. from another phone). */
     fun observe(uid: String): Flow<CloudCopy?>
 
     suspend fun write(uid: String, data: UserData, deviceId: String)
@@ -31,14 +27,8 @@ interface CloudStore {
     suspend fun delete(uid: String)
 }
 
-/**
- * Stores each user's data in Firestore at `users/{uid}`. Firestore keeps a copy on the phone, so
- * changes made offline are sent when the phone is back online. Security rules (firestore.rules)
- * let each user read and write only their own document.
- */
 @Singleton
 class FirestoreCloudStore @Inject constructor() : CloudStore {
-
     private val firestore: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
 
     private fun document(uid: String) = firestore.collection("users").document(uid)

@@ -4,7 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed class CategoryDetails {
-
     @Serializable
     data class Architecture(
         val builtBy: String,
@@ -57,7 +56,6 @@ sealed class CategoryDetails {
 
     @Serializable
     data class MartialArts(
-        /** What kind of art or game it is, e.g. "Unarmed and armed close combat". */
         val discipline: String,
         val origin: String,
         val techniques: List<String> = emptyList(),
@@ -66,7 +64,6 @@ sealed class CategoryDetails {
 
     @Serializable
     data class Literature(
-        /** Script, epic poem, manuscript tradition... */
         val literaryForm: String,
         val writtenIn: String,
         val notableWorks: List<String> = emptyList(),
@@ -78,7 +75,6 @@ sealed class CategoryDetails {
         val practiceType: String,
         val whenPracticed: String,
         val meaning: String,
-        /** The custom step by step, in order. */
         val howItsDone: List<String> = emptyList(),
     ) : CategoryDetails()
 

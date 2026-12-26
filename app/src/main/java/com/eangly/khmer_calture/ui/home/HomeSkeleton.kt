@@ -24,13 +24,8 @@ import com.eangly.khmer_calture.ui.components.SkeletonCorner
 import com.eangly.khmer_calture.ui.components.SkeletonLine
 import com.eangly.khmer_calture.ui.components.SkeletonPulse
 
-/** Widest the skeleton grows, like the app's centred content on tablets. */
 private val ContentMaxWidth = 1200.dp
 
-/**
- * The shape of the Home screen in placeholder boxes, shown while the items load: header, a row
- * of cards, category tiles and a festival card. Fits phones and tablets alike.
- */
 @Composable
 fun HomeSkeleton(modifier: Modifier = Modifier) {
     SkeletonPulse(modifier.fillMaxSize().safeDrawingPadding()) {
@@ -52,7 +47,6 @@ fun HomeSkeleton(modifier: Modifier = Modifier) {
                 Spacer(Modifier.height(8.dp))
                 SkeletonLine(Modifier.width(260.dp))
                 Spacer(Modifier.height(16.dp))
-                // Like Home's card rows, which scroll sideways: the last card runs off the edge.
                 Row(
                     Modifier.horizontalScroll(rememberScrollState(), enabled = false),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -75,7 +69,6 @@ fun HomeSkeleton(modifier: Modifier = Modifier) {
     }
 }
 
-/** A photo with two lines of text under it, like an item card. */
 @Composable
 private fun CardSkeleton() {
     Column(Modifier.width(150.dp)) {

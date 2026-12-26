@@ -10,22 +10,14 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.HistoricalPeriod
 
-/**
- * Helpers for showing bilingual content in the current language. Item and category names exist in
- * both English and Khmer, so the current language goes first and the other one underneath.
- * Descriptions, significance and fun facts show in Khmer where translated ([CulturalItem.khmer]),
- * falling back to English, and so do the era and the detail section ([localEra], [localDetails]).
- */
 @Composable
 @ReadOnlyComposable
 fun isKhmer(): Boolean = LocalConfiguration.current.locales[0].language == "km"
 
-/** Title in the current language. */
 @Composable
 @ReadOnlyComposable
 fun CulturalItem.localTitle(): String = if (isKhmer()) khmerTitle else title
 
-/** Title in the other language, shown as a subtitle. */
 @Composable
 @ReadOnlyComposable
 fun CulturalItem.otherTitle(): String = if (isKhmer()) title else khmerTitle
@@ -50,7 +42,6 @@ fun CulturalItem.localSignificance(): String =
 fun CulturalItem.localEra(): String =
     if (isKhmer()) khmer?.historicalEra ?: historicalEra else historicalEra
 
-/** The detail section in the current language; English unless a Khmer one of the same kind exists. */
 @Composable
 @ReadOnlyComposable
 fun CulturalItem.localDetails(): CategoryDetails {
@@ -58,7 +49,6 @@ fun CulturalItem.localDetails(): CategoryDetails {
     return if (isKhmer() && translated != null && translated::class == details::class) translated else details
 }
 
-/** Fun facts in the current language; English unless every fact has a Khmer translation. */
 @Composable
 @ReadOnlyComposable
 fun CulturalItem.localFunFacts(): List<String> {
@@ -74,7 +64,6 @@ fun CultureCategory.localName(): String = if (isKhmer()) khmerName else displayN
 @ReadOnlyComposable
 fun CultureCategory.otherName(): String = if (isKhmer()) displayName else khmerName
 
-/** Short chip label, e.g. "Temples" / "ប្រាសាទ". */
 @get:StringRes
 val CultureCategory.shortNameRes: Int
     get() = when (this) {
@@ -99,7 +88,6 @@ val HistoricalPeriod.labelRes: Int
         HistoricalPeriod.MODERN -> R.string.era_modern
     }
 
-/** Label for a season filter value used by the Festivals screen. */
 @StringRes
 fun seasonLabelRes(season: String): Int = when {
     season.startsWith("Dry", ignoreCase = true) -> R.string.season_dry

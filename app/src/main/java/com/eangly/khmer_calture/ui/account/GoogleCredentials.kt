@@ -10,17 +10,12 @@ import androidx.credentials.exceptions.GetCredentialException
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 
-/** Result of asking the phone for the user's Google account. */
 sealed interface GoogleTokenResult {
     data class Success(val idToken: String) : GoogleTokenResult
     data object Cancelled : GoogleTokenResult
     data class Failed(val reason: String?) : GoogleTokenResult
 }
 
-/**
- * Shows Google's account picker (Android Credential Manager) and returns a Google ID token for
- * Firebase. [activityContext] must be an Activity, because the picker is shown over it.
- */
 suspend fun requestGoogleIdToken(activityContext: Context): GoogleTokenResult {
     val serverClientId = webClientId(activityContext)
         ?: return GoogleTokenResult.Failed("Firebase is not configured (no default_web_client_id)")
@@ -41,15 +36,10 @@ suspend fun requestGoogleIdToken(activityContext: Context): GoogleTokenResult {
     }
 }
 
-/** Forgets the chosen Google account on this phone, so the next sign-in asks again. */
 suspend fun clearGoogleCredentials(context: Context) {
     runCatching { CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest()) }
 }
 
-/**
- * The OAuth web client id that the google-services Gradle plugin writes into resources from
- * google-services.json. Looked up by name so the app still builds without that file.
- */
 private fun webClientId(context: Context): String? {
     @Suppress("DiscouragedApi")
     val id = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)

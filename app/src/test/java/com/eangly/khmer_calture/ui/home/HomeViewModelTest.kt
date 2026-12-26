@@ -21,7 +21,6 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
-
     private val testDispatcher = StandardTestDispatcher()
 
     @Before
@@ -42,7 +41,6 @@ class HomeViewModelTest {
         assertTrue(state.featured.all { it.isFeatured })
         assertEquals(CultureCategory.entries.size, state.categories.size)
         assertEquals(state.totalItems, state.categories.sumOf { it.itemCount })
-        // Every category tile has a photo from its own category.
         state.categories.forEach { summary ->
             assertEquals(summary.category, summary.cover?.category)
         }
@@ -55,7 +53,6 @@ class HomeViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals("pchum_ben", inOctober.uiState.value.nextFestival?.id)
-        // Nothing left in December, so it wraps around to April's New Year.
         assertEquals("khmer_new_year", inDecember.uiState.value.nextFestival?.id)
     }
 

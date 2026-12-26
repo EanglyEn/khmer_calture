@@ -191,7 +191,6 @@ private fun SearchField(
     modifier: Modifier = Modifier,
 ) {
     val focusRequester = remember { FocusRequester() }
-    // Only focus the first time the screen opens (not after rotation or coming back).
     var hasRequestedFocus by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(requestFocus) {
         if (requestFocus && !hasRequestedFocus) {
@@ -216,7 +215,6 @@ private fun SearchField(
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),
         colors = TextFieldDefaults.colors(
-            // Slightly see-through, so the background pattern shows faintly behind the search bar.
             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85f),
             unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f),
             focusedIndicatorColor = Color.Transparent,
@@ -226,7 +224,6 @@ private fun SearchField(
     )
 }
 
-/** A single chip that opens a menu of eras, instead of a second full row of chips. */
 @Composable
 private fun EraFilter(eras: List<String>, selectedEra: String?, onEraSelect: (String?) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
@@ -245,7 +242,6 @@ private fun EraFilter(eras: List<String>, selectedEra: String?, onEraSelect: (St
                     text = { Text(if (isAll) stringResource(R.string.any_era) else eraLabel(era)) },
                     onClick = {
                         expanded = false
-                        // The ViewModel toggles off a re-selected era; the menu should just set it.
                         if (isAll) onEraSelect(null) else if (era != selectedEra) onEraSelect(era)
                     },
                 )
@@ -257,7 +253,6 @@ private fun EraFilter(eras: List<String>, selectedEra: String?, onEraSelect: (St
 @Composable
 private fun resultsLabel(count: Int) = pluralStringResource(R.plurals.result_count, count, count)
 
-/** Era filter values are English keys; show them in the current language. */
 @Composable
 private fun eraLabel(era: String): String =
     HistoricalPeriod.fromDisplayName(era)?.let { stringResource(it.labelRes) } ?: era

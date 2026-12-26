@@ -19,7 +19,6 @@ import kotlin.random.Random
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class QuizGeneratorTest {
-
     private val items = KhmerCultureSampleData.items
     private val testDispatcher = StandardTestDispatcher()
 
@@ -62,7 +61,6 @@ class QuizGeneratorTest {
         val viewModel = QuizViewModel(OfflineKhmerCultureRepository(KhmerCultureSampleData.items), progress)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Answer every question correctly except the first.
         val questions = viewModel.uiState.value.questions
         questions.forEachIndexed { i, q ->
             viewModel.answer(if (i == 0) (q.correctIndex + 1) % q.optionCount else q.correctIndex)

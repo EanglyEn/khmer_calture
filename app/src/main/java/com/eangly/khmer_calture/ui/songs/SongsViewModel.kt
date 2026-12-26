@@ -1,6 +1,5 @@
 package com.eangly.khmer_calture.ui.songs
 
-import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.R
@@ -18,30 +17,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class SongsUiState(
-    /** False when this build has no YouTube API key. */
-    val isAvailable: Boolean = false,
-    /** What is typed in the search field. */
-    val query: String = "",
-    /** The words of the last search that ran, or null before the first search. */
-    val searchedQuery: String? = null,
-    val isSearching: Boolean = false,
-    val songs: List<Song> = emptyList(),
-    @StringRes val messageRes: Int? = null,
-    /** The song in the player, or null when the player is closed. */
-    val playing: Song? = null,
-)
-
-/**
- * Song search and playback. Searches only run when the user submits or taps a suggestion (never
- * while typing), because every YouTube search uses part of a small daily quota.
- */
 @HiltViewModel(assistedFactory = SongsViewModel.Factory::class)
 class SongsViewModel @AssistedInject constructor(
     private val music: MusicRepository,
     @Assisted initialQuery: String,
 ) : ViewModel() {
-
     @AssistedFactory
     interface Factory {
         fun create(initialQuery: String): SongsViewModel
@@ -60,7 +40,6 @@ class SongsViewModel @AssistedInject constructor(
         state.update { it.copy(query = query) }
     }
 
-    /** Searches for a suggestion chip's words. */
     fun searchFor(query: String) {
         setQuery(query)
         search()
@@ -102,7 +81,6 @@ class SongsViewModel @AssistedInject constructor(
     }
 
     companion object {
-        /** One-tap searches, so people can start without typing (and repeat taps cost no quota). */
         val suggestions = listOf(
             "ចម្រៀងខ្មែរ",
             "Pinpeat music",

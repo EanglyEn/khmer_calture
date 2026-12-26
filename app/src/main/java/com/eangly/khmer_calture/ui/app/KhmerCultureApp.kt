@@ -1,4 +1,4 @@
-package com.eangly.khmer_calture.ui
+package com.eangly.khmer_calture.ui.app
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -97,17 +97,14 @@ import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 
-/** Width from which the app uses a navigation rail and shows list and detail side by side. */
 private val WideLayoutMinWidth = 600.dp
 
-/** Space around a floating tab bar (Liquid Glass style). */
 private val FloatingBarMargin = 12.dp
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun KhmerCultureApp(
     modifier: Modifier = Modifier,
-    /** An item to open right away (from a tapped festival reminder). */
     itemToOpen: String? = null,
     onItemOpened: () -> Unit = {},
 ) {
@@ -124,15 +121,11 @@ fun KhmerCultureApp(
     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()
 
     val currentTab = navigator.currentTab
-    // Highlight the open item in lists that are visible beside it (tablets).
     val openItemId = (backStack.lastOrNull() as? Route.Detail)?.itemId
 
     val density = LocalDensity.current
-    // Measured sizes of the tab bar and rail, so screens can keep clear of them.
     var bottomBarHeight by remember { mutableStateOf(0.dp) }
     var railWidth by remember { mutableStateOf(0.dp) }
-    // On phones the tab bar is only for moving between the four tabs. Inner pages (an item, the
-    // quiz, map, phrasebook, about) get the whole screen and use Back instead. Tablets keep the rail.
     val topRoute = backStack.lastOrNull() as? Route
     val showBottomBar = !isWide && topRoute != null && TopLevelTab.owning(topRoute) != null
     val bottomPadding = if (showBottomBar) {
@@ -142,8 +135,6 @@ fun KhmerCultureApp(
     }
 
     val style = KhmerTheme.style
-    // Live blur behind the bars: only for glass styles, and only on phones fast enough for it.
-    // Elsewhere the bars are tinted (glass styles) or solid, which costs nothing while scrolling.
     val context = LocalContext.current
     val canBlur = remember(context) { deviceCanBlur(context) }
     val realBlur = style.glassBars && canBlur
@@ -154,7 +145,6 @@ fun KhmerCultureApp(
 
     CompositionLocalProvider(LocalBottomBarPadding provides bottomPadding) {
         Box(modifier.fillMaxSize()) {
-            // The patterned background and the screens, drawn edge to edge. The tab bar sits on top.
             Box(Modifier.fillMaxSize().then(if (realBlur) Modifier.hazeSource(hazeState) else Modifier)) {
                 KhmerBackground()
                 Row(Modifier.fillMaxSize()) {
@@ -164,7 +154,6 @@ fun KhmerCultureApp(
                         onBack = { navigator.goBack() },
                         entryDecorators = listOf(
                             rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
-                            // Gives each screen its own ViewModels, cleared when the screen leaves the back stack.
                             rememberViewModelStoreNavEntryDecorator<NavKey>(),
                         ),
                         sceneStrategies = listOf(listDetailStrategy),
@@ -337,10 +326,8 @@ fun KhmerCultureApp(
                 ) {
                     NavigationBar(
                         containerColor = barContainer,
-                        // A floating bar keeps clear of the gesture area itself (see the padding below).
                         windowInsets = if (floating) WindowInsets(0) else NavigationBarDefaults.windowInsets,
                         modifier = Modifier
-                            // Measured outside the margins, so screens keep clear of a floating bar too.
                             .onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
                             .then(
                                 if (floating) {
@@ -369,7 +356,6 @@ fun KhmerCultureApp(
                                 label = {
                                     Text(
                                         stringResource(tab.labelRes),
-                                        // Without a pill, the selected tab also gets a bolder label.
                                         fontWeight = if (selected && !style.tabPill) FontWeight.Bold else null,
                                     )
                                 },
@@ -387,7 +373,6 @@ fun KhmerCultureApp(
     }
 }
 
-/** Shown in the detail pane on tablets before anything is selected. */
 @Composable
 private fun DetailPlaceholder() {
     Box(

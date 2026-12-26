@@ -6,7 +6,7 @@ import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.HistoricalPeriod
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
-import com.eangly.khmer_calture.data.repository.SearchMatcher
+import com.eangly.khmer_calture.domain.SearchMatcher
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -19,17 +19,12 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
-/**
- * Search and filters for the Explore tab. [initialCategory] and [initialQuery] come from the
- * navigation route (e.g. tapping a category on Home), passed in by Hilt's assisted injection.
- */
 @HiltViewModel(assistedFactory = CultureExplorerViewModel.Factory::class)
 class CultureExplorerViewModel @AssistedInject constructor(
     private val repository: KhmerCultureRepository,
     @Assisted initialCategory: CultureCategory?,
     @Assisted initialQuery: String,
 ) : ViewModel() {
-
     @AssistedFactory
     interface Factory {
         fun create(initialCategory: CultureCategory?, initialQuery: String): CultureExplorerViewModel
@@ -73,7 +68,6 @@ class CultureExplorerViewModel @AssistedInject constructor(
         _selectedCategory.value = if (_selectedCategory.value == category) null else category
     }
 
-    /** Shows exactly [category] (no toggling), e.g. when opening a category from the Categories tab. */
     fun showCategory(category: CultureCategory) {
         _selectedCategory.value = category
     }
@@ -99,7 +93,6 @@ class CultureExplorerViewModel @AssistedInject constructor(
             val matchesCategory = category == null || item.category == category
             val matchesEra = era == null || HistoricalPeriod.fromDisplayName(era)?.matches(item.historicalEra)
                 ?: item.historicalEra.contains(era, ignoreCase = true)
-            // Matches the texts in both languages, and other spellings of Khmer words (see SearchMatcher).
             val matchesQuery = SearchMatcher.matches(item, trimmedQuery)
             matchesCategory && matchesEra && matchesQuery
         }

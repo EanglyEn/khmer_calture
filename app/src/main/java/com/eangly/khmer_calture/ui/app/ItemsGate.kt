@@ -1,4 +1,4 @@
-package com.eangly.khmer_calture.ui
+package com.eangly.khmer_calture.ui.app
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,48 +22,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.R
-import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
 import com.eangly.khmer_calture.ui.components.KhmerBackground
 import com.eangly.khmer_calture.ui.home.HomeSkeleton
-import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-enum class ItemsLoad { LOADING, READY, FAILED }
-
-/** Loads the items from the API once at startup; [retry] tries again after a failure. */
-@HiltViewModel
-class ItemsGateViewModel @Inject constructor(
-    private val repository: KhmerCultureRepository,
-) : ViewModel() {
-
-    private val _state = MutableStateFlow(ItemsLoad.LOADING)
-    val state: StateFlow<ItemsLoad> = _state.asStateFlow()
-
-    init {
-        retry()
-    }
-
-    fun retry() {
-        _state.value = ItemsLoad.LOADING
-        viewModelScope.launch {
-            _state.value = if (repository.load()) ItemsLoad.READY else ItemsLoad.FAILED
-        }
-    }
-}
-
-/**
- * Shows [content] once the items are loaded from the API, a skeleton of the Home screen while
- * they load, and [LoadErrorView] when they can't be loaded. Screens can then assume the items
- * are there.
- */
 @Composable
 fun ItemsGate(
     viewModel: ItemsGateViewModel = hiltViewModel(),
@@ -83,7 +46,6 @@ fun ItemsGate(
     }
 }
 
-/** Says the items couldn't be loaded, with a button to try again. */
 @Composable
 fun LoadErrorView(onRetry: () -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme

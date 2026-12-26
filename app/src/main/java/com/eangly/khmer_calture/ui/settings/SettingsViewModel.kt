@@ -20,7 +20,6 @@ class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val festivalReminders: FestivalReminders,
 ) : ViewModel() {
-
     val colorTheme: StateFlow<ColorTheme> = settingsRepository.colorTheme
         .stateIn(viewModelScope, SharingStarted.Eagerly, ColorTheme.Default)
 
@@ -52,10 +51,6 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { settingsRepository.setAppStyle(style) }
     }
 
-    /**
-     * Saves the choice and schedules or cancels the reminders. The screen asks for notification
-     * permission (Android 13+) before turning them on.
-     */
     fun setFestivalReminders(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setFestivalReminders(enabled)

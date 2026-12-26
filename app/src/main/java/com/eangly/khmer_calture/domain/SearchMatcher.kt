@@ -1,17 +1,9 @@
-package com.eangly.khmer_calture.data.repository
+package com.eangly.khmer_calture.domain
 
 import com.eangly.khmer_calture.data.model.CulturalItem
 import java.text.Normalizer
 
-/**
- * Search that forgives spelling. Khmer words have many English spellings (Pchum / Phchum Ben,
- * Bon Om Touk / Tuk, krama / kroma), so Latin queries are compared by a loose "sound key"
- * (no spaces, accents, doubled letters or the h in ph/th/kh/ch/sh), and against a list of other
- * spellings and names for each item. Khmer-script queries are matched as written.
- */
 object SearchMatcher {
-
-    /** Other spellings and common names people search for, by item id. */
     val aliases: Map<String, List<String>> = mapOf(
         "angkor_wat" to listOf("angkor vat", "nokor wat"),
         "bayon_temple" to listOf("prasat bayon", "smiling faces"),
@@ -62,7 +54,7 @@ object SearchMatcher {
         val q = query.trim()
         if (q.isEmpty()) return true
         if (exactMatch(item, q)) return true
-        if (q.any { it in 'ក'..'៿' }) return false // Khmer script: matched as written only
+        if (q.any { it in 'ក'..'៿' }) return false
         val key = soundKey(q)
         if (key.length < 2) return false
         val haystack = buildList {
@@ -74,7 +66,6 @@ object SearchMatcher {
         return haystack.any { key in soundKey(it) }
     }
 
-    /** Plain matching on the visible texts in both languages (what search did before). */
     private fun exactMatch(item: CulturalItem, q: String): Boolean =
         item.title.contains(q, ignoreCase = true) ||
             item.khmerTitle.contains(q, ignoreCase = true) ||
@@ -90,10 +81,6 @@ object SearchMatcher {
                     item.location.province.contains(q, ignoreCase = true)
                 ))
 
-    /**
-     * A loose spelling key: lowercase, no accents or punctuation, "h" dropped after p/t/k/c/s,
-     * "ou" read as "u", doubled letters collapsed. "Phchum Ben" and "pchum-ben" both give "pcumben".
-     */
     fun soundKey(text: String): String {
         val plain = Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
             .replace(Regex("\\p{Mn}+"), "")

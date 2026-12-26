@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class KhmerTranslationsTest {
-
     private val items = KhmerCultureSampleData.items
 
     @Test
@@ -20,7 +19,6 @@ class KhmerTranslationsTest {
 
     @Test
     fun khmerFunFacts_lineUpWithTheEnglishOnes() {
-        // The "Did you know?" card picks a fact by position, so both lists must match one-to-one.
         items.forEach { item ->
             assertEquals(item.id, item.funFacts.size, item.khmer?.funFacts?.size)
         }
@@ -35,7 +33,6 @@ class KhmerTranslationsTest {
 
     @Test
     fun khmerTextsAreWrittenInKhmerScript() {
-        // Khmer letters are in Unicode block U+1780–U+17FF.
         items.forEach { item ->
             val khmer = item.khmer ?: return@forEach
             assertTrue(item.id, khmer.description.any { it in 'ក'..'៿' })
@@ -54,7 +51,6 @@ class KhmerTranslationsTest {
 
     @Test
     fun khmerDetailLists_lineUpWithTheEnglishOnes() {
-        // Same number of features, ingredients, steps... so nothing is lost in translation.
         fun sizes(d: com.eangly.khmer_calture.data.model.CategoryDetails): List<Int> = when (d) {
             is com.eangly.khmer_calture.data.model.CategoryDetails.Architecture -> listOf(d.architecturalFeatures.size)
             is com.eangly.khmer_calture.data.model.CategoryDetails.Dance -> listOf(d.keyPerformances.size, d.handGesturesCount ?: -1)

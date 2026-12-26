@@ -13,26 +13,21 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The user's learning progress: items marked as learned, and the best quiz score. */
 interface ProgressRepository {
     val learnedIds: Flow<Set<String>>
     val bestQuizScore: Flow<Int>
 
     suspend fun toggleLearned(itemId: String)
 
-    /** Saves [score] if it beats the best so far. */
     suspend fun recordQuizScore(score: Int)
 
-    /** Replaces learned items and the best score, e.g. with the copy saved to the user's account. */
     suspend fun replaceAll(learnedIds: Set<String>, bestQuizScore: Int)
 }
 
-/** Keeps progress in the app's Preferences DataStore, on the phone only. */
 @Singleton
 class DataStoreProgressRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) : ProgressRepository {
-
     private val prefs: Flow<Preferences> = dataStore.data
         .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
 

@@ -38,21 +38,18 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.R
 
-/** The app logo (same art as the launcher icon). */
 @Composable
 fun AppLogo(size: Dp, modifier: Modifier = Modifier) {
     Box(modifier = modifier.size(size).clip(CircleShape)) {
         Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.fillMaxSize())
-        // Adaptive-icon art only shows its middle 72 of 108 units; scale it up to match the launcher.
         Image(
             painter = painterResource(R.drawable.ic_launcher_foreground),
             contentDescription = stringResource(R.string.logo_description),
-            modifier = Modifier.fillMaxSize().scale(1.4f)
+            modifier = Modifier.fillMaxSize().scale(ComponentSizes.LOGO_FOREGROUND_SCALE)
         )
     }
 }
 
-/** Section title with an optional subtitle (the other language) and a trailing action. */
 @Composable
 fun SectionHeader(
     title: String,
@@ -81,7 +78,6 @@ fun SectionHeader(
     }
 }
 
-/** Friendly empty/no-results message with an optional button. */
 @Composable
 fun EmptyState(
     icon: ImageVector,
@@ -92,22 +88,22 @@ fun EmptyState(
     onAction: (() -> Unit)? = null,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = Spacing.EMPTY_STATE_HORIZONTAL, vertical = Spacing.EMPTY_STATE_VERTICAL),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Box(
             modifier = Modifier
-                .size(88.dp)
+                .size(ComponentSizes.EMPTY_STATE_CIRCLE)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(40.dp))
+            Icon(icon, null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(ComponentSizes.EMPTY_STATE_ICON))
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(Spacing.XXL))
         Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Spacing.M))
         Text(
             message,
             style = MaterialTheme.typography.bodyMedium,
@@ -115,16 +111,12 @@ fun EmptyState(
             textAlign = TextAlign.Center,
         )
         if (actionLabel != null && onAction != null) {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Spacing.XXL))
             Button(onClick = onAction) { Text(actionLabel) }
         }
     }
 }
 
-/**
- * A solid bar behind the status bar, so scrolling content doesn't show through the clock and icons.
- * Place it last in a Box so it draws on top.
- */
 @Composable
 fun StatusBarScrim(color: Color, modifier: Modifier = Modifier, visible: Boolean = true) {
     AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut(), modifier = modifier) {

@@ -1,14 +1,11 @@
-package com.eangly.khmer_calture.data.repository
+package com.eangly.khmer_calture.domain
 
 import java.util.Calendar
 import javax.inject.Inject
 
-/** Today's date, behind an interface so tests can pin it. */
 interface CurrentDate {
-    /** 1–12 */
     fun month(): Int
 
-    /** 1–366 */
     fun dayOfYear(): Int
 }
 

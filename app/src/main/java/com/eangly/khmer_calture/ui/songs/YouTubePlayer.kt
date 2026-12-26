@@ -14,11 +14,6 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.Abs
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.options.IFramePlayerOptions
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
 
-/**
- * YouTube's official embedded player (the IFrame player, through android-youtube-player).
- * YouTube's terms don't allow background play, so it pauses with the screen and stops when the
- * user leaves; it may show YouTube's own ads. Changing [videoId] switches the video.
- */
 @Composable
 fun YouTubeVideoPlayer(videoId: String, modifier: Modifier = Modifier) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -33,14 +28,13 @@ fun YouTubeVideoPlayer(videoId: String, modifier: Modifier = Modifier) {
                 initialize(
                     object : AbstractYouTubePlayerListener() {
                         override fun onReady(youTubePlayer: YouTubePlayer) {
-                            // The LaunchedEffect below loads the video once the player is ready.
                             player = youTubePlayer
                         }
                     },
                     IFramePlayerOptions.Builder(context)
                         .controls(1)
-                        .rel(0) // related videos only from the same channel
-                        .ivLoadPolicy(3) // no annotations
+                        .rel(0)
+                        .ivLoadPolicy(3)
                         .build(),
                 )
             }
@@ -51,7 +45,6 @@ fun YouTubeVideoPlayer(videoId: String, modifier: Modifier = Modifier) {
         },
     )
 
-    // Loads the first video when the player is ready, and switches videos without rebuilding it.
     LaunchedEffect(videoId, player) {
         player?.loadVideo(videoId, 0f)
     }

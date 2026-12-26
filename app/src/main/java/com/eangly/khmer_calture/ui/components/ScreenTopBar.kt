@@ -22,10 +22,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.R
 
-/**
- * Header for full screens opened from Home or Settings (About, Quiz, Map, Phrasebook):
- * a back button, the title, and the other-language title underneath.
- */
 @Composable
 fun ScreenTopBar(
     title: String,
@@ -38,12 +34,12 @@ fun ScreenTopBar(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.statusBars)
-            .padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 4.dp),
+            .padding(start = Spacing.XS, end = Spacing.XL, top = Spacing.XS, bottom = Spacing.XS),
     ) {
         IconButton(onClick = onBack) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
         }
-        Spacer(Modifier.width(4.dp))
+        Spacer(Modifier.width(Spacing.XS))
         Column {
             Text(title, style = MaterialTheme.typography.titleLarge)
             if (subtitle != null) {

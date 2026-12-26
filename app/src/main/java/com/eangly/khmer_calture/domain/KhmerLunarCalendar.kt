@@ -1,22 +1,6 @@
-package com.eangly.khmer_calture.data.repository
+package com.eangly.khmer_calture.domain
 
-/**
- * The Khmer lunisolar calendar (Chhankitek), used to work out the dates of lunar festivals for any
- * year: Visak Bochea, the Royal Ploughing Ceremony, Pchum Ben and the Water Festival.
- *
- * Follows the traditional calculation also used by Cambodian calendar software (e.g. the
- * open-source "momentkh" library): each Buddhist Era year is classed as normal (354 days), with an
- * extra day in Jesth (355) or with an extra month, Asadh doubled (384), from the "Aharkun",
- * "Avoman" and "Bodithey" values. Months then alternate 29 and 30 days from a known starting
- * point: 1 January 1900 was the 1st waxing day of Boss.
- *
- * Checked against Cambodia's published holiday dates for 2022–2027 (see FestivalDatesTest). The
- * government confirms dates each year and can move a holiday, so [FestivalDates.official] wins
- * where it has a date.
- */
 object KhmerLunarCalendar {
-
-    /** Lunar months by their traditional index. Asadh is doubled (12, 13) in a leap-month year. */
     const val MIGASIR = 0
     const val BOSS = 1
     const val MEAK = 2
@@ -32,17 +16,9 @@ object KhmerLunarCalendar {
     const val PATHAMASADH = 12
     const val TUTIYASADH = 13
 
-    /**
-     * Index of a day within a lunar month: 0..14 are the 1st..15th waxing days ("kert"),
-     * 15 onward the 1st..15th waning days ("roach").
-     */
     fun waxing(day: Int): Int = day - 1
     fun waning(day: Int): Int = 14 + day
 
-    /**
-     * The Gregorian date of [dayIndex] in lunar [month], for the occurrence whose date falls in
-     * Gregorian [year]. Returns (year, month 1–12, day).
-     */
     fun gregorianDate(year: Int, month: Int, dayIndex: Int): Triple<Int, Int, Int> {
         require(year in 1901..2199) { "Year $year is outside the supported range" }
         var monthStart = epochDay(1900, 1, 1)
@@ -59,8 +35,6 @@ object KhmerLunarCalendar {
         }
     }
 
-    // --- Year type -------------------------------------------------------------------------
-
     private fun aharkun(be: Int): Long = (be * 292207L + 499) / 800 + 4
 
     private fun kromthupul(be: Int): Long = 800 - (be * 292207L + 499) % 800
@@ -74,7 +48,6 @@ object KhmerLunarCalendar {
         return ((11 * ahk + 25) / 692 + ahk + 29) % 30
     }
 
-    /** 0 normal, 1 bodithey leap (extra month), 2 avoman leap (extra day), 3 both. */
     private fun boditheyLeap(be: Int): Int {
         val avoman = avoman(be)
         val bodithey = bodithey(be)
@@ -94,7 +67,6 @@ object KhmerLunarCalendar {
         }
     }
 
-    /** What the year actually gets: 0 normal, 1 extra month, 2 extra day (never both in one year). */
     private fun yearLeapType(be: Int): Int {
         val b = boditheyLeap(be)
         return when {
@@ -120,15 +92,11 @@ object KhmerLunarCalendar {
         else -> month + 1
     }
 
-    /** The Buddhist Era year in effect on a date; it changes around the Khmer New Year in April. */
     private fun buddhistEraYear(epochDay: Long): Int {
         val (year, month, _) = civilFromEpochDay(epochDay)
         return if (month <= 4) year + 543 else year + 544
     }
 
-    // --- Gregorian day counting (no java.time, which needs Android 8) ----------------------------
-
-    /** Days since 1970-01-01 (Howard Hinnant's days_from_civil). */
     internal fun epochDay(year: Int, month: Int, day: Int): Long {
         val y = (if (month <= 2) year - 1 else year).toLong()
         val era = Math.floorDiv(y, 400L)
@@ -139,7 +107,6 @@ object KhmerLunarCalendar {
         return era * 146097 + doe - 719468
     }
 
-    /** (year, month 1–12, day) for days since 1970-01-01 (Howard Hinnant's civil_from_days). */
     internal fun civilFromEpochDay(epochDay: Long): Triple<Int, Int, Int> {
         val z = epochDay + 719468
         val era = Math.floorDiv(z, 146097L)

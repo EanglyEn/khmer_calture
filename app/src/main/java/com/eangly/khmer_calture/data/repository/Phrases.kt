@@ -1,25 +1,10 @@
 package com.eangly.khmer_calture.data.repository
 
-import androidx.annotation.StringRes
 import com.eangly.khmer_calture.R
+import com.eangly.khmer_calture.data.model.Phrase
+import com.eangly.khmer_calture.data.model.PhraseGroup
 
-/** One everyday phrase: in Khmer script, how it sounds in Latin letters, and its meaning. */
-data class Phrase(
-    val khmer: String,
-    val romanized: String,
-    val english: String,
-    /** Extra advice, e.g. who says it. */
-    val note: String? = null,
-)
-
-data class PhraseGroup(@StringRes val titleRes: Int, val phrases: List<Phrase>)
-
-/**
- * A small phrasebook for visitors and learners. Romanizations follow common, simple spellings
- * rather than a formal system. First draft: have a native speaker check before release.
- */
 object Phrases {
-
     val groups: List<PhraseGroup> = listOf(
         PhraseGroup(
             R.string.phrases_greetings,

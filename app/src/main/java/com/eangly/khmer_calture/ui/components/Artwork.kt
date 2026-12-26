@@ -17,15 +17,11 @@ import androidx.compose.ui.unit.dp
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.ui.theme.KhmerTheme
 
-/**
- * Placeholder artwork until real photos are added: the category's colour gradient with a large,
- * faded icon bleeding off the corner and a small solid icon. [content] draws on top (e.g. titles).
- */
 @Composable
 fun CategoryArtwork(
     category: CultureCategory,
     modifier: Modifier = Modifier,
-    watermarkSize: Dp = 140.dp,
+    watermarkSize: Dp = ComponentSizes.ARTWORK_WATERMARK,
     showBadgeIcon: Boolean = true,
     content: @Composable BoxScope.() -> Unit = {},
 ) {
@@ -34,27 +30,26 @@ fun CategoryArtwork(
         Icon(
             imageVector = style.icon,
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.16f),
+            tint = Color.White.copy(alpha = Alphas.ARTWORK_WATERMARK),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .size(watermarkSize)
                 .layout { measurable, constraints ->
-                    // Push the watermark ~25% past the bottom-right edge.
                     val placeable = measurable.measure(constraints)
                     layout(placeable.width, placeable.height) {
                         placeable.place(placeable.width / 4, placeable.height / 4)
                     }
                 }
-                .rotate(-12f)
+                .rotate(ComponentSizes.ARTWORK_WATERMARK_ROTATION)
         )
         if (showBadgeIcon) {
             Icon(
                 imageVector = style.icon,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.92f),
+                tint = Color.White.copy(alpha = Alphas.ARTWORK_BADGE),
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .size(watermarkSize * 0.32f)
+                    .size(watermarkSize * ComponentSizes.ARTWORK_BADGE_RATIO)
             )
         }
         content()

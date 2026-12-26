@@ -5,8 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.eangly.khmer_calture.data.model.CulturalItem
 import com.eangly.khmer_calture.data.model.CultureCategory
 import com.eangly.khmer_calture.data.model.FestivalCalendar
-import com.eangly.khmer_calture.data.repository.CurrentDate
 import com.eangly.khmer_calture.data.repository.KhmerCultureRepository
+import com.eangly.khmer_calture.domain.CurrentDate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,7 +20,6 @@ class FestivalsViewModel @Inject constructor(
     repository: KhmerCultureRepository,
     currentDate: CurrentDate,
 ) : ViewModel() {
-
     private val selectedFilterSeason = MutableStateFlow<String?>(null)
 
     val uiState: StateFlow<FestivalsUiState> = combine(
@@ -45,7 +44,6 @@ class FestivalsViewModel @Inject constructor(
         private val DRY_SEASON_MONTHS = setOf(11, 12, 1, 2, 3, 4)
         private val MONSOON_MONTHS = 5..10
 
-        /** Matches a festival against a season chip using the months in its date. */
         internal fun matchesSeason(item: CulturalItem, season: String): Boolean {
             val months = FestivalCalendar.months(item)
             return when {

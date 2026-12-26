@@ -14,13 +14,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Entry point for Hilt: creates the app-wide (singleton) dependency container.
- * Also hands Coil the Hilt-provided [ImageLoader], so every `AsyncImage` shares it.
- */
 @HiltAndroidApp
 class KhmerCultureApplication : Application(), ImageLoaderFactory {
-
     @Inject
     lateinit var imageLoader: dagger.Lazy<ImageLoader>
 
@@ -35,19 +30,15 @@ class KhmerCultureApplication : Application(), ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
-        // OpenStreetMap asks apps to identify themselves; keep downloaded map tiles in the app's cache.
         org.osmdroid.config.Configuration.getInstance().apply {
             userAgentValue = "$packageName/${BuildConfig.VERSION_NAME}"
             osmdroidBasePath = cacheDir.resolve("osmdroid")
             osmdroidTileCache = cacheDir.resolve("osmdroid/tiles")
         }
-        // If reminders are on, make sure every known festival date is scheduled. This picks up the
-        // next year's dates after an app update; already-scheduled reminders are left as they are.
         val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         appScope.launch {
             if (settingsRepository.festivalReminders.first()) festivalReminders.scheduleAll()
         }
-        // When signed in, keep the wishlist and progress in step with the user's account.
         syncManager.start(appScope)
     }
 

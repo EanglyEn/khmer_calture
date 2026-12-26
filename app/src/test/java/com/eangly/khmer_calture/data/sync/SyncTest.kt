@@ -18,11 +18,8 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SyncTest {
-
     private val phone = UserData(wishlist = setOf("angkor_wat"), learned = setOf("fish_amok"), bestQuizScore = 6)
     private val account = UserData(wishlist = setOf("bayon_temple"), learned = setOf("fish_amok"), bestQuizScore = 9)
-
-    // --- The rules ---------------------------------------------------------------------------
 
     @Test
     fun firstSignInOnAPhone_keepsEverythingFromBothSides() {
@@ -47,12 +44,6 @@ class SyncTest {
         assertEquals(phone, SyncRules.startingData(phone, null, firstTimeHere = true, unsyncedHere = false))
     }
 
-    // --- The whole flow, with fakes ---------------------------------------------------------------
-
-    /**
-     * Lets sync run. It lives in backgroundScope, which advanceUntilIdle() doesn't drive, so step
-     * the clock past the 1 s wait before changes are sent.
-     */
     private fun TestScope.settle() {
         runCurrent()
         advanceTimeBy(2_000)
@@ -71,17 +62,14 @@ class SyncTest {
 
         auth.user.value = dara
         settle()
-        // Both wishlists are on the phone and in the account.
         assertEquals(setOf("angkor_wat", "bayon_temple"), wishlist.wishlistIds.value)
         assertEquals(setOf("angkor_wat", "bayon_temple"), cloud.read("uid-1")?.data?.wishlist)
         assertEquals(9, progress.bestQuizScore.value)
 
-        // A change on this phone goes up.
         wishlist.toggleWishlist("fish_amok")
         settle()
         assertTrue("fish_amok" in cloud.read("uid-1")!!.data.wishlist)
 
-        // A change from another phone comes down.
         cloud.write("uid-1", UserData(wishlist = setOf("kralan"), bestQuizScore = 10), "other-phone")
         settle()
         assertEquals(setOf("kralan"), wishlist.wishlistIds.first())

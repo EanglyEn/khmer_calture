@@ -14,21 +14,11 @@ import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Items from the Khmer Culture API. The app has no items of its own: until [load] succeeds,
- * lists are empty and [getItemById] finds nothing. A failed load is not remembered, so the next
- * call tries again.
- *
- * Photos stay offline: an item whose id has a photo built into the app (`assets/photos/<id>.webp`)
- * shows that one instead of downloading the API's.
- */
 @Singleton
 class ApiKhmerCultureRepository(
     private val api: ItemsApi,
-    /** Ids that have a built-in photo. */
     private val localPhotoIds: Set<String>,
 ) : KhmerCultureRepository {
-
     @Inject
     constructor(api: ItemsApi, @ApplicationContext context: Context) : this(
         api,
@@ -43,7 +33,6 @@ class ApiKhmerCultureRepository(
 
     override suspend fun load(): Boolean = current() != null
 
-    /** The loaded items, loading them first if needed; null when the API can't be used. */
     private suspend fun current(): OfflineKhmerCultureRepository? = mutex.withLock {
         loaded ?: fetchItems()?.let { OfflineKhmerCultureRepository(it) }?.also { loaded = it }
     }

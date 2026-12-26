@@ -96,14 +96,11 @@ fun HomeScreen(
     onCategoryClick: (CultureCategory) -> Unit,
     onItemClick: (CulturalItem) -> Unit,
     onSeeAllFestivals: () -> Unit,
-    /** Opens a full screen: About, Quiz, Map, Phrasebook or Songs. */
     onOpenScreen: (Route) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
-    // The photo and banner headers are dark at the top: light status-bar icons until they scroll away.
     val headerScrolledAway by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
-    // The header is scrolled a little: its text would slide under the clock and status icons.
     val headerPartlyScrolled by remember {
         derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset > 0 }
     }
@@ -125,7 +122,6 @@ fun HomeScreen(
                 )
             }
 
-            // Pick up where you left off: the pages opened most recently.
             if (uiState.recent.isNotEmpty()) {
                 item {
                     SectionHeader(
@@ -177,7 +173,6 @@ fun HomeScreen(
                     modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 28.dp, bottom = 8.dp),
                 )
             }
-            // Two tiles per row. (A grid can't be nested inside a LazyColumn, so rows are built by hand.)
             items(uiState.categories.chunked(2)) { row ->
                 Row(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
@@ -194,7 +189,6 @@ fun HomeScreen(
                 }
             }
 
-            // Shortcuts to the learning screens.
             item {
                 SectionHeader(
                     title = stringResource(R.string.more_to_discover),
@@ -251,8 +245,6 @@ fun HomeScreen(
                 }
             }
         }
-        // Over the dark photo or banner, a dark strip keeps the white status icons readable while
-        // the header text scrolls underneath; once the header is gone, a light bar takes over.
         StatusBarScrim(Color.Black.copy(alpha = 0.75f), visible = darkHeader && headerPartlyScrolled)
         StatusBarScrim(
             MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
@@ -261,10 +253,6 @@ fun HomeScreen(
     }
 }
 
-/**
- * The top of Home, in the style's look ([HomeHeaderLook]): the Angkor Wat photo, a patterned
- * colour banner, or plain. Each has the title, settings button, intro and a search bar.
- */
 @Composable
 private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -> Unit, onOpenAbout: () -> Unit) {
     val look = KhmerTheme.style.homeHeader
@@ -277,7 +265,6 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                 if (hero != null) {
                     ItemPhoto(item = hero, fallbackIconSize = 220.dp, modifier = Modifier.matchParentSize())
                 }
-                // Darkens the photo at the top (status bar, text) and fades into the page background.
                 Box(
                     Modifier
                         .matchParentSize()
@@ -293,7 +280,6 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                 )
             }
             HomeHeaderLook.BANNER -> {
-                // The colour theme's gradient with the style's pattern woven in, rounded at the bottom.
                 val artwork = KhmerTheme.artwork
                 val art = KhmerTheme.style.background
                 val corner = KhmerTheme.style.cornerLarge
@@ -346,7 +332,6 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                     modifier = Modifier.padding(end = 12.dp),
                 )
                 Spacer(Modifier.height(18.dp))
-                // Looks like a search field; opens Explore where the real search lives.
                 Surface(
                     onClick = onSearchClick,
                     shape = MaterialTheme.shapes.extraLarge,
@@ -373,7 +358,6 @@ private fun HomeHeader(hero: CulturalItem?, totalItems: Int, onSearchClick: () -
                         )
                     }
                 }
-                // Photo credits are listed in About & credits, not on the photo itself.
             }
         }
     }
@@ -384,12 +368,10 @@ private fun CategoryTile(summary: CategorySummary, onClick: () -> Unit, modifier
     Card(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
-        // The photo or artwork fills the whole tile; a card colour underneath would be painted for nothing.
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         modifier = modifier.height(116.dp),
     ) {
         val tileContent: @Composable BoxScope.() -> Unit = {
-            // Tinted with the category colour at the bottom so the white text is always readable.
             Box(
                 Modifier
                     .fillMaxSize()
@@ -475,7 +457,6 @@ private fun NextFestivalCard(festival: CulturalItem, onClick: () -> Unit, modifi
     }
 }
 
-/** Calendar-style badge: month on top, days below. Shared with the Festivals screen. */
 @Composable
 fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
     Column(
@@ -509,7 +490,6 @@ fun DateBadge(festival: CulturalItem, modifier: Modifier = Modifier) {
                 maxLines = 1,
             )
         } else {
-            // Lunar festivals move every year, so show the moon instead of fixed days.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(vertical = 9.dp),
@@ -571,7 +551,6 @@ private fun FactOfTheDayCard(fact: FactOfTheDay, onClick: () -> Unit, modifier: 
     }
 }
 
-/** A shortcut to a learning screen: icon, title and one line about it. */
 @Composable
 private fun ShortcutCard(icon: ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
     Card(

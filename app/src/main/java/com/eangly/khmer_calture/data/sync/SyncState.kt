@@ -10,16 +10,12 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Bookkeeping for sync, kept on this phone. */
 interface SyncState {
-    /** A random id for this phone, so it can ignore its own writes coming back from the cloud. */
     suspend fun deviceId(): String
 
-    /** The account this phone last synced with; null after signing out. */
     suspend fun lastSyncedUid(): String?
     suspend fun setLastSyncedUid(uid: String?)
 
-    /** True while a change on this phone hasn't reached the account yet (e.g. offline). */
     suspend fun hasUnsyncedChanges(): Boolean
     suspend fun setHasUnsyncedChanges(value: Boolean)
 }
@@ -28,7 +24,6 @@ interface SyncState {
 class DataStoreSyncState @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) : SyncState {
-
     override suspend fun deviceId(): String {
         dataStore.data.first()[DEVICE_ID]?.let { return it }
         val id = UUID.randomUUID().toString()

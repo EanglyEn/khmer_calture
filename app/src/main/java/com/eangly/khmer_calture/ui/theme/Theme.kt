@@ -88,7 +88,6 @@ fun KhmerCultureTheme(
     colorTheme: ColorTheme = ColorTheme.Default,
     style: AppStyle = AppStyle.Default,
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Off by default: wallpaper-based colours would replace the app's chosen colour theme.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -111,8 +110,6 @@ fun KhmerCultureTheme(
             typography = remember(spec) { typographyFor(spec) },
             shapes = remember(spec) { shapesFor(spec) },
         ) {
-            // Text and icons drawn straight on the background (section titles, card names) take
-            // this colour. Without it they default to black, which is unreadable in dark mode.
             CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground, content = content)
         }
     }
